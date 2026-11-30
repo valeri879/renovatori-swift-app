@@ -1,12 +1,25 @@
 import SwiftUI
 import UIKit
 
-/// "კალკულატორი" (`views/pages/calculator-page`): a seven-step form that posts to `POST /calculator`.
+/// "კალკულატორი" (`views/pages/calculator-page`): a seven-step form. On the last step the number is
+/// confirmed like on the website: the captcha and "ფასის დადგენა" send an SMS code
+/// (`POST /calculator/send-code`), and the code goes with the answers to `POST /calculator`.
 struct CalculatorView: View {
     @EnvironmentObject private var auth: AuthViewModel
     @StateObject private var form = CalculatorForm()
     @State private var isSubmitting = false
     @State private var submitError: APIError?
+
+    // SMS confirmation on the last step.
+    @State private var captcha: CallRequestCaptcha?
+    @State private var captchaAnswer = ""
+    @State private var captchaError: String?
+    /// Set once a code was sent: the number is locked and the code field shows.
+    @State private var smsSent: SmsCodeSent?
+    @State private var code = ""
+    @State private var codeError: String?
+    @State private var resendAvailableAt = Date.distantPast
+    @State private var isResending = false
     @Environment(\.appNavigation) private var navigation
 
     var body: some View {
@@ -33,6 +46,13 @@ struct CalculatorView: View {
             }
         }
         .safeAreaInset(edge: .bottom) { stepButtons }
+        // A complete SMS code (typed or filled from the SMS) opens the result at once.
+        .onChange(of: code) { _, value in
+            if value.count == 6, smsSent != nil, !isSubmitting {
+                Self.dismissKeyboard()
+                Task { await submit() }
+            }
+        }
         .navigationTitle("კალკულატორი")
         .navigationBarTitleDisplayMode(.inline)
         .backButtonTitle("უკან")
@@ -116,6 +136,28 @@ struct CalculatorView: View {
     }
 
     private var phoneStep: some View {
+        VStack(alignment: .leading, spacing: 20) {
+            phoneField
+                .disabled(smsSent != nil)
+                .opacity(smsSent == nil ? 1 : 0.6)
+
+            if let smsSent {
+                SmsCodeField(
+                    maskedPhone: smsSent.maskedPhone,
+                    code: $code,
+                    error: codeError,
+                    resendAvailableAt: resendAvailableAt,
+                    isResending: isResending,
+                    resend: { Task { await sendCode(isResend: true) } },
+                    changeNumber: changeNumber
+                )
+            } else {
+                CaptchaField(captcha: $captcha, answer: $captchaAnswer, error: captchaError)
+            }
+        }
+    }
+
+    private var phoneField: some View {
         CalculatorField(
             title: "📱 თქვენი ტელეფონის ნომერი",
             hint: "ბოლო ნაბიჯი: ჩაწერე თქვენი აქტიური ტელეფონის ნომერი +995 ფორმატის გარეშე, მაგალითად 579123123. ფასის დადგენის შემდეგ საჭიროების შემთხვევაში დაგიკავშირდებით.",
@@ -295,7 +337,7 @@ struct CalculatorView: View {
                     if isSubmitting {
                         ProgressView()
                     } else {
-                        Text(form.isLastStep ? "ფასის დადგენა" : "შემდეგი")
+                        Text(form.isLastStep ? (smsSent == nil ? "ფასის დადგენა" : "შედეგის ნახვა") : "შემდეგი")
                     }
                 }
                 .frame(maxWidth: .infinity)
@@ -308,23 +350,109 @@ struct CalculatorView: View {
         .background(.bar)
     }
 
+    /// The last step's button: first the captcha and the SMS code, then the result with the code.
     private func submit() async {
+        if smsSent == nil {
+            await sendCode(isResend: false)
+        } else {
+            guard code.count == 6 else {
+                codeError = "ჩაწერეთ 6-ნიშნა კოდი."
+                return
+            }
+            await calculate(code: code)
+        }
+    }
+
+    /// Checks the captcha and the answers on the server and sends the SMS code. The signed-in owner
+    /// of the confirmed number gets the result straight away.
+    private func sendCode(isResend: Bool) async {
         guard let request = form.makeRequest() else { return }
+        submitError = nil
+        captchaError = nil
+        codeError = nil
+        if !isResend, captchaAnswer.trimmingCharacters(in: .whitespaces).isEmpty {
+            captchaError = "ჩაწერეთ მაგალითის პასუხი"
+            return
+        }
+
+        if isResend { isResending = true } else { isSubmitting = true }
+        defer {
+            isResending = false
+            isSubmitting = false
+        }
+
+        do {
+            let response: CalculatorSendCodeResponse = try await APIClient.shared.send(Endpoint(
+                method: .post,
+                path: "calculator/send-code",
+                body: CalculatorSendCodeRequest(
+                    answers: request,
+                    captchaInput: isResend ? nil : captchaAnswer.trimmingCharacters(in: .whitespaces),
+                    captchaHash: isResend ? nil : captcha?.hash,
+                    resend: isResend
+                ),
+                requiresAuth: auth.currentUser != nil
+            ))
+            guard response.codeRequired, let maskedPhone = response.maskedPhone else {
+                await calculate(code: nil)
+                return
+            }
+            let seconds = response.resendInSeconds ?? 60
+            smsSent = SmsCodeSent(maskedPhone: maskedPhone, expiresInMinutes: response.expiresInMinutes ?? 5, resendInSeconds: seconds)
+            code = ""
+            resendAvailableAt = .now.addingTimeInterval(TimeInterval(seconds))
+        } catch let error as APIError {
+            show(error)
+            // A captcha is used once: a refused first send needs a new expression.
+            if !isResend { captcha = nil }
+        } catch {
+            submitError = .network
+        }
+    }
+
+    /// Saves the calculation and opens its result.
+    private func calculate(code: String?) async {
+        guard var request = form.makeRequest() else { return }
+        request.code = code
         isSubmitting = true
         submitError = nil
+        codeError = nil
         defer { isSubmitting = false }
 
         do {
             let result: CalculationResult = try await APIClient.shared.send(
-                Endpoint(method: .post, path: "calculator", body: request)
+                Endpoint(method: .post, path: "calculator", body: request, requiresAuth: auth.currentUser != nil)
             )
             // Pushed onto the app's path: a separate `navigationDestination` here broke the result's
             // own links (opening the consultation screen bounced back and forth).
             navigation.open(.calculatorResult(CalculatorSubmission(request: request, result: result)))
         } catch let error as APIError {
-            submitError = error
+            show(error)
         } catch {
             submitError = .network
+        }
+    }
+
+    /// Back to the number and a new captcha; the answers stay.
+    private func changeNumber() {
+        smsSent = nil
+        code = ""
+        codeError = nil
+        captcha = nil
+        submitError = nil
+    }
+
+    /// Puts the server's message under the code or captcha field, or below the step.
+    private func show(_ error: APIError) {
+        if let seconds = error.retryAfterSeconds {
+            resendAvailableAt = .now.addingTimeInterval(TimeInterval(seconds))
+        }
+        if let message = error.details?["code"], smsSent != nil {
+            codeError = message
+        } else if let message = error.details?["captchaInput"] {
+            captchaError = message
+        } else {
+            submitError = error
         }
     }
 

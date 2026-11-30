@@ -20,6 +20,9 @@ struct HomeView: View {
     /// Face ID is asked for once on launch; after that only the profile tab's button asks again.
     @State private var didPromptBiometricUnlock = false
     @State private var isOfferingBiometricUnlock = false
+    /// Waits for the phone confirmation to finish before Face ID is offered.
+    @State private var isBiometricOfferPending = false
+    @State private var isShowingAccountVerification = false
 
     var body: some View {
         TabView(selection: tabSelection) {
@@ -109,10 +112,34 @@ struct HomeView: View {
             didPromptBiometricUnlock = true
             Task { await auth.unlockWithBiometrics() }
         }
-        // After a password sign-in, offer Face ID once; the short wait lets the login sheet close first.
+        // A signed-in account without a confirmed phone confirms it first, like on the website.
+        // The short wait lets the login sheet close before the confirmation covers the app.
+        .onChange(of: auth.currentUser?.isPhoneVerified, initial: true) { _, isPhoneVerified in
+            guard isPhoneVerified == false, !isShowingAccountVerification else { return }
+            Task {
+                try? await Task.sleep(for: .milliseconds(isShowingLogin ? 700 : 0))
+                if auth.currentUser?.isPhoneVerified == false {
+                    isShowingAccountVerification = true
+                }
+            }
+        }
+        .fullScreenCover(isPresented: $isShowingAccountVerification, onDismiss: {
+            if isBiometricOfferPending, auth.currentUser != nil {
+                isOfferingBiometricUnlock = true
+            }
+            isBiometricOfferPending = false
+        }) {
+            AccountVerificationFlow()
+        }
+        // After a password or SMS sign-in, offer Face ID once; the short wait lets the login sheet
+        // close first. With the phone still to confirm, the offer waits until that is done.
         .onChange(of: auth.shouldOfferBiometricUnlock) { _, shouldOffer in
             guard shouldOffer else { return }
             auth.shouldOfferBiometricUnlock = false
+            guard auth.currentUser?.isPhoneVerified != false else {
+                isBiometricOfferPending = true
+                return
+            }
             Task {
                 try? await Task.sleep(for: .milliseconds(700))
                 isOfferingBiometricUnlock = true

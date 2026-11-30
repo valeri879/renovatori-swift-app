@@ -128,6 +128,55 @@ final class AuthViewModel: ObservableObject {
         offerBiometricUnlockIfAvailable()
     }
 
+    // MARK: SMS (website's "SMS-ით შესვლა" and phone confirmation)
+
+    /// Sends a login code to a number confirmed on an account. The first send needs the captcha;
+    /// `resend` asks for a new code for the same number without it.
+    func sendSmsLoginCode(phone: String, captcha: CallRequestCaptcha?, captchaAnswer: String, resend: Bool) async throws -> SmsCodeSent {
+        try await client.send(Endpoint(
+            method: .post,
+            path: "auth/sms-login/send",
+            body: SmsLoginSendRequest(
+                phone: phone,
+                captchaInput: resend ? nil : captchaAnswer,
+                captchaHash: resend ? nil : captcha?.hash,
+                resend: resend
+            )
+        ))
+    }
+
+    /// Signs in with the SMS code, like a password login.
+    func confirmSmsLogin(phone: String, code: String) async throws {
+        let bundle: TokenBundle = try await client.send(Endpoint(
+            method: .post,
+            path: "auth/sms-login/confirm",
+            body: SmsLoginConfirmRequest(phone: phone, code: code, device: UIDevice.current.name)
+        ))
+        signIn(with: bundle)
+        offerBiometricUnlockIfAvailable()
+    }
+
+    /// Sends a confirmation code to the signed-in user's number (or the number they typed instead).
+    func sendPhoneVerificationCode(phone: String) async throws -> SmsCodeSent {
+        try await client.send(Endpoint(
+            method: .post,
+            path: "auth/phone-verification/send",
+            body: PhoneVerificationSendRequest(phone: phone),
+            requiresAuth: true
+        ))
+    }
+
+    /// Confirms the number with the SMS code; the account now carries this number as confirmed.
+    func confirmPhoneVerification(phone: String, code: String) async throws {
+        let response: MeResponse = try await client.send(Endpoint(
+            method: .post,
+            path: "auth/phone-verification/confirm",
+            body: PhoneVerificationConfirmRequest(phone: phone, code: code),
+            requiresAuth: true
+        ))
+        state = .authenticated(response.user)
+    }
+
     /// Fetches the latest profile; signs out if the session can no longer be refreshed.
     func reloadUser() async throws {
         do {

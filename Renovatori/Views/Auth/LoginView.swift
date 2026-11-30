@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Email + password sign-in, with a link to registration.
+/// Email + password sign-in, with links to SMS login and registration.
 struct LoginView: View {
     @EnvironmentObject private var auth: AuthViewModel
 
@@ -47,6 +47,14 @@ struct LoginView: View {
 
             Section {
                 SubmitButton(title: "შესვლა", isLoading: isSubmitting, action: submit)
+            }
+
+            Section {
+                NavigationLink {
+                    SmsLoginView()
+                } label: {
+                    Label("SMS-ით შესვლა", systemImage: "message")
+                }
             }
 
             Section {

@@ -7,6 +7,9 @@ struct User: Codable, Identifiable, Equatable {
     /// File name under `/uploads/small/`, when the user uploaded a photo.
     let profileImage: String?
     let isAdmin, isModerator, isVerified: Bool
+    /// Phone confirmed with an SMS code. Signed-in users without it confirm the number first.
+    let isPhoneVerified: Bool
+    let phoneVerifiedAt: Date?
     /// Missing for some older accounts, so optional despite the API docs.
     let createdAt: Date?
 
@@ -19,6 +22,29 @@ struct User: Codable, Identifiable, Equatable {
 
     var profileImageURL: URL? {
         profileImage.map { SiteInfo.page("/uploads/small/\($0)") }
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case id, firstName, lastName, email, phoneNumber, profileImage
+        case isAdmin, isModerator, isVerified, isPhoneVerified, phoneVerifiedAt, createdAt
+    }
+
+    init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        id = try container.decode(String.self, forKey: .id)
+        firstName = try container.decode(String.self, forKey: .firstName)
+        lastName = try container.decode(String.self, forKey: .lastName)
+        email = try container.decode(String.self, forKey: .email)
+        phoneNumber = try container.decode(String.self, forKey: .phoneNumber)
+        profileImage = try container.decodeIfPresent(String.self, forKey: .profileImage)
+        isAdmin = try container.decode(Bool.self, forKey: .isAdmin)
+        isModerator = try container.decode(Bool.self, forKey: .isModerator)
+        isVerified = try container.decode(Bool.self, forKey: .isVerified)
+        // A server without SMS confirmation sends no flag: treat the number as fine, so the app
+        // never asks for a confirmation that server cannot do.
+        isPhoneVerified = try container.decodeIfPresent(Bool.self, forKey: .isPhoneVerified) ?? true
+        phoneVerifiedAt = try container.decodeIfPresent(Date.self, forKey: .phoneVerifiedAt)
+        createdAt = try container.decodeIfPresent(Date.self, forKey: .createdAt)
     }
 }
 

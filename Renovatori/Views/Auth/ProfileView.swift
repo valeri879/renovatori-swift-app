@@ -34,7 +34,7 @@ struct ProfileView: View {
 
             Section("კონტაქტი") {
                 contactRow("ელ-ფოსტა", value: user.email, systemImage: "envelope")
-                contactRow("ტელეფონი", value: user.phoneNumber, systemImage: "phone")
+                contactRow("ტელეფონი", value: user.phoneNumber, systemImage: "phone", isConfirmed: user.isPhoneVerified)
             }
 
             Section("ანგარიში") {
@@ -136,16 +136,25 @@ struct ProfileView: View {
     }
 
     /// Caption above the value, so long emails get the full row width instead of wrapping mid-word.
-    private func contactRow(_ title: String, value: String, systemImage: String) -> some View {
+    /// `isConfirmed` adds the phone's SMS confirmation mark next to the value.
+    private func contactRow(_ title: String, value: String, systemImage: String, isConfirmed: Bool? = nil) -> some View {
         Label {
             VStack(alignment: .leading, spacing: 2) {
                 Text(title)
                     .font(.caption)
                     .foregroundStyle(.secondary)
-                Text(value)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.7)
-                    .textSelection(.enabled)
+                HStack(spacing: 6) {
+                    Text(value)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.7)
+                        .textSelection(.enabled)
+                    if let isConfirmed {
+                        Image(systemName: isConfirmed ? "checkmark.seal.fill" : "exclamationmark.triangle.fill")
+                            .font(.footnote)
+                            .foregroundStyle(isConfirmed ? .green : .orange)
+                            .accessibilityLabel(isConfirmed ? "ნომერი დადასტურებულია" : "ნომერი არ არის დადასტურებული")
+                    }
+                }
             }
         } icon: {
             Image(systemName: systemImage)

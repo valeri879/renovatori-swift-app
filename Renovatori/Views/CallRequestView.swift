@@ -1,5 +1,4 @@
 import SwiftUI
-import WebKit
 
 /// "ზარის მოთხოვნა" (`views/pages/call-request-page`): phone links open it outside working hours.
 /// Sent to `POST /call-requests` with the web form's math captcha; signed-in users get their phone
@@ -255,40 +254,6 @@ struct CallRequestView: View {
                 errorMessage = APIError.network.message
             }
         }
-    }
-}
-
-/// Draws the captcha's SVG markup. The web shows it on a white card, so it stays white in dark mode.
-private struct CaptchaImage: UIViewRepresentable {
-    let svg: String
-
-    final class Coordinator {
-        var loadedSVG: String?
-    }
-
-    func makeCoordinator() -> Coordinator {
-        Coordinator()
-    }
-
-    func makeUIView(context: Context) -> WKWebView {
-        let webView = WKWebView(frame: .zero)
-        webView.isUserInteractionEnabled = false
-        webView.scrollView.isScrollEnabled = false
-        webView.isOpaque = false
-        webView.backgroundColor = .white
-        return webView
-    }
-
-    func updateUIView(_ webView: WKWebView, context: Context) {
-        // Typing in the form updates this view too; reload only for a new captcha.
-        guard context.coordinator.loadedSVG != svg else { return }
-        context.coordinator.loadedSVG = svg
-        webView.loadHTMLString("""
-            <!doctype html>
-            <html><head><meta name="viewport" content="width=200, initial-scale=1">
-            <style>html, body { margin: 0; background: #fff; } svg { display: block; }</style>
-            </head><body>\(svg)</body></html>
-            """, baseURL: nil)
     }
 }
 

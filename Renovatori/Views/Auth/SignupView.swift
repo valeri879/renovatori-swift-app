@@ -7,6 +7,7 @@ struct SignupView: View {
     }
 
     @EnvironmentObject private var auth: AuthViewModel
+    @Environment(\.dismiss) private var dismiss
 
     @State private var firstName = ""
     @State private var lastName = ""
@@ -114,6 +115,9 @@ struct SignupView: View {
                     email: trimmed.email,
                     password: password
                 )
+                // In the profile tab this screen sits on top of the login form, which now turns into
+                // the profile: close it (in the login sheet the whole sheet closes anyway).
+                dismiss()
             } catch let error as APIError where error.code == "email_taken" {
                 fieldErrors[.email] = error.message
             } catch let error as APIError {

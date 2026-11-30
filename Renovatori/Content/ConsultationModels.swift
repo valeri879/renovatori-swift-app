@@ -69,18 +69,18 @@ enum ConsultationPageData {
     static let packages: [ConsultationPackage] = [
         ConsultationPackage(
             name: "სტარტ პაკეტი",
-            price: 150,
+            price: 50,
             features: ["📋 ობიექტზე ვიზიტი", "📐 სარემონტო სივრცის აზომვა", "🧰 ძირითადი ხარჯთაღრიცხვა", "💬 მოკლე რეკომენდაციები"]
         ),
         ConsultationPackage(
             name: "სტანდარტ პაკეტი",
-            price: 250,
+            price: 150,
             features: ["📋 ობიექტის ვიზიტი და კონსულტაცია", "📐 სარემონტო სივრცის აზომვა", "📊 დეტალური ხარჯთაღრიცხვა (PDF)", "📸 ფოტო დოკუმენტაცია", "🕒 შედეგები 48 საათში"],
             isHighlighted: true
         ),
         ConsultationPackage(
             name: "პრემიუმ პაკეტი",
-            price: 400,
+            price: 300,
             features: ["🏠 სრული ობიექტის ანალიზი", "📐 სარემონტო სივრცის აზომვა", "📊 ზუსტი ხარჯთაღრიცხვა და მასალების სია", "📅 სამუშაო გეგმა + შემდგომი კონსულტაცია"]
         ),
     ]

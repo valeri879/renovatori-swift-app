@@ -39,6 +39,40 @@ struct CalculationRequest: Encodable, Hashable {
     let carcasType: String
     let rooms: [Room]
     let bathrooms: [Bathroom]
+    /// The SMS code that confirms `phoneNumber` (from `send-code`). Left out for the signed-in
+    /// owner of the confirmed number, who needs none.
+    var code: String?
+}
+
+/// Body of `POST /calculator/send-code`: the answers plus the captcha, or `resend` for a new code
+/// to the same number (no captcha then).
+struct CalculatorSendCodeRequest: Encodable {
+    let answers: CalculationRequest
+    let captchaInput: String?
+    let captchaHash: String?
+    let resend: Bool
+
+    private enum CodingKeys: String, CodingKey {
+        case captchaInput, captchaHash, resend
+    }
+
+    /// One flat object, like the website's form: the answers and the captcha side by side.
+    func encode(to encoder: Encoder) throws {
+        try answers.encode(to: encoder)
+        var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encodeIfPresent(captchaInput, forKey: .captchaInput)
+        try container.encodeIfPresent(captchaHash, forKey: .captchaHash)
+        try container.encode(resend, forKey: .resend)
+    }
+}
+
+/// Answer of `POST /calculator/send-code`.
+struct CalculatorSendCodeResponse: Decodable {
+    /// False for the signed-in owner of the confirmed number: the result needs no code.
+    let codeRequired: Bool
+    let maskedPhone: String?
+    let expiresInMinutes: Int?
+    let resendInSeconds: Int?
 }
 
 /// Response of `POST /calculator`.
