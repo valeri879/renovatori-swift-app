@@ -25,6 +25,7 @@ struct SmsLoginSendRequest: Encodable {
 
 struct SmsLoginConfirmRequest: Encodable {
     let phone, code, device: String
+    var supportsTwoFactor = true
 }
 
 struct PhoneVerificationSendRequest: Encodable {

@@ -145,7 +145,7 @@ private struct PackageCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text(package.name)
+            Text(package.title)
                 .font(.headline)
 
             Text(package.priceFormatted)

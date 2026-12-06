@@ -31,6 +31,16 @@ struct ContactBar: View {
             Spacer()
 
             HStack(spacing: 8) {
+                // The main WhatsApp number comes first, like the website's header.
+                if let whatsapp = contacts.mainWhatsapp, let url = whatsapp.link {
+                    Link(destination: url) {
+                        AssetIcon(name: "whatsapp-black", size: 16)
+                    }
+                    .secondaryButtonStyle()
+                    .buttonBorderShape(.circle)
+                    .tint(.primary)
+                    .accessibilityLabel("WhatsApp")
+                }
                 ForEach(contacts.socialLinks) { link in
                     if let url = link.link {
                         Link(destination: url) {

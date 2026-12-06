@@ -63,7 +63,7 @@ private struct MyProjectRow: View {
                         .background(isPublished ? Color.green : Color.gray, in: Capsule())
                 }
             }
-            Text(project.metaDescription.isEmpty ? "აღწერა არ არის დამატებული" : project.metaDescription)
+            Text(project.metaDescription.isEmpty ? L("აღწერა არ არის დამატებული") : project.metaDescription)
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
                 .lineLimit(3)

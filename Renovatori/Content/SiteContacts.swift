@@ -13,6 +13,18 @@ struct SiteContacts: Decodable, Equatable {
         let isMainPhone: Bool
     }
 
+    /// A WhatsApp number (admin: /admin/contacts). `url` is its chat link (`https://wa.me/995…`).
+    struct WhatsApp: Decodable, Hashable, Identifiable {
+        let id: String
+        let number: String
+        let display: String
+        let url: String
+        let label: String
+        let isMainWhatsapp: Bool
+
+        var link: URL? { URL(string: url) }
+    }
+
     struct Email: Decodable, Hashable, Identifiable {
         let id: String
         let email: String
@@ -51,12 +63,52 @@ struct SiteContacts: Decodable, Equatable {
     }
 
     let phones: [Phone]
+    /// Older servers send none.
+    var whatsapps: [WhatsApp] = []
     let emails: [Email]
     let socialLinks: [SocialLink]
     let workingHours: [WorkingHours]
 
     var mainPhone: Phone? { phones.first(where: \.isMainPhone) ?? phones.first }
     var mainEmail: Email? { emails.first(where: \.isMainEmail) ?? emails.first }
+    /// The header's WhatsApp button, like the website: only a number marked as the main one.
+    var mainWhatsapp: WhatsApp? { whatsapps.first(where: \.isMainWhatsapp) }
+
+    /// The WhatsApp chat the remote renovation page opens, with a first message in the app's language:
+    /// the main WhatsApp number, or the main phone when none is set (the website's rule).
+    func whatsappChat(message: String) -> URL? {
+        let number = mainWhatsapp?.number ?? mainPhone?.number
+        guard let number else { return nil }
+        var digits = number.filter(\.isNumber)
+        if digits.count == 9 { digits = "995" + digits }
+        guard digits.count >= 11 else { return nil }
+        var components = URLComponents(string: "https://wa.me/\(digits)")
+        if !message.isEmpty {
+            components?.queryItems = [URLQueryItem(name: "text", value: message)]
+        }
+        return components?.url
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case phones, whatsapps, emails, socialLinks, workingHours
+    }
+
+    init(phones: [Phone], whatsapps: [WhatsApp] = [], emails: [Email], socialLinks: [SocialLink], workingHours: [WorkingHours]) {
+        self.phones = phones
+        self.whatsapps = whatsapps
+        self.emails = emails
+        self.socialLinks = socialLinks
+        self.workingHours = workingHours
+    }
+
+    init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        phones = try container.decode([Phone].self, forKey: .phones)
+        whatsapps = try container.decodeIfPresent([WhatsApp].self, forKey: .whatsapps) ?? []
+        emails = try container.decode([Email].self, forKey: .emails)
+        socialLinks = try container.decode([SocialLink].self, forKey: .socialLinks)
+        workingHours = try container.decode([WorkingHours].self, forKey: .workingHours)
+    }
 
     /// Whether it is working time in Georgia, whatever time zone the phone is in. Like the web,
     /// phone links call only then and open the call request form otherwise.
@@ -84,7 +136,7 @@ struct SiteContacts: Decodable, Equatable {
             SocialLink(id: "instagram", title: "Instagram", url: "https://www.instagram.com/renovatori/"),
             SocialLink(id: "tiktok", title: "TikTok", url: "https://www.tiktok.com/@renovatori"),
         ],
-        workingHours: [WorkingHours(id: "hours", weekdays: [1, 2, 3, 4, 5], daysLabel: "ორშაბათი - პარასკევი", daysShortLabel: "ორშ-პარ", opensAt: "10:00", closesAt: "18:00")]
+        workingHours: [WorkingHours(id: "hours", weekdays: [1, 2, 3, 4, 5], daysLabel: L("ორშაბათი - პარასკევი"), daysShortLabel: L("ორშ-პარ"), opensAt: "10:00", closesAt: "18:00")]
     )
 }
 

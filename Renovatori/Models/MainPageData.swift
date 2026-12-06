@@ -1,4 +1,4 @@
-import Foundation
+import SwiftUI
 
 /// The website the app mirrors. Phones, emails and social links come from `SiteContacts`.
 enum SiteInfo {
@@ -6,6 +6,13 @@ enum SiteInfo {
 
     static func page(_ path: String) -> URL {
         baseURL.appending(path: path)
+    }
+
+    /// The page in the app's language, like the website's `localePath`: Georgian at the root,
+    /// English and Russian under `/en` and `/ru` (for sharing and the in-app browser).
+    static func localizedPage(_ path: String) -> URL {
+        let language = AppLanguage.current
+        return language == .ka ? page(path) : page("/\(language.rawValue)\(path)")
     }
 }
 
@@ -26,10 +33,14 @@ enum AppRoute: Hashable {
     /// Booking form, preselected with a package name from `ConsultationPageData.packages`.
     case consultationOrder(String)
     case contact
+    /// "დისტანციური რემონტი": the page for clients living abroad.
+    case remoteRenovation
     /// "ზარის მოთხოვნა": phone links open it outside working hours.
     case callRequest
     case emailVerification
     case passwordChange
+    /// "ორდონიანი ავტორიზაცია" settings.
+    case twoFactorSettings
     /// "ანგარიშის წაშლა". Not in `requiresAccount`: it stays open after the deletion signs the user out,
     /// to show the result.
     case accountDeletion
@@ -43,7 +54,7 @@ enum AppRoute: Hashable {
     /// Screens that need a signed-in account; they are closed when the session ends.
     var requiresAccount: Bool {
         switch self {
-        case .profile, .emailVerification, .passwordChange, .myProjects, .expenses, .expenseDetail: true
+        case .profile, .emailVerification, .passwordChange, .twoFactorSettings, .myProjects, .expenses, .expenseDetail: true
         default: false
         }
     }
@@ -56,7 +67,11 @@ enum AppRoute: Hashable {
         let bareHost = host.hasPrefix("www.") ? String(host.dropFirst(4)) : host
         guard siteHosts.contains(bareHost) else { return nil }
 
-        let parts = url.pathComponents.filter { $0 != "/" }
+        var parts = url.pathComponents.filter { $0 != "/" }
+        // `/en/blog/…`, `/ru/prices`: the same screens in another language.
+        if let first = parts.first, AppLanguage(rawValue: first) != nil {
+            parts.removeFirst()
+        }
         switch (parts.first, parts.count) {
         case ("blog", 2): self = .blogPost(parts[1])
         case ("blog-list", 1): self = .blog
@@ -68,6 +83,7 @@ enum AppRoute: Hashable {
         case ("calculator", 1): self = .calculator
         case ("consultation", 1): self = .consultation
         case ("contact", 1): self = .contact
+        case ("remote-renovation", 1): self = .remoteRenovation
         case ("call-request", 1): self = .callRequest
         default: return nil
         }
@@ -75,7 +91,8 @@ enum AppRoute: Hashable {
 }
 
 struct NavItem: Identifiable {
-    let title: String
+    /// Looked up in the app's language where it is shown.
+    let title: LocalizedStringKey
     let path: String
     var symbol: String?
     /// When set, the item opens this in-app screen instead of the website page.
@@ -85,33 +102,14 @@ struct NavItem: Identifiable {
 
 struct Service: Identifiable {
     let icon: String
-    let title: String
-    let text: String
+    let title: LocalizedStringKey
+    let text: LocalizedStringKey
     var id: String { icon }
-}
-
-struct PricePackage: Identifiable {
-    let title: String
-    let pricePerSquareMeter: Int
-    /// The package's article, opened with the app's native blog screen.
-    let blogID: String
-    var id: String { title }
-
-    /// "მწვანე კარკასი" -> "მწვანე", for the narrow comparison columns.
-    var shortTitle: String {
-        title.split(separator: " ").first.map(String.init) ?? title
-    }
-}
-
-/// One `tbody` row of the package comparison table.
-enum PriceRow {
-    case category(String)
-    case option(String, included: [Bool])
 }
 
 struct Partner: Identifiable {
     let name: String
-    let profession: String
+    let profession: LocalizedStringKey
     let imageURL: URL?
     var id: String { name }
 }
@@ -132,6 +130,7 @@ enum MainPageData {
         NavItem(title: "ფასები", path: "/prices", symbol: "tag", route: .prices),
         NavItem(title: "ბლოგი", path: "/blog-list", symbol: "newspaper", route: .blog),
         NavItem(title: "პროექტები", path: "/projects", symbol: "hammer", route: .projects),
+        NavItem(title: "რემონტი საზღვარგარეთიდან", path: "/remote-renovation", symbol: "globe", route: .remoteRenovation),
         NavItem(title: "ხშირად დასმული კითხვები", path: "/faq", symbol: "questionmark.circle", route: .faq),
         NavItem(title: "კონტაქტი", path: "/contact", symbol: "phone", route: .contact),
     ]
@@ -169,63 +168,15 @@ enum MainPageData {
         ),
     ]
 
-    static let pricePackages: [PricePackage] = [
-        PricePackage(title: "მწვანე კარკასი", pricePerSquareMeter: 550, blogID: "693e40002ed62d127ab05108"),
-        PricePackage(title: "თეთრი კარკასი", pricePerSquareMeter: 600, blogID: "693e40342ed62d127ab0510e"),
-        PricePackage(title: "შავი კარკასი", pricePerSquareMeter: 700, blogID: "693d8d61291bc84d00b6f427"),
-    ]
-
-    static let priceRows: [PriceRow] = [
-        .category("ელექტრო სამონტაჟო მომსახურება"),
-        .option("დაკაბელება", included: [false, true, true]),
-        .option("დენცქვიტები (ყუთები)", included: [true, true, true]),
-        .option("რევერსული ჩამრთველები (ყუთები)", included: [false, true, true]),
-        .option("ორ ან მეტ კლავიშიანი შუქის ასანთები (ყუთები)", included: [true, true, true]),
-        .option("ინტერნეტ კაბელის გაყვანა ოთახებში", included: [false, true, true]),
-
-        .category("სანტექნიკა / წყალმომარაგება"),
-        .option("მილსადენების გაყვანა", included: [false, true, true]),
-        .option("ტრაპის და საკანალიზაციო სისტემის გაკეთება", included: [false, true, true]),
-        .option("გათბობის ქვაბის მონტაჟი", included: [true, true, true]),
-        .option("რადიატორების მონტაჟი", included: [true, true, true]),
-        .option("იატაკის გათბობის მონტაჟი", included: [false, true, true]),
-        .option("საშრობის მონტაჟი", included: [true, true, true]),
-        .option("ხელსაბანის მონტაჟი", included: [true, true, true]),
-        .option("დუშის შემრევი ონკანის მონტაჟი", included: [true, true, true]),
-
-        .category("იატაკი"),
-        .option("იატაკის მოხვეწა", included: [false, false, true]),
-        .option("ლამინირებული იატაკის დაგება", included: [true, true, true]),
-        .option("კაფელი / მეტლახი / გრანიტის მონტაჟი", included: [true, true, true]),
-        .option("პლასტმასის / მდფ-ის პლინტუსის მონტაჟი", included: [true, true, true]),
-
-        .category("კედლები"),
-        .option("შიდა კედლების (ტიხრების) აშენება", included: [false, false, true]),
-        .option("ლესვა (გიპერი)", included: [false, false, true]),
-        .option("ცემენტით ლესვა აბაზანაში", included: [true, true, true]),
-        .option("ფითხის სამუშაოები", included: [true, true, true]),
-        .option("ჭერსა და კედელს შორისი ქაფის დაყენება", included: [true, true, true]),
-        .option("სამღებრო სამუშაოები", included: [true, true, true]),
-        .option("შპალერის სამუშაოები", included: [true, true, true]),
-
-        .category("ჭერი"),
-        .option("თაბაშირ მუყაოს მონტაჟი", included: [true, true, true]),
-        .option("ფრანგული გასაჭიმი ჭერის მონტაჟი", included: [true, true, true]),
-
-        .category("კარები"),
-        .option("MDF კარის მონტაჟი", included: [true, true, true]),
-        .option("კარის ჩამკეტის მონტაჟი", included: [true, true, true]),
-    ]
-
-    static let partners: [Partner] = [
-        Partner(name: "ვალერი", profession: "პროექტის ხელმძღვანელი", imageURL: upload("1778940432071-768714604.jpg")),
-        Partner(name: "გიგა", profession: "პროექტის ხელმძღვანელი", imageURL: upload("1778940904146-256162493.jpg")),
-        Partner(name: "კოტე", profession: "პროექტის ხელმძღვანელი", imageURL: upload("1778940672827-574297705.jpg")),
-        Partner(name: "სალომე", profession: "ინტერიერის დიზაინერი", imageURL: upload("1778939888551-94502995.jpg")),
-        Partner(name: "გიორგი", profession: "სანტექნიკი, ბოილერის სპეციალისტი, ჩასაშენებელი უნიტაზის სპეციალისტი", imageURL: nil),
-        Partner(name: "ზურა", profession: "ფრანგული ჭერის სპეციალისტი", imageURL: upload("1776793971446-594387919.jpg")),
-        Partner(name: "თორნიკე", profession: "ელექტრიკოსი", imageURL: nil),
-    ]
+    static var partners: [Partner] { [
+        Partner(name: L("ვალერი"), profession: "პროექტის ხელმძღვანელი", imageURL: upload("1778940432071-768714604.jpg")),
+        Partner(name: L("გიგა"), profession: "პროექტის ხელმძღვანელი", imageURL: upload("1778940904146-256162493.jpg")),
+        Partner(name: L("კოტე"), profession: "პროექტის ხელმძღვანელი", imageURL: upload("1778940672827-574297705.jpg")),
+        Partner(name: L("სალომე"), profession: "ინტერიერის დიზაინერი", imageURL: upload("1778939888551-94502995.jpg")),
+        Partner(name: L("გიორგი"), profession: "სანტექნიკი, ბოილერის სპეციალისტი, ჩასაშენებელი უნიტაზის სპეციალისტი", imageURL: nil),
+        Partner(name: L("ზურა"), profession: "ფრანგული ჭერის სპეციალისტი", imageURL: upload("1776793971446-594387919.jpg")),
+        Partner(name: L("თორნიკე"), profession: "ელექტრიკოსი", imageURL: nil),
+    ] }
 
     private static func upload(_ fileName: String) -> URL {
         SiteInfo.page("/uploads/small/\(fileName)")

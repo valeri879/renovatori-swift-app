@@ -82,11 +82,22 @@ struct ProfileView: View {
                 NavigationLink(value: AppRoute.passwordChange) {
                     Label("პაროლის შეცვლა", systemImage: "key")
                 }
+                NavigationLink(value: AppRoute.twoFactorSettings) {
+                    LabeledContent {
+                        Text(user.twoFactorEnabled ? "ჩართულია" : "გამორთულია")
+                    } label: {
+                        Label("ორდონიანი ავტორიზაცია", systemImage: "lock.shield")
+                    }
+                }
                 if let biometry = BiometricAuth.availableKind {
                     Toggle(isOn: biometricUnlock) {
                         Label("\(biometry.title)-ით შესვლა", systemImage: biometry.systemImage)
                     }
                 }
+            }
+
+            Section {
+                LanguagePicker()
             }
 
             Section {
@@ -137,7 +148,7 @@ struct ProfileView: View {
 
     /// Caption above the value, so long emails get the full row width instead of wrapping mid-word.
     /// `isConfirmed` adds the phone's SMS confirmation mark next to the value.
-    private func contactRow(_ title: String, value: String, systemImage: String, isConfirmed: Bool? = nil) -> some View {
+    private func contactRow(_ title: LocalizedStringKey, value: String, systemImage: String, isConfirmed: Bool? = nil) -> some View {
         Label {
             VStack(alignment: .leading, spacing: 2) {
                 Text(title)

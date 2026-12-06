@@ -159,6 +159,9 @@ actor APIClient {
         var request = URLRequest(url: url)
         request.httpMethod = endpoint.method.rawValue
         request.setValue("application/json", forHTTPHeaderField: "Accept")
+        // The server answers in the app's language (content, labels, error messages); without the
+        // header it keeps Georgian, which is what older app versions get.
+        request.setValue(AppLanguage.current.rawValue, forHTTPHeaderField: "X-Language")
         if let accessToken {
             request.setValue("Bearer \(accessToken)", forHTTPHeaderField: "Authorization")
         }
@@ -183,7 +186,7 @@ actor APIClient {
             if let envelope = try? JSONDecoder.api.decode(APIErrorEnvelope.self, from: data) {
                 throw APIError(status: status, body: envelope.error)
             }
-            throw APIError(status: status, code: "http_\(status)", message: "სერვერის შეცდომა (\(status)).")
+            throw APIError(status: status, code: "http_\(status)", message: L("სერვერის შეცდომა (\(status))."))
         }
 
         do {

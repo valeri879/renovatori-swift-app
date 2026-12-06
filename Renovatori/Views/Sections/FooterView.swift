@@ -24,6 +24,11 @@ struct FooterView: View {
             }
             .pickerStyle(.segmented)
 
+            // ka / en / ru, like the website's language menu.
+            LanguagePicker()
+                .pickerStyle(.segmented)
+                .labelsHidden()
+
             #if DEBUG
             // Temporary: switches the backend between the local server and renovatori.ge.
             Toggle(isOn: Binding(
@@ -42,7 +47,7 @@ struct FooterView: View {
             #endif
 
             // App Store review needs the privacy policy reachable inside the app; it opens in the in-app browser.
-            Link("კონფიდენციალურობის პოლიტიკა", destination: SiteInfo.page("/privacy-policy"))
+            Link("კონფიდენციალურობის პოლიტიკა", destination: SiteInfo.localizedPage("/privacy-policy"))
                 .font(.footnote)
 
             VStack(spacing: 4) {

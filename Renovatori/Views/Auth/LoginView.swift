@@ -11,6 +11,8 @@ struct LoginView: View {
     @State private var isShowingForgotPassword = false
     /// Shown after a successful password reset.
     @State private var infoMessage: String?
+    /// The account has two-step login on: its second step opens.
+    @State private var twoFactorChallenge: TwoFactorChallenge?
 
     var body: some View {
         Form {
@@ -73,16 +75,19 @@ struct LoginView: View {
                 email = resetEmail
                 password = ""
                 errorMessage = nil
-                infoMessage = "პაროლი შეიცვალა. შედით ახალი პაროლით."
+                infoMessage = L("პაროლი შეიცვალა. შედით ახალი პაროლით.")
                 isShowingForgotPassword = false
             }
+        }
+        .navigationDestination(item: $twoFactorChallenge) { challenge in
+            TwoFactorLoginView(challenge: challenge)
         }
     }
 
     private func submit() {
         let trimmedEmail = email.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmedEmail.isEmpty, !password.isEmpty else {
-            errorMessage = "ელ-ფოსტა და პაროლი სავალდებულოა."
+            errorMessage = L("ელ-ფოსტა და პაროლი სავალდებულოა.")
             return
         }
 
@@ -92,9 +97,9 @@ struct LoginView: View {
         Task {
             defer { isSubmitting = false }
             do {
-                try await auth.login(email: trimmedEmail, password: password)
+                twoFactorChallenge = try await auth.login(email: trimmedEmail, password: password)
             } catch let error as APIError where error.status == 401 {
-                errorMessage = "ელ-ფოსტა ან პაროლი არასწორია"
+                errorMessage = L("ელ-ფოსტა ან პაროლი არასწორია")
             } catch let error as APIError {
                 errorMessage = error.message
             } catch {

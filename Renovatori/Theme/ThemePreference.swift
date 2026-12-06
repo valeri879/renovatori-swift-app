@@ -11,9 +11,9 @@ enum ThemePreference: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .light: "ღია"
-        case .system: "სისტემური"
-        case .dark: "მუქი"
+        case .light: L("ღია")
+        case .system: L("სისტემური")
+        case .dark: L("მუქი")
         }
     }
 

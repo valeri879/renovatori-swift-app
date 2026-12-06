@@ -1,132 +1,123 @@
 import SwiftUI
 
-/// "კარკასული რემონტის ფასები" on the main page.
+/// The package comparison on the main page (`components/price-list.component.pug`), loaded from
+/// `GET /prices` like the prices screen.
 struct PricesSection: View {
+    @StateObject private var model = PriceListViewModel()
+
     var body: some View {
-        VStack(spacing: 16) {
-            SectionHeader(
-                title: "კარკასული რემონტის ფასები",
-                subtitle: "ჩვენ გთავაზობთ სრულ სარემონტო მომსახურებას მაქსიმალურად მისაღები ფასებით."
-            )
-            PriceComparison()
+        Group {
+            if let priceList = model.priceList {
+                VStack(spacing: 16) {
+                    SectionHeader(serverTitle: priceList.comparison.title, subtitle: priceList.comparison.subtitle)
+                    PriceComparison(comparison: priceList.comparison)
+                }
+            } else if model.error == nil {
+                ProgressView()
+                    .frame(maxWidth: .infinity, minHeight: 120)
+            }
+            // A failed load leaves the section out; the rest of the page still works.
         }
         .padding(.horizontal)
+        .task {
+            if model.priceList == nil { await model.load() }
+        }
     }
 }
 
 /// `price-list.component.pug`: package comparison with a collapsible group per work category.
 struct PriceComparison: View {
+    let comparison: PriceList.Comparison
     /// The main page opens only the first category; the prices screen opens all of them.
     var expandsAllCategories = false
 
-    private let columnWidth: CGFloat = 64
+    private let columnWidth: CGFloat = 56
 
     var body: some View {
         GroupBox {
             VStack(spacing: 12) {
                 packageHeader
                 Divider()
-                ForEach(Array(categories.enumerated()), id: \.offset) { index, category in
+                ForEach(Array(comparison.sections.enumerated()), id: \.element.id) { index, section in
                     CategoryGroup(
-                        category: category,
+                        section: section,
                         columnWidth: columnWidth,
+                        includedText: comparison.includedText ?? L("შედის"),
+                        notIncludedText: comparison.notIncludedText ?? L("არ შედის"),
                         startsExpanded: expandsAllCategories || index == 0
                     )
-                    if index < categories.count - 1 {
+                    if index < comparison.sections.count - 1 {
                         Divider()
                     }
                 }
             }
-        } label: {
-            VStack(alignment: .leading, spacing: 2) {
-                Text("პაკეტების შედარება")
-                    .font(.headline)
-                Text("აირჩიეთ თქვენთვის სასურველი კარკასის პაკეტი სერვისების მიხედვით.")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-            }
-            .padding(.bottom, 8)
         }
     }
 
     private var packageHeader: some View {
         HStack(alignment: .bottom, spacing: 0) {
-            Text("ოპცია")
+            Text(comparison.workColumn)
                 .font(.caption.bold())
                 .foregroundStyle(.secondary)
                 .frame(maxWidth: .infinity, alignment: .leading)
 
-            ForEach(MainPageData.pricePackages) { package in
-                NavigationLink(value: AppRoute.blogPost(package.blogID)) {
+            ForEach(comparison.packages) { package in
+                NavigationLink(value: AppRoute.blogPost(package.blogId)) {
                     VStack(spacing: 2) {
-                        Text(package.shortTitle)
-                            .font(.caption.bold())
-                        Text("\(package.pricePerSquareMeter) ₾/მ²")
+                        Text(package.title)
+                            .font(.caption2.bold())
+                            .multilineTextAlignment(.center)
+                            .lineLimit(3)
+                            .minimumScaleFactor(0.8)
+                        Text(package.priceText)
                             .font(.caption2)
                             .foregroundStyle(.secondary)
+                            .multilineTextAlignment(.center)
+                            .lineLimit(2)
+                            .minimumScaleFactor(0.7)
                     }
                 }
                 .frame(width: columnWidth)
             }
         }
     }
-
-    /// Splits the flat table rows into categories with their options.
-    private var categories: [PriceCategory] {
-        var result: [PriceCategory] = []
-        for row in MainPageData.priceRows {
-            switch row {
-            case .category(let title):
-                result.append(PriceCategory(title: title, options: []))
-            case .option(let title, let included):
-                result[result.count - 1].options.append(PriceOption(title: title, included: included))
-            }
-        }
-        return result
-    }
-}
-
-private struct PriceCategory {
-    let title: String
-    var options: [PriceOption]
-}
-
-private struct PriceOption {
-    let title: String
-    let included: [Bool]
 }
 
 private struct CategoryGroup: View {
-    let category: PriceCategory
+    let section: PriceList.Section
     let columnWidth: CGFloat
+    let includedText: String
+    let notIncludedText: String
     @State private var isExpanded: Bool
 
-    init(category: PriceCategory, columnWidth: CGFloat, startsExpanded: Bool) {
-        self.category = category
+    init(section: PriceList.Section, columnWidth: CGFloat, includedText: String, notIncludedText: String, startsExpanded: Bool) {
+        self.section = section
         self.columnWidth = columnWidth
+        self.includedText = includedText
+        self.notIncludedText = notIncludedText
         _isExpanded = State(initialValue: startsExpanded)
     }
 
     var body: some View {
         DisclosureGroup(isExpanded: $isExpanded) {
             VStack(spacing: 10) {
-                ForEach(category.options, id: \.title) { option in
+                ForEach(section.rows) { row in
                     HStack(spacing: 0) {
-                        Text(option.title)
+                        Text(row.title)
                             .font(.subheadline)
                             .frame(maxWidth: .infinity, alignment: .leading)
-                        ForEach(Array(option.included.enumerated()), id: \.offset) { _, isIncluded in
+                        ForEach(Array(row.included.enumerated()), id: \.offset) { _, isIncluded in
                             Image(systemName: isIncluded ? "checkmark.circle.fill" : "xmark.circle")
                                 .foregroundStyle(isIncluded ? .green : .red)
                                 .frame(width: columnWidth)
-                                .accessibilityLabel(isIncluded ? "შედის" : "არ შედის")
+                                .accessibilityLabel(isIncluded ? includedText : notIncludedText)
                         }
                     }
                 }
             }
             .padding(.top, 10)
         } label: {
-            Text(category.title)
+            Text(section.title)
                 .font(.subheadline.bold())
         }
         .tint(.primary)

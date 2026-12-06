@@ -11,7 +11,7 @@ struct ProjectsListView: View {
 
         var title: String {
             switch self {
-            case .all: "ყველა პროექტი"
+            case .all: L("ყველა პროექტი")
             case .published: "გამოქვეყნებული"
             case .draft: "დრაფტი"
             }

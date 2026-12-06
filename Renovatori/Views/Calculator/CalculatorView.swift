@@ -116,18 +116,18 @@ struct CalculatorView: View {
     private var areaStep: some View {
         VStack(alignment: .leading, spacing: 20) {
             CalculatorField(
-                title: "📐 სახლის ფართობი (გარდა აივნისა)",
-                hint: "ჩაწერეთ თქვენი ბინის სრული ფართობი, იმ შეთხვევაში თუ გეგმავთ აბაზანის რემონტსაც - თუ არა, ჩაწერეთ აბაზანის ფართობის გამოკლებით.",
+                title: L("📐 სახლის ფართობი (გარდა აივნისა)"),
+                hint: L("ჩაწერეთ თქვენი ბინის სრული ფართობი, იმ შეთხვევაში თუ გეგმავთ აბაზანის რემონტსაც - თუ არა, ჩაწერეთ აბაზანის ფართობის გამოკლებით."),
                 helpBlogID: CalculatorForm.HelpBlog.area,
-                placeholder: "მაგ: 55",
+                placeholder: L("მაგ: 55"),
                 text: $form.totalArea,
                 keyboard: .decimalPad,
                 error: form.numberError(form.totalArea)
             )
             CalculatorField(
-                title: "🏢 სართული",
-                hint: "ჩაწერეთ სართული, რომელზეც მდებარეობს ბინა. თუ პირველ სართულზეა, მიუთითეთ 1.",
-                placeholder: "მაგ: 8",
+                title: L("🏢 სართული"),
+                hint: L("ჩაწერეთ სართული, რომელზეც მდებარეობს ბინა. თუ პირველ სართულზეა, მიუთითეთ 1."),
+                placeholder: L("მაგ: 8"),
                 text: $form.floor,
                 keyboard: .numberPad,
                 error: form.integerError(form.floor)
@@ -159,8 +159,8 @@ struct CalculatorView: View {
 
     private var phoneField: some View {
         CalculatorField(
-            title: "📱 თქვენი ტელეფონის ნომერი",
-            hint: "ბოლო ნაბიჯი: ჩაწერე თქვენი აქტიური ტელეფონის ნომერი +995 ფორმატის გარეშე, მაგალითად 579123123. ფასის დადგენის შემდეგ საჭიროების შემთხვევაში დაგიკავშირდებით.",
+            title: L("📱 თქვენი ტელეფონის ნომერი"),
+            hint: L("ბოლო ნაბიჯი: ჩაწერე თქვენი აქტიური ტელეფონის ნომერი +995 ფორმატის გარეშე, მაგალითად 579123123. ფასის დადგენის შემდეგ საჭიროების შემთხვევაში დაგიკავშირდებით."),
             placeholder: "მაგ: 579123123",
             text: $form.phoneNumber,
             keyboard: .numberPad,
@@ -176,26 +176,26 @@ struct CalculatorView: View {
     private var buildingStep: some View {
         VStack(alignment: .leading, spacing: 20) {
             VStack(alignment: .leading, spacing: 6) {
-                FieldLabel(title: "🛗 ლიფტი")
-                FieldHint(text: "აირჩიეთ ლიფტის ტიპი თქვენს კორპუსში. თუ ლიფტი არ არის, მონიშნეთ „არა“.")
+                FieldLabel(title: L("🛗 ლიფტი"))
+                FieldHint(text: L("აირჩიეთ ლიფტის ტიპი თქვენს კორპუსში. თუ ლიფტი არ არის, მონიშნეთ „არა“."))
                 Picker("ლიფტი", selection: $form.elevator) {
                     ForEach(CalculatorForm.Elevator.allCases) { Text($0.title).tag($0) }
                 }
                 .pickerStyle(.segmented)
             }
             CalculatorField(
-                title: "📏 ჭერის სიმაღლე (სანტიმეტრებში)",
-                hint: "ჩაწერეთ სუფთა სიმაღლე სანტიმეტრებში, მაგალითად 280 ან 300.",
-                placeholder: "მაგ: 290",
+                title: L("📏 ჭერის სიმაღლე (სანტიმეტრებში)"),
+                hint: L("ჩაწერეთ სუფთა სიმაღლე სანტიმეტრებში, მაგალითად 280 ან 300."),
+                placeholder: L("მაგ: 290"),
                 text: $form.height,
                 keyboard: .decimalPad,
                 error: form.numberError(form.height)
             )
             CalculatorField(
-                title: "🚰 სველი წერტილები",
-                hint: "სველ წერტილებს წარმოადგენს, ცივი-ცხელი წყალი, კანალიზაცია, ტრაპი, შემრევი ონკანი, გათბობოის რადიატორი.",
+                title: L("🚰 სველი წერტილები"),
+                hint: L("სველ წერტილებს წარმოადგენს, ცივი-ცხელი წყალი, კანალიზაცია, ტრაპი, შემრევი ონკანი, გათბობოის რადიატორი."),
                 helpBlogID: CalculatorForm.HelpBlog.fields,
-                placeholder: "მაგ: 3",
+                placeholder: L("მაგ: 3"),
                 text: $form.wetAreas,
                 keyboard: .numberPad,
                 error: form.integerError(form.wetAreas)
@@ -206,25 +206,25 @@ struct CalculatorView: View {
     private var installationsStep: some View {
         VStack(alignment: .leading, spacing: 20) {
             CalculatorField(
-                title: "🚪 შიდა კარი (MDF-ის შიდა კარი)",
-                hint: "მიუთითეთ მხოლოდ შიდა MDF კარების რაოდენობა. თუ კარები არ იცვლება, ჩაწერეთ 0.",
+                title: L("🚪 შიდა კარი (MDF-ის შიდა კარი)"),
+                hint: L("მიუთითეთ მხოლოდ შიდა MDF კარების რაოდენობა. თუ კარები არ იცვლება, ჩაწერეთ 0."),
                 helpBlogID: CalculatorForm.HelpBlog.fields,
-                placeholder: "მაგ: 3",
+                placeholder: L("მაგ: 3"),
                 text: $form.doors,
                 keyboard: .numberPad,
                 error: form.integerError(form.doors)
             )
             CalculatorField(
-                title: "🔥 ბოილერი (ცენტრალური გათბობის ქვაბი(ები))",
-                hint: "ჩაწერეთ ცენტრალური გათბობის ქვაბების რაოდენობა.",
-                placeholder: "მაგ: 1",
+                title: L("🔥 ბოილერი (ცენტრალური გათბობის ქვაბი(ები))"),
+                hint: L("ჩაწერეთ ცენტრალური გათბობის ქვაბების რაოდენობა."),
+                placeholder: L("მაგ: 1"),
                 text: $form.boilers,
                 keyboard: .numberPad,
                 error: form.integerError(form.boilers)
             )
             VStack(alignment: .leading, spacing: 6) {
-                FieldLabel(title: "🧩 იატაკის მოხვეწა (ტიაშკა)")
-                FieldHint(text: "აირჩიეთ „კი“, თუ საჭიროა იატაკის მოხვეწის (ტიაშკის) შესრულება.")
+                FieldLabel(title: L("🧩 იატაკის მოხვეწა (ტიაშკა)"))
+                FieldHint(text: L("აირჩიეთ „კი“, თუ საჭიროა იატაკის მოხვეწის (ტიაშკის) შესრულება."))
                 Picker("იატაკის მოხვეწა", selection: $form.screeding) {
                     Text("კი").tag(true)
                     Text("არა").tag(false)
@@ -236,8 +236,8 @@ struct CalculatorView: View {
 
     private var demolitionStep: some View {
         VStack(alignment: .leading, spacing: 6) {
-            FieldLabel(title: "♻️ დემონტაჟი (იატაკის აყრა, კედლების ჩამოხევა, კაფელის დემონტაჟი)")
-            FieldHint(text: "მონიშნეთ იმ შემთხვევაში, თუ გასაკეთებელია სრული დემონტაჟი, კედლები, აბაზანა, იატაკი, ჭერი")
+            FieldLabel(title: L("♻️ დემონტაჟი (იატაკის აყრა, კედლების ჩამოხევა, კაფელის დემონტაჟი)"))
+            FieldHint(text: L("მონიშნეთ იმ შემთხვევაში, თუ გასაკეთებელია სრული დემონტაჟი, კედლები, აბაზანა, იატაკი, ჭერი"))
             Toggle("დემონტაჟი", isOn: $form.removal)
                 .padding(.top, 4)
         }
@@ -246,8 +246,8 @@ struct CalculatorView: View {
     private var roomsStep: some View {
         VStack(alignment: .leading, spacing: 20) {
             VStack(alignment: .leading, spacing: 6) {
-                FieldLabel(title: "არსებული მდგომარეობა (მწვანე, თეთრი, შავი კარკასი)")
-                FieldHint(text: "მონიშნეთ ბინის მიმდინარე მდგომარეობა, რათა სწორად დაითვალოს სამუშაოების მოცულობა.")
+                FieldLabel(title: L("არსებული მდგომარეობა (მწვანე, თეთრი, შავი კარკასი)"))
+                FieldHint(text: L("მონიშნეთ ბინის მიმდინარე მდგომარეობა, რათა სწორად დაითვალოს სამუშაოების მოცულობა."))
                 VStack(spacing: 0) {
                     ForEach(CalculatorForm.CarcasType.allCases) { type in
                         CarcasTypeRow(type: type, isSelected: form.carcasType == type) {
@@ -356,7 +356,7 @@ struct CalculatorView: View {
             await sendCode(isResend: false)
         } else {
             guard code.count == 6 else {
-                codeError = "ჩაწერეთ 6-ნიშნა კოდი."
+                codeError = L("ჩაწერეთ 6-ნიშნა კოდი.")
                 return
             }
             await calculate(code: code)
@@ -371,7 +371,7 @@ struct CalculatorView: View {
         captchaError = nil
         codeError = nil
         if !isResend, captchaAnswer.trimmingCharacters(in: .whitespaces).isEmpty {
-            captchaError = "ჩაწერეთ მაგალითის პასუხი"
+            captchaError = L("ჩაწერეთ მაგალითის პასუხი")
             return
         }
 
@@ -579,40 +579,40 @@ private struct RoomCard: View {
         GroupBox {
             VStack(alignment: .leading, spacing: 16) {
                 CalculatorField(
-                    title: "📐 ფართობი",
-                    hint: "ჩაწერეთ ოთახის იატაკის ფართობი კვადრატულ მეტრებში.",
+                    title: L("📐 ფართობი"),
+                    hint: L("ჩაწერეთ ოთახის იატაკის ფართობი კვადრატულ მეტრებში."),
                     helpBlogID: CalculatorForm.HelpBlog.area,
-                    placeholder: "მაგ: 18",
+                    placeholder: L("მაგ: 18"),
                     text: $room.area,
                     error: form.numberError(room.area)
                 )
                 VStack(alignment: .leading, spacing: 6) {
-                    FieldLabel(title: "🧱 იატაკის ტიპი")
+                    FieldLabel(title: L("🧱 იატაკის ტიპი"))
                     Picker("იატაკის ტიპი", selection: $room.floorType) {
                         ForEach(CalculatorForm.FloorType.allCases) { Text($0.title).tag($0) }
                     }
                     .pickerStyle(.segmented)
                 }
                 VStack(alignment: .leading, spacing: 6) {
-                    FieldLabel(title: "🪜 ჭერის ტიპი")
+                    FieldLabel(title: L("🪜 ჭერის ტიპი"))
                     Picker("ჭერის ტიპი", selection: $room.ceilingType) {
                         ForEach(CalculatorForm.CeilingType.allCases) { Text($0.title).tag($0) }
                     }
                     .pickerStyle(.segmented)
                 }
                 CalculatorField(
-                    title: "📏 პერიმეტრი (მეტრებში)",
-                    hint: "კედლების ჯამური სიგრძე, მაგალითად: 4მ + 3მ + 4მ + 3მ = 14 მეტრი პერიმეტრი",
+                    title: L("📏 პერიმეტრი (მეტრებში)"),
+                    hint: L("კედლების ჯამური სიგრძე, მაგალითად: 4მ + 3მ + 4მ + 3მ = 14 მეტრი პერიმეტრი"),
                     helpBlogID: CalculatorForm.HelpBlog.fields,
-                    placeholder: "მაგ: 15",
+                    placeholder: L("მაგ: 15"),
                     text: $room.perimeter,
                     error: form.numberError(room.perimeter)
                 )
                 CalculatorField(
-                    title: "⚡️ ელექტრო წერტილები",
-                    hint: "ელექტრო წერტილები შეიძლება იყოს: ნათურა, ჩამრთველი, შტეფსელი",
+                    title: L("⚡️ ელექტრო წერტილები"),
+                    hint: L("ელექტრო წერტილები შეიძლება იყოს: ნათურა, ჩამრთველი, შტეფსელი"),
                     helpBlogID: CalculatorForm.HelpBlog.fields,
-                    placeholder: "მაგ: 10",
+                    placeholder: L("მაგ: 10"),
                     text: $room.electricalPoints,
                     keyboard: .numberPad,
                     error: form.integerError(room.electricalPoints)
@@ -640,33 +640,33 @@ private struct BathroomCard: View {
         GroupBox {
             VStack(alignment: .leading, spacing: 16) {
                 CalculatorField(
-                    title: "📐 ფართობი მ²",
-                    hint: "ჩაწერეთ აბაზანის იატაკის ფართობი კვადრატულ მეტრებში.",
+                    title: L("📐 ფართობი მ²"),
+                    hint: L("ჩაწერეთ აბაზანის იატაკის ფართობი კვადრატულ მეტრებში."),
                     helpBlogID: CalculatorForm.HelpBlog.area,
-                    placeholder: "მაგ: 5",
+                    placeholder: L("მაგ: 5"),
                     text: $bathroom.area,
                     error: form.numberError(bathroom.area)
                 )
                 VStack(alignment: .leading, spacing: 6) {
-                    FieldLabel(title: "🪜 ჭერის ტიპი")
+                    FieldLabel(title: L("🪜 ჭერის ტიპი"))
                     Picker("ჭერის ტიპი", selection: $bathroom.ceilingType) {
                         ForEach(CalculatorForm.CeilingType.allCases) { Text($0.title).tag($0) }
                     }
                     .pickerStyle(.segmented)
                 }
                 CalculatorField(
-                    title: "📏 პერიმეტრი (მეტრებში)",
-                    hint: "კედლების ჯამური სიგრძე, მაგალითად: 4მ + 3მ + 4მ + 3მ = 14 მეტრი პერიმეტრი",
+                    title: L("📏 პერიმეტრი (მეტრებში)"),
+                    hint: L("კედლების ჯამური სიგრძე, მაგალითად: 4მ + 3მ + 4მ + 3მ = 14 მეტრი პერიმეტრი"),
                     helpBlogID: CalculatorForm.HelpBlog.fields,
-                    placeholder: "მაგ: 9",
+                    placeholder: L("მაგ: 9"),
                     text: $bathroom.perimeter,
                     error: form.numberError(bathroom.perimeter)
                 )
                 CalculatorField(
-                    title: "⚡️ ელექტრო წერტილები",
-                    hint: "აბაზანის ელექტრო წერტილები შეიძლება იყოს: ნათურა, გამწოვი, ჩამრთველი, შტეფსელი",
+                    title: L("⚡️ ელექტრო წერტილები"),
+                    hint: L("აბაზანის ელექტრო წერტილები შეიძლება იყოს: ნათურა, გამწოვი, ჩამრთველი, შტეფსელი"),
                     helpBlogID: CalculatorForm.HelpBlog.fields,
-                    placeholder: "მაგ: 3",
+                    placeholder: L("მაგ: 3"),
                     text: $bathroom.electricalPoints,
                     keyboard: .numberPad,
                     error: form.integerError(bathroom.electricalPoints)
@@ -675,7 +675,7 @@ private struct BathroomCard: View {
                     VStack(alignment: .leading, spacing: 4) {
                         Text("🚽 ჩასაშენებელი უნიტაზი")
                             .font(.subheadline.bold())
-                        FieldHint(text: "მონიშნეთ მხოლოდ იმ შემთხვევაში, თუ იგეგმება ჩასაშენებელი უნიტაზის მონტაჟი.")
+                        FieldHint(text: L("მონიშნეთ მხოლოდ იმ შემთხვევაში, თუ იგეგმება ჩასაშენებელი უნიტაზის მონტაჟი."))
                     }
                 }
                 Button("წაშლა", role: .destructive, action: remove)

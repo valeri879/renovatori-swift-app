@@ -1,0 +1,34 @@
+{
+  "sourceLanguage": "ka",
+  "strings": {
+    "CFBundleDisplayName": {
+      "shouldTranslate": false
+    },
+    "CFBundleName": {
+      "shouldTranslate": false
+    },
+    "NSFaceIDUsageDescription": {
+      "localizations": {
+        "ka": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Face ID-ით ანგარიშში სწრაფად შესასვლელად."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To sign in to your account quickly with Face ID."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Для быстрого входа в аккаунт с Face ID."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

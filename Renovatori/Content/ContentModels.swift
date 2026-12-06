@@ -179,8 +179,8 @@ enum BlogSort: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .desc: "უახლესი"
-        case .asc: "უძველესი"
+        case .desc: L("უახლესი")
+        case .asc: L("უძველესი")
         }
     }
 }

@@ -47,7 +47,7 @@ struct ConsultationOrderView: View {
                 FormFieldRow(title: "კონსულტაციის ტიპი", error: fieldErrors[.consultationType]) {
                     Picker("კონსულტაციის ტიპი", selection: $consultationType) {
                         ForEach(ConsultationPageData.packages) { package in
-                            Text("\(package.name) — \(package.priceFormatted)").tag(package.name)
+                            Text(verbatim: "\(package.title) — \(package.priceFormatted)").tag(package.name)
                         }
                     }
                     .labelsHidden()
@@ -101,9 +101,9 @@ struct ConsultationOrderView: View {
         } description: {
             VStack(spacing: 6) {
                 Text("კონსულტაციის მოთხოვნა წარმატებით გაიგზავნა. ჩვენი გუნდი მალე დაგიკავშირდებათ.")
-                Text("\(consultation.consultationType) · \(consultation.address)")
+                Text(verbatim: "\(consultation.consultationTypeLabel ?? consultation.consultationType) · \(consultation.address)")
                 if let visitDate = consultation.visitDate {
-                    Text("ვიზიტი: \(visitDate.formatted(.dateTime.day().month().year()))")
+                    Text(L("ვიზიტი: \(visitDate.formatted(.dateTime.day().month().year()))"))
                 }
             }
         } actions: {
@@ -124,12 +124,12 @@ struct ConsultationOrderView: View {
     private func validate() -> [Field: String] {
         var errors: [Field: String] = [:]
         if trimmedAddress.isEmpty {
-            errors[.address] = "მისამართის ველის შევსება სავალდებულოა."
+            errors[.address] = L("მისამართის ველის შევსება სავალდებულოა.")
         } else if trimmedAddress.count < 2 || trimmedAddress.count > 500 {
-            errors[.address] = "მისამართი უნდა იყოს 2-დან 500 სიმბოლომდე."
+            errors[.address] = L("მისამართი უნდა იყოს 2-დან 500 სიმბოლომდე.")
         }
         if comment.count > 2000 {
-            errors[.comment] = "კომენტარი არ უნდა აღემატებოდეს 2000 სიმბოლოს."
+            errors[.comment] = L("კომენტარი არ უნდა აღემატებოდეს 2000 სიმბოლოს.")
         }
         return errors
     }

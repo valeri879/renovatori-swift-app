@@ -44,7 +44,7 @@ struct EmailVerificationView: View {
                         .onSubmit(submit)
                 }
             } header: {
-                Text("კოდი გამოგეგზავნათ მისამართზე \(auth.currentUser?.email ?? "") რეგისტრაციისას. კოდი განასხვავებს დიდ და პატარა ასოებს.")
+                Text("კოდი გამოგეგზავნათ მისამართზე \(auth.currentUser?.email ?? String()) რეგისტრაციისას. კოდი განასხვავებს დიდ და პატარა ასოებს.")
                     .textCase(nil)
             } footer: {
                 if let errorMessage {
@@ -96,7 +96,7 @@ struct EmailVerificationView: View {
         infoMessage = nil
         let trimmed = code.trimmingCharacters(in: .whitespaces)
         guard !trimmed.isEmpty else {
-            codeError = "ვერიფიკაციის კოდი აუცილებელია"
+            codeError = L("ვერიფიკაციის კოდი აუცილებელია")
             return
         }
         codeError = nil
@@ -125,7 +125,7 @@ struct EmailVerificationView: View {
             defer { isResending = false }
             do {
                 try await auth.resendVerificationCode()
-                infoMessage = "კოდი თავიდან გაიგზავნა. შეამოწმეთ ელ-ფოსტა."
+                infoMessage = L("კოდი თავიდან გაიგზავნა. შეამოწმეთ ელ-ფოსტა.")
                 resendCooldown = 60
             } catch let error as APIError where error.code == "already_verified" {
                 try? await auth.reloadUser()

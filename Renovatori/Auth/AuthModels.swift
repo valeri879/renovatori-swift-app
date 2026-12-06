@@ -12,6 +12,10 @@ struct User: Codable, Identifiable, Equatable {
     let phoneVerifiedAt: Date?
     /// Missing for some older accounts, so optional despite the API docs.
     let createdAt: Date?
+    /// Two-step login is on (older servers send nothing: off).
+    let twoFactorEnabled: Bool
+    /// Language saved on the account for the server's messages (`ka`, `en`, `ru`), if the server has it.
+    let language: String?
 
     /// Admins and moderators can open the admin screens; moderators only read.
     var isStaff: Bool { isAdmin || isModerator }
@@ -26,7 +30,7 @@ struct User: Codable, Identifiable, Equatable {
 
     private enum CodingKeys: String, CodingKey {
         case id, firstName, lastName, email, phoneNumber, profileImage
-        case isAdmin, isModerator, isVerified, isPhoneVerified, phoneVerifiedAt, createdAt
+        case isAdmin, isModerator, isVerified, isPhoneVerified, phoneVerifiedAt, createdAt, twoFactorEnabled, language
     }
 
     init(from decoder: Decoder) throws {
@@ -45,6 +49,8 @@ struct User: Codable, Identifiable, Equatable {
         isPhoneVerified = try container.decodeIfPresent(Bool.self, forKey: .isPhoneVerified) ?? true
         phoneVerifiedAt = try container.decodeIfPresent(Date.self, forKey: .phoneVerifiedAt)
         createdAt = try container.decodeIfPresent(Date.self, forKey: .createdAt)
+        twoFactorEnabled = try container.decodeIfPresent(Bool.self, forKey: .twoFactorEnabled) ?? false
+        language = try container.decodeIfPresent(String.self, forKey: .language)
     }
 }
 
@@ -58,6 +64,9 @@ struct TokenBundle: Decodable {
 
 struct LoginRequest: Encodable {
     let email, password, device: String
+    /// Tells the server this app can show the second login step; without it an account with
+    /// two-step login gets `two_factor_required` instead of a session.
+    var supportsTwoFactor = true
 }
 
 struct SignupRequest: Encodable {
@@ -111,4 +120,94 @@ struct AccountDeletionResponse: Decodable {
 
 struct PasswordResetResponse: Decodable {
     let passwordReset: Bool
+}
+
+struct LanguageRequest: Encodable {
+    let language: String
+}
+
+struct LanguageResponse: Decodable {
+    let language: String
+}
+
+// MARK: Two-step login
+
+/// A channel the second login code can go to (`sms` or `email`), with its masked destination.
+struct TwoFactorMethod: Decodable, Hashable, Identifiable {
+    let method: String
+    let destination: String
+
+    var id: String { method }
+    var isSMS: Bool { method == "sms" }
+}
+
+/// The first login step passed and the account has two-step login on: the session starts only
+/// after a second code (`/auth/two-factor/send` + `/confirm`), like the website's `/two-factor`.
+struct TwoFactorChallenge: Decodable, Hashable, Identifiable {
+    /// Short-lived (15 min) proof of the first step.
+    let twoFactorToken: String
+    let methods: [TwoFactorMethod]
+
+    var id: String { twoFactorToken }
+}
+
+/// Answer of the first login step: the session, or the second step.
+enum LoginStep: Decodable {
+    case signedIn(TokenBundle)
+    case twoFactor(TwoFactorChallenge)
+
+    private enum CodingKeys: String, CodingKey {
+        case twoFactorRequired
+    }
+
+    init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        if try container.decodeIfPresent(Bool.self, forKey: .twoFactorRequired) == true {
+            self = .twoFactor(try TwoFactorChallenge(from: decoder))
+        } else {
+            self = .signedIn(try TokenBundle(from: decoder))
+        }
+    }
+}
+
+struct TwoFactorSendRequest: Encodable {
+    let twoFactorToken, method: String
+}
+
+/// Where the second code went and when another can be asked for.
+struct TwoFactorCodeSent: Decodable, Equatable {
+    let method: String
+    let destination: String
+    let resendInSeconds: Int
+}
+
+struct TwoFactorConfirmRequest: Encodable {
+    let twoFactorToken, method, code, device: String
+}
+
+/// Two-step login settings (`GET/PUT /profile/two-factor`).
+struct TwoFactorSettings: Decodable, Equatable {
+    struct Channel: Decodable, Equatable {
+        /// SMS needs a confirmed phone, email a confirmed address.
+        let available: Bool
+        let destination: String
+    }
+
+    struct Channels: Decodable, Equatable {
+        let sms: Channel
+        let email: Channel
+    }
+
+    let enabled: Bool
+    let sms: Bool
+    let email: Bool
+    let channels: Channels
+}
+
+struct TwoFactorSettingsResponse: Decodable {
+    let twoFactor: TwoFactorSettings
+}
+
+struct TwoFactorSettingsRequest: Encodable {
+    let enabled, sms, email: Bool
 }

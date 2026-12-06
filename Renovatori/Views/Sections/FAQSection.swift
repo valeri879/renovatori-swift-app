@@ -32,8 +32,8 @@ struct FAQSection: View {
 
 /// `faq.component.pug`: disclosure groups where only one answer is open at a time.
 struct FAQAccordion: View {
-    static let title = "ხშირად დასმული კითხვები"
-    static let subtitle = "კითხვები, რომლებსაც ყველაზე ხშირად გვისვამენ ჩვენი მომხმარებლები"
+    static let title: LocalizedStringKey = "ხშირად დასმული კითხვები"
+    static let subtitle: LocalizedStringKey = "კითხვები, რომლებსაც ყველაზე ხშირად გვისვამენ ჩვენი მომხმარებლები"
 
     let items: [FAQItem]
     /// The first question starts expanded, as on the site.

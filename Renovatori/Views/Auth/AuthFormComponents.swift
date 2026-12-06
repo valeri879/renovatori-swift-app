@@ -2,7 +2,7 @@ import SwiftUI
 
 /// A form row: title (with a red asterisk when required), the input, and an optional red error below it.
 struct FormFieldRow<Field: View>: View {
-    let title: String
+    let title: LocalizedStringKey
     var isRequired = true
     var error: String?
     @ViewBuilder let field: Field
@@ -25,7 +25,7 @@ struct FormFieldRow<Field: View>: View {
 
 /// Full-width submit button that shows a spinner while `isLoading`.
 struct SubmitButton: View {
-    let title: String
+    let title: LocalizedStringKey
     let isLoading: Bool
     let action: () -> Void
 

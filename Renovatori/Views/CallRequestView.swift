@@ -67,7 +67,7 @@ struct CallRequestView: View {
 
                 FormFieldRow(title: "ელ-ფოსტა", isRequired: false, error: fieldErrors[.email]) {
                     // Verbatim, or the example address would be styled as a link.
-                    TextField(text: $email, prompt: Text(verbatim: "მაგ: name@example.com")) { Text("ელ-ფოსტა") }
+                    TextField(text: $email, prompt: Text(verbatim: L("მაგ: name@example.com"))) { Text(L("ელ-ფოსტა")) }
                         .keyboardType(.emailAddress)
                         .textContentType(.emailAddress)
                         .textInputAutocapitalization(.never)
@@ -192,14 +192,14 @@ struct CallRequestView: View {
         let digits = phone.filter(\.isNumber)
         // 9 digits, or 12 starting with the 995 country code (`+995 579 12 31 23`).
         if digits.count != 9, !(digits.count == 12 && digits.hasPrefix("995")) {
-            errors[.phone] = "ტელეფონი უნდა იყოს 9-ნიშნა (მაგ: 579123123) ან +995-ით დაწყებული"
+            errors[.phone] = L("ტელეფონი უნდა იყოს 9-ნიშნა (მაგ: 579123123) ან +995-ით დაწყებული")
         }
         let trimmedEmail = email.trimmingCharacters(in: .whitespaces)
         if !trimmedEmail.isEmpty, trimmedEmail.wholeMatch(of: /[^\s@]+@[^\s@]+\.[^\s@]+/) == nil {
-            errors[.email] = "ელ-ფოსტის ფორმატი არასწორია"
+            errors[.email] = L("ელ-ფოსტის ფორმატი არასწორია")
         }
         if description.count > 1000 {
-            errors[.description] = "აღწერა არ უნდა აღემატებოდეს 1000 სიმბოლოს"
+            errors[.description] = L("აღწერა არ უნდა აღემატებოდეს 1000 სიმბოლოს")
         }
         if captchaAnswer.trimmingCharacters(in: .whitespaces).isEmpty {
             errors[.captchaInput] = "ჩაწერეთ მაგალითის პასუხი"
@@ -212,7 +212,7 @@ struct CallRequestView: View {
         fieldErrors = validate()
         guard fieldErrors.isEmpty else { return }
         guard let captcha else {
-            errorMessage = "მაგალითი ვერ ჩაიტვირთა. სცადეთ ხელახლა."
+            errorMessage = L("მაგალითი ვერ ჩაიტვირთა. სცადეთ ხელახლა.")
             return
         }
 

@@ -84,7 +84,7 @@ struct PhoneVerificationView: View {
         clearErrors()
         // 9 digits, or 12 starting with the 995 country code.
         guard digits.count == 9 || (digits.count == 12 && digits.hasPrefix("995")) else {
-            phoneError = "ტელეფონი უნდა იყოს 9-ნიშნა (მაგ: 579123123)."
+            phoneError = L("ტელეფონი უნდა იყოს 9-ნიშნა (მაგ: 579123123).")
             return
         }
 
@@ -116,7 +116,7 @@ struct PhoneVerificationView: View {
     private func confirm() {
         clearErrors()
         guard code.count == 6 else {
-            codeError = "ჩაწერეთ 6-ნიშნა კოდი."
+            codeError = L("ჩაწერეთ 6-ნიშნა კოდი.")
             return
         }
 

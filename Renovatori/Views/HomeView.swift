@@ -74,6 +74,10 @@ struct HomeView: View {
                 open(route)
                 return .handled
             }
+            // WhatsApp chats open in the WhatsApp app (its universal link), not in the in-app browser.
+            if let host = url.host()?.lowercased(), host == "wa.me" || host.hasSuffix("whatsapp.com") {
+                return .systemAction
+            }
             webPage = WebPage(url: url)
             return .handled
         })
@@ -146,7 +150,7 @@ struct HomeView: View {
             }
         }
         .alert(
-            "ჩავრთოთ \(BiometricAuth.availableKind?.title ?? "Face ID")-ით შესვლა?",
+            biometricOfferTitle,
             isPresented: $isOfferingBiometricUnlock
         ) {
             Button("ჩართვა") {
@@ -181,6 +185,11 @@ struct HomeView: View {
 }
 
 extension HomeView {
+    private var biometricOfferTitle: String {
+        let kind = BiometricAuth.availableKind?.title ?? "Face ID"
+        return L("ჩავრთოთ \(kind)-ით შესვლა?")
+    }
+
     /// Tapping the selected tab again goes back to its first screen, as in system apps.
     private var tabSelection: Binding<AppTab> {
         Binding {
@@ -315,12 +324,16 @@ extension HomeView {
             ConsultationOrderView(consultationType: consultationType)
         case .contact:
             ContactView()
+        case .remoteRenovation:
+            RemoteRenovationView()
         case .callRequest:
             CallRequestView()
         case .emailVerification:
             EmailVerificationView()
         case .passwordChange:
             PasswordChangeView()
+        case .twoFactorSettings:
+            TwoFactorSettingsView()
         case .accountDeletion:
             AccountDeletionView()
         case .myProjects:

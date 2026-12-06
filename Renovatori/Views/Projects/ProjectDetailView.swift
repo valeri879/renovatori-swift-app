@@ -129,11 +129,11 @@ struct ProjectDetailView: View {
                 switch sheet {
                 case .add:
                     ProjectHistoryFormView(project: project) { updated, emailSent in
-                        applyHistory(updated, notice: emailSent ? "ისტორია დაემატა. კლიენტს ელ-ფოსტა გაეგზავნა." : "ისტორია დაემატა.")
+                        applyHistory(updated, notice: emailSent ? L("ისტორია დაემატა. კლიენტს ელ-ფოსტა გაეგზავნა.") : L("ისტორია დაემატა."))
                     }
                 case .edit(let entry):
                     ProjectHistoryFormView(project: project, entry: entry) { updated, emailSent in
-                        applyHistory(updated, notice: emailSent ? "ისტორია განახლდა. კლიენტს ელ-ფოსტა გაეგზავნა." : "ისტორია განახლდა.")
+                        applyHistory(updated, notice: emailSent ? L("ისტორია განახლდა. კლიენტს ელ-ფოსტა გაეგზავნა.") : L("ისტორია განახლდა."))
                     }
                 }
             }
@@ -182,7 +182,7 @@ struct ProjectDetailView: View {
     // MARK: Signed-in blocks
 
     private func clientInfo(_ client: ProjectDetailResponse.Client?) -> some View {
-        PrivateCard(title: "დამკვეთის ინფორმაცია") {
+        PrivateCard(title: L("დამკვეთის ინფორმაცია")) {
             VStack(spacing: 10) {
                 LabeledContent("სახელი", value: nonEmpty(client?.firstName))
                 LabeledContent("გვარი", value: nonEmpty(client?.lastName))
@@ -206,7 +206,7 @@ struct ProjectDetailView: View {
     }
 
     private func financeCard(_ finance: ProjectDetailResponse.FinancialSummary, project: ProjectDetail) -> some View {
-        PrivateCard(title: "პროექტის ფინანსები და პროგრესი") {
+        PrivateCard(title: L("პროექტის ფინანსები და პროგრესი")) {
             VStack(alignment: .leading, spacing: 10) {
                 LabeledContent("ჯამური ღირებულება", value: finance.totalAmountDollar.webMoney(fractionDigits: 2, currency: "$"))
                 LabeledContent("ჩასარიცხი თანხა") {
@@ -249,7 +249,7 @@ struct ProjectDetailView: View {
     }
 
     private func historySection(canManage: Bool) -> some View {
-        PrivateCard(title: "პროექტის ისტორია") {
+        PrivateCard(title: L("პროექტის ისტორია")) {
             if history.isEmpty {
                 Text("ამ პროექტზე ისტორიის ჩანაწერები ჯერ არ არის დამატებული.")
                     .font(.subheadline)
@@ -316,8 +316,8 @@ struct ProjectDetailView: View {
     private func dateRange(_ project: ProjectDetail) -> String? {
         switch (project.startDate, project.endDate) {
         case let (start?, end?): "\(start.siteFormatted) – \(end.siteFormatted)"
-        case let (start?, nil): "დაწყება: \(start.siteFormatted)"
-        case let (nil, end?): "დასრულება: \(end.siteFormatted)"
+        case let (start?, nil): L("დაწყება: \(start.siteFormatted)")
+        case let (nil, end?): L("დასრულება: \(end.siteFormatted)")
         case (nil, nil): nil
         }
     }
@@ -358,7 +358,7 @@ struct ProjectDetailView: View {
             let response: ProjectHistoryResponse = try await APIClient.shared.send(
                 Endpoint(method: .delete, path: "admin/project-history/\(entry.id)", requiresAuth: true)
             )
-            applyHistory(response.history, notice: "ისტორიის ჩანაწერი წაიშალა.")
+            applyHistory(response.history, notice: L("ისტორიის ჩანაწერი წაიშალა."))
         } catch let error as APIError {
             actionError = error.message
         } catch {

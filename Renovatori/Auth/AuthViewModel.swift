@@ -55,7 +55,7 @@ final class AuthViewModel: ObservableObject {
     /// Opens the stored session after Face ID. Stays locked when it fails or is cancelled.
     func unlockWithBiometrics() async {
         guard state == .locked else { return }
-        guard await BiometricAuth.authenticate(reason: "ანგარიშში შესასვლელად") else { return }
+        guard await BiometricAuth.authenticate(reason: L("ანგარიშში შესასვლელად")) else { return }
         state = .loading
         await confirmStoredSession()
     }
@@ -64,7 +64,7 @@ final class AuthViewModel: ObservableObject {
     @discardableResult
     func setBiometricUnlock(enabled: Bool) async -> Bool {
         if enabled {
-            guard await BiometricAuth.authenticate(reason: "Face ID-ით შესვლის ჩასართავად") else { return false }
+            guard await BiometricAuth.authenticate(reason: L("Face ID-ით შესვლის ჩასართავად")) else { return false }
         }
         setBiometricUnlock(enabled)
         return true
@@ -101,14 +101,73 @@ final class AuthViewModel: ObservableObject {
         }
     }
 
-    func login(email: String, password: String) async throws {
-        let bundle: TokenBundle = try await client.send(Endpoint(
+    /// Signs in with the password. Returns the second step when the account has two-step login on
+    /// (the session then starts in `confirmTwoFactor`), nil when signed in.
+    func login(email: String, password: String) async throws -> TwoFactorChallenge? {
+        let step: LoginStep = try await client.send(Endpoint(
             method: .post,
             path: "auth/login",
             body: LoginRequest(email: email, password: password, device: UIDevice.current.name)
         ))
+        return finishFirstStep(step)
+    }
+
+    /// Starts the session, or hands back the second step.
+    private func finishFirstStep(_ step: LoginStep) -> TwoFactorChallenge? {
+        switch step {
+        case .signedIn(let bundle):
+            signIn(with: bundle)
+            offerBiometricUnlockIfAvailable()
+            return nil
+        case .twoFactor(let challenge):
+            return challenge
+        }
+    }
+
+    // MARK: Two-step login
+
+    /// Sends the second login code by SMS or email. A code sent less than a minute ago counts as sent.
+    func sendTwoFactorCode(_ challenge: TwoFactorChallenge, method: TwoFactorMethod) async throws -> TwoFactorCodeSent {
+        try await client.send(Endpoint(
+            method: .post,
+            path: "auth/two-factor/send",
+            body: TwoFactorSendRequest(twoFactorToken: challenge.twoFactorToken, method: method.method)
+        ))
+    }
+
+    /// Checks the second code and starts the session.
+    func confirmTwoFactor(_ challenge: TwoFactorChallenge, method: TwoFactorMethod, code: String) async throws {
+        let bundle: TokenBundle = try await client.send(Endpoint(
+            method: .post,
+            path: "auth/two-factor/confirm",
+            body: TwoFactorConfirmRequest(
+                twoFactorToken: challenge.twoFactorToken,
+                method: method.method,
+                code: code,
+                device: UIDevice.current.name
+            )
+        ))
         signIn(with: bundle)
         offerBiometricUnlockIfAvailable()
+    }
+
+    /// Two-step login settings of the signed-in account.
+    func twoFactorSettings() async throws -> TwoFactorSettings {
+        let response: TwoFactorSettingsResponse = try await client.send(Endpoint(method: .get, path: "profile/two-factor", requiresAuth: true))
+        return response.twoFactor
+    }
+
+    /// Saves two-step login settings; the server checks the channels like the website does.
+    func saveTwoFactorSettings(enabled: Bool, sms: Bool, email: Bool) async throws -> TwoFactorSettings {
+        let response: TwoFactorSettingsResponse = try await client.send(Endpoint(
+            method: .put,
+            path: "profile/two-factor",
+            body: TwoFactorSettingsRequest(enabled: enabled, sms: sms, email: email),
+            requiresAuth: true
+        ))
+        // The profile shows whether it is on.
+        try? await reloadUser()
+        return response.twoFactor
     }
 
     func signup(firstName: String, lastName: String, phoneNumber: String, email: String, password: String) async throws {
@@ -145,15 +204,15 @@ final class AuthViewModel: ObservableObject {
         ))
     }
 
-    /// Signs in with the SMS code, like a password login.
-    func confirmSmsLogin(phone: String, code: String) async throws {
-        let bundle: TokenBundle = try await client.send(Endpoint(
+    /// Signs in with the SMS code, like a password login. With two-step login on, returns the second
+    /// step (by email: the SMS already proved the phone).
+    func confirmSmsLogin(phone: String, code: String) async throws -> TwoFactorChallenge? {
+        let step: LoginStep = try await client.send(Endpoint(
             method: .post,
             path: "auth/sms-login/confirm",
             body: SmsLoginConfirmRequest(phone: phone, code: code, device: UIDevice.current.name)
         ))
-        signIn(with: bundle)
-        offerBiometricUnlockIfAvailable()
+        return finishFirstStep(step)
     }
 
     /// Sends a confirmation code to the signed-in user's number (or the number they typed instead).
@@ -175,6 +234,16 @@ final class AuthViewModel: ObservableObject {
             requiresAuth: true
         ))
         state = .authenticated(response.user)
+    }
+
+    /// Remembers the app's language on the account, so the server's SMS, emails and push notifications
+    /// use it. Does nothing signed out; a failure only means they stay in the previous language.
+    func saveLanguage(_ language: AppLanguage) async {
+        guard currentUser != nil, currentUser?.language != language.rawValue else { return }
+        _ = try? await client.send(
+            Endpoint(method: .put, path: "profile/language", body: LanguageRequest(language: language.rawValue), requiresAuth: true),
+            as: LanguageResponse.self
+        )
     }
 
     /// Fetches the latest profile; signs out if the session can no longer be refreshed.

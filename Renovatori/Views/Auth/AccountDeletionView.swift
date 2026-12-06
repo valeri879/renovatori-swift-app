@@ -36,10 +36,10 @@ struct AccountDeletionView: View {
             Section {
                 Text("ანგარიშის წაშლა სამუდამოა და მისი აღდგენა შეუძლებელია. წაიშლება:")
                 VStack(alignment: .leading, spacing: 8) {
-                    bullet("პროფილი (სახელი, გვარი, ელ-ფოსტა, ტელეფონი) და პროფილის ფოტო")
-                    bullet("კონსულტაციის მოთხოვნები")
-                    bullet("კალკულატორით გაკეთებული გათვლები")
-                    bullet("შესვლის სესიები ყველა მოწყობილობაზე, მათ შორის ამ აპლიკაციაში")
+                    bullet(L("პროფილი (სახელი, გვარი, ელ-ფოსტა, ტელეფონი) და პროფილის ფოტო"))
+                    bullet(L("კონსულტაციის მოთხოვნები"))
+                    bullet(L("კალკულატორით გაკეთებული გათვლები"))
+                    bullet(L("შესვლის სესიები ყველა მოწყობილობაზე, მათ შორის ამ აპლიკაციაში"))
                 }
                 .padding(.vertical, 4)
             } footer: {
@@ -130,7 +130,7 @@ struct AccountDeletionView: View {
     /// Checks the field first, so the dialog only opens for a request that can succeed.
     private func askToConfirm() {
         errorMessage = nil
-        passwordError = password.isEmpty ? "პაროლი აუცილებელია" : nil
+        passwordError = password.isEmpty ? L("პაროლი აუცილებელია") : nil
         guard passwordError == nil else { return }
         isConfirming = true
     }

@@ -59,7 +59,7 @@ struct ForgotPasswordView: View {
     }
 
     private func validate() -> Bool {
-        emailError = trimmedEmail.isEmpty ? "ელ-ფოსტა აუცილებელია" : nil
+        emailError = trimmedEmail.isEmpty ? L("ელ-ფოსტა აუცილებელია") : nil
         return emailError == nil
     }
 
@@ -163,16 +163,16 @@ struct ResetPasswordView: View {
 
     private func validate() -> [Field: String] {
         var errors: [Field: String] = [:]
-        if code.trimmingCharacters(in: .whitespaces).isEmpty { errors[.code] = "აღდგენის კოდი აუცილებელია" }
+        if code.trimmingCharacters(in: .whitespaces).isEmpty { errors[.code] = L("აღდგენის კოდი აუცილებელია") }
         if password.isEmpty {
-            errors[.password] = "ახალი პაროლი აუცილებელია"
+            errors[.password] = L("ახალი პაროლი აუცილებელია")
         } else if password.count < 8 {
-            errors[.password] = "პაროლი უნდა შედგებოდეს მინიმუმ 8 სიმბოლოსგან"
+            errors[.password] = L("პაროლი უნდა შედგებოდეს მინიმუმ 8 სიმბოლოსგან")
         }
         if confirmation.isEmpty {
             errors[.confirmation] = "გაიმეორეთ ახალი პაროლი"
         } else if confirmation != password {
-            errors[.confirmation] = "პაროლები არ ემთხვევა"
+            errors[.confirmation] = L("პაროლები არ ემთხვევა")
         }
         return errors
     }
@@ -216,7 +216,7 @@ struct ResetPasswordView: View {
             defer { isResending = false }
             do {
                 try await auth.requestPasswordReset(email: email)
-                infoMessage = "ახალი კოდი გაიგზავნა. ძველი კოდი აღარ მოქმედებს."
+                infoMessage = L("ახალი კოდი გაიგზავნა. ძველი კოდი აღარ მოქმედებს.")
             } catch let error as APIError {
                 errorMessage = error.message
             } catch {

@@ -10,12 +10,12 @@ final class CalculatorForm: ObservableObject {
 
         var title: String {
             switch self {
-            case .area: "ფართობი და სართული"
-            case .building: "შენობა"
-            case .installations: "კარები და გათბობა"
+            case .area: L("ფართობი და სართული")
+            case .building: L("შენობა")
+            case .installations: L("კარები და გათბობა")
             case .demolition: "დემონტაჟი"
-            case .rooms: "მდგომარეობა და ოთახები"
-            case .bathrooms: "აბაზანები"
+            case .rooms: L("მდგომარეობა და ოთახები")
+            case .bathrooms: L("აბაზანები")
             case .phone: "ტელეფონის ნომერი"
             }
         }
@@ -26,8 +26,8 @@ final class CalculatorForm: ObservableObject {
         var id: String { rawValue }
         var title: String {
             switch self {
-            case .passenger: "სამგზავრო"
-            case .cargo: "სატვირთო"
+            case .passenger: L("სამგზავრო")
+            case .cargo: L("სატვირთო")
             case .none: "არა"
             }
         }
@@ -38,10 +38,10 @@ final class CalculatorForm: ObservableObject {
         var id: String { rawValue }
         var title: String {
             switch self {
-            case .green: "მწვანე კარკასი"
-            case .white: "თეთრი კარკასი"
-            case .black: "შავი კარკასი"
-            case .old: "ძველი რემონტი"
+            case .green: L("მწვანე კარკასი")
+            case .white: L("თეთრი კარკასი")
+            case .black: L("შავი კარკასი")
+            case .old: L("ძველი რემონტი")
             }
         }
 
@@ -61,8 +61,8 @@ final class CalculatorForm: ObservableObject {
         var id: String { rawValue }
         var title: String {
             switch self {
-            case .laminate: "ლამინატი"
-            case .tiles: "მეტლახი / გრანიტი"
+            case .laminate: L("ლამინატი")
+            case .tiles: L("მეტლახი / გრანიტი")
             }
         }
     }
@@ -72,8 +72,8 @@ final class CalculatorForm: ObservableObject {
         var id: String { rawValue }
         var title: String {
             switch self {
-            case .french: "გასაჭიმი (ფრანგული)"
-            case .dryWall: "თაბაშირ მუყაო"
+            case .french: L("გასაჭიმი (ფრანგული)")
+            case .dryWall: L("თაბაშირ მუყაო")
             }
         }
     }
@@ -126,12 +126,12 @@ final class CalculatorForm: ObservableObject {
 
     // MARK: Validation
 
-    static let requiredMessage = "სავალდებულო ველი"
+    static var requiredMessage: String { L("სავალდებულო ველი") }
 
     var phoneError: String? {
         guard showsErrors else { return nil }
         return phoneNumber.wholeMatch(of: /\d{9}/) == nil
-            ? "გთხოვთ მიუთითოთ ტელეფონის ნომერი 9 ციფრის ფორმატში."
+            ? L("გთხოვთ მიუთითოთ ტელეფონის ნომერი 9 ციფრის ფორმატში.")
             : nil
     }
 

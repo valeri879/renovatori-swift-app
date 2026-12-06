@@ -3,7 +3,7 @@ import SwiftUI
 /// Full-screen error with a retry button; a 404 shows a "not found" message instead.
 struct ErrorStateView: View {
     let error: APIError
-    var notFoundTitle = "ვერ მოიძებნა"
+    var notFoundTitle: LocalizedStringKey = "ვერ მოიძებნა"
     let retry: () async -> Void
 
     var body: some View {

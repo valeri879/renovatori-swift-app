@@ -50,14 +50,14 @@ struct APIError: Error {
         self.init(status: status, code: body.code, message: body.message, details: body.details)
     }
 
-    // Client-side codes; the server's own codes come from `APIErrorBody.code`.
+    // Client-side codes (their messages follow the app language); the server's own codes come from `APIErrorBody.code`.
     static let networkCode = "network"
     static let sessionExpiredCode = "session_expired"
     static let decodingCode = "decoding"
 
-    static let network = APIError(status: 0, code: networkCode, message: "სერვერთან დაკავშირება ვერ მოხერხდა. სცადეთ თავიდან.")
-    static let sessionExpired = APIError(status: 401, code: sessionExpiredCode, message: "სესიის ვადა ამოიწურა. გთხოვთ, თავიდან შეხვიდეთ.")
-    static let decoding = APIError(status: 0, code: decodingCode, message: "სერვერის პასუხის დამუშავება ვერ მოხერხდა.")
+    static var network: APIError { APIError(status: 0, code: networkCode, message: L("სერვერთან დაკავშირება ვერ მოხერხდა. სცადეთ თავიდან.")) }
+    static var sessionExpired: APIError { APIError(status: 401, code: sessionExpiredCode, message: L("სესიის ვადა ამოიწურა. გთხოვთ, თავიდან შეხვიდეთ.")) }
+    static var decoding: APIError { APIError(status: 0, code: decodingCode, message: L("სერვერის პასუხის დამუშავება ვერ მოხერხდა.")) }
 }
 
 extension JSONDecoder {

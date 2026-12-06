@@ -44,6 +44,24 @@ struct ContactView: View {
                 }
             }
 
+            if !contacts.whatsapps.isEmpty {
+                Section("WhatsApp") {
+                    ForEach(contacts.whatsapps) { whatsapp in
+                        if let url = whatsapp.link {
+                            Link(destination: url) {
+                                HStack {
+                                    Label { labeled(whatsapp.display, whatsapp.label) } icon: { AssetIcon(name: "whatsapp-black", size: 18) }
+                                    Spacer()
+                                    Image(systemName: "arrow.up.right")
+                                        .font(.footnote)
+                                        .foregroundStyle(.tertiary)
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
             Section("ელ-ფოსტა") {
                 ForEach(contacts.emails) { email in
                     ContactButton(action: .email(email.email)) {
@@ -73,7 +91,7 @@ struct ContactView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
-                ShareLink(item: SiteInfo.page("/contact")) {
+                ShareLink(item: SiteInfo.localizedPage("/contact")) {
                     Image(systemName: "square.and.arrow.up")
                 }
                 .accessibilityLabel("გაზიარება")

@@ -80,7 +80,8 @@ struct ProjectsSection: View {
     }
 }
 
-private struct ProjectCard: View {
+/// A project in a horizontal list or a column of cards: photo, title and short description.
+struct ProjectCard: View {
     let project: ProjectSummary
 
     var body: some View {

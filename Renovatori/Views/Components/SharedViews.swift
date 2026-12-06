@@ -45,22 +45,22 @@ enum ContactAction {
 
     var failureTitle: String {
         switch self {
-        case .call: "დარეკვა ვერ მოხერხდა"
-        case .email: "ელ-ფოსტა ვერ გაიხსნა"
+        case .call: L("დარეკვა ვერ მოხერხდა")
+        case .email: L("ელ-ფოსტა ვერ გაიხსნა")
         }
     }
 
     var failureMessage: String {
         switch self {
-        case .call: "ამ მოწყობილობიდან ზარის განხორციელება შეუძლებელია. დაგვიკავშირდით ნომერზე \(value)."
-        case .email: "ამ მოწყობილობაზე ელ-ფოსტის აპი არ არის დაყენებული. მოგვწერეთ მისამართზე \(value)."
+        case .call: L("ამ მოწყობილობიდან ზარის განხორციელება შეუძლებელია. დაგვიკავშირდით ნომერზე \(value).")
+        case .email: L("ამ მოწყობილობაზე ელ-ფოსტის აპი არ არის დაყენებული. მოგვწერეთ მისამართზე \(value).")
         }
     }
 
     var copyTitle: String {
         switch self {
-        case .call: "ნომრის კოპირება"
-        case .email: "მისამართის კოპირება"
+        case .call: L("ნომრის კოპირება")
+        case .email: L("მისამართის კოპირება")
         }
     }
 }
@@ -109,14 +109,26 @@ struct ContactButton<Content: View>: View {
 
 /// Title and subtitle shown above each part of the page.
 struct SectionHeader: View {
-    let title: String
-    let subtitle: String
+    let title: Text
+    let subtitle: Text
+
+    /// Texts written in the app (looked up in the app's language).
+    init(title: LocalizedStringKey, subtitle: LocalizedStringKey) {
+        self.title = Text(title)
+        self.subtitle = Text(subtitle)
+    }
+
+    /// Texts that come from the server already in the app's language.
+    init(serverTitle title: String, subtitle: String) {
+        self.title = Text(verbatim: title)
+        self.subtitle = Text(verbatim: subtitle)
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text(title)
+            title
                 .font(.title2.bold())
-            Text(subtitle)
+            subtitle
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
         }

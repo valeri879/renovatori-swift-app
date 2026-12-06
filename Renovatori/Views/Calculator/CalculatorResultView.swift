@@ -91,23 +91,23 @@ struct CalculatorResultView: View {
     private var parametersCard: some View {
         GroupBox {
             VStack(spacing: 10) {
-                ParameterRow(title: "ბინის ფართობი", value: area(result.info.totalArea ?? request.totalArea))
-                ParameterRow(title: "ოთახები", value: "\(request.rooms.count)")
-                ParameterRow(title: "აბაზანა", value: "\(request.bathrooms.count)")
+                ParameterRow(title: L("ბინის ფართობი"), value: area(result.info.totalArea ?? request.totalArea))
+                ParameterRow(title: L("ოთახები"), value: "\(request.rooms.count)")
+                ParameterRow(title: L("აბაზანა"), value: "\(request.bathrooms.count)")
                 if let walls = result.info.wallsTotalArea {
-                    ParameterRow(title: "კედლები", value: area(walls))
+                    ParameterRow(title: L("კედლები"), value: area(walls))
                 }
-                ParameterRow(title: "ჭერის სიმაღლე", value: "\(request.height.compactFormatted) სმ")
+                ParameterRow(title: L("ჭერის სიმაღლე"), value: L("\(request.height.compactFormatted) სმ"))
                 ParameterRow(title: "ჭერის ტიპი", value: ceilingSummary)
                 ParameterRow(title: "იატაკის ტიპი", value: floorSummary)
-                ParameterRow(title: "MDF-ის კარი", value: "\(request.doors)")
-                ParameterRow(title: "ბოილერი (გათბობის ქვები)", value: "\(request.boilers)")
-                ParameterRow(title: "სველი წერტილები", value: "\(request.wetAreas)")
+                ParameterRow(title: L("MDF-ის კარი"), value: "\(request.doors)")
+                ParameterRow(title: L("ბოილერი (გათბობის ქვები)"), value: "\(request.boilers)")
+                ParameterRow(title: L("სველი წერტილები"), value: "\(request.wetAreas)")
                 ParameterRow(
-                    title: "ელექტრო წერტილები",
+                    title: L("ელექტრო წერტილები"),
                     value: (result.info.electricalPoints ?? electricalPointsTotal).compactFormatted
                 )
-                ParameterRow(title: "სართული", value: request.floor.map(String.init) ?? "-")
+                ParameterRow(title: L("სართული"), value: request.floor.map(String.init) ?? "-")
                 ParameterRow(
                     title: "ლიფტი",
                     value: request.elevator.flatMap(CalculatorForm.Elevator.init(rawValue:))?.title ?? "-"
@@ -175,8 +175,8 @@ struct CalculatorResultView: View {
     }
 
     private var shareMessage: String {
-        "რემონტის სავარაუდო ღირებულება: \(result.clientTotal.lariFormatted) "
-            + "(\(area(result.info.totalArea ?? request.totalArea)), 1 მ² — \(result.clientPricePerArea.lariFormatted))"
+        L("რემონტის სავარაუდო ღირებულება: \(result.clientTotal.lariFormatted) ")
+            + L("(\(area(result.info.totalArea ?? request.totalArea)), 1 მ² — \(result.clientPricePerArea.lariFormatted))")
     }
 
     private func area(_ value: Double) -> String {
@@ -186,12 +186,12 @@ struct CalculatorResultView: View {
     private var ceilingSummary: String {
         let ceilings = request.rooms.map(\.ceilingType)
         let french = ceilings.filter { $0 == CalculatorForm.CeilingType.french.rawValue }.count
-        return "\(french) გასაჭიმი, \(ceilings.count - french) თაბაშირ მუყაო"
+        return L("\(french) გასაჭიმი, \(ceilings.count - french) თაბაშირ მუყაო")
     }
 
     private var floorSummary: String {
         let laminate = request.rooms.filter { $0.floorType == CalculatorForm.FloorType.laminate.rawValue }.count
-        return "\(laminate) ლამინატი, \(request.rooms.count - laminate) მეტლახი/გრანიტი"
+        return L("\(laminate) ლამინატი, \(request.rooms.count - laminate) მეტლახი/გრანიტი")
     }
 
     private var electricalPointsTotal: Double {

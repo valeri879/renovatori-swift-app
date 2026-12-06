@@ -20,6 +20,8 @@ struct SmsLoginView: View {
     @State private var errorMessage: String?
     @State private var isSubmitting = false
     @State private var isResending = false
+    /// The account has two-step login on: the email code step opens.
+    @State private var twoFactorChallenge: TwoFactorChallenge?
 
     var body: some View {
         Form {
@@ -71,7 +73,16 @@ struct SmsLoginView: View {
         .navigationBarTitleDisplayMode(.inline)
         // The number pad has no return key: a complete code (typed or filled from the SMS) is sent at once.
         .onChange(of: code) { _, value in
-            if value.count == 6, sent != nil, !isSubmitting { confirm() }
+            if value.count == 6, sent != nil, !isSubmitting, twoFactorChallenge == nil { confirm() }
+        }
+        .navigationDestination(item: $twoFactorChallenge) { challenge in
+            TwoFactorLoginView(challenge: challenge)
+        }
+        // Signed in (here or after the second step): in the profile tab this screen sits on top of the
+        // login form, which now turns into the profile, so it closes (in the login sheet the whole
+        // sheet closes anyway).
+        .onChange(of: auth.currentUser != nil) { _, isSignedIn in
+            if isSignedIn { dismiss() }
         }
     }
 
@@ -90,11 +101,11 @@ struct SmsLoginView: View {
         clearErrors()
         // 9 digits, or 12 starting with the 995 country code.
         guard digits.count == 9 || (digits.count == 12 && digits.hasPrefix("995")) else {
-            phoneError = "ტელეფონი უნდა იყოს 9-ნიშნა (მაგ: 579123123)."
+            phoneError = L("ტელეფონი უნდა იყოს 9-ნიშნა (მაგ: 579123123).")
             return
         }
         guard !captchaAnswer.trimmingCharacters(in: .whitespaces).isEmpty else {
-            captchaError = "ჩაწერეთ მაგალითის პასუხი"
+            captchaError = L("ჩაწერეთ მაგალითის პასუხი")
             return
         }
 
@@ -136,7 +147,7 @@ struct SmsLoginView: View {
     private func confirm() {
         clearErrors()
         guard code.count == 6 else {
-            codeError = "ჩაწერეთ 6-ნიშნა კოდი."
+            codeError = L("ჩაწერეთ 6-ნიშნა კოდი.")
             return
         }
 
@@ -144,10 +155,9 @@ struct SmsLoginView: View {
         Task {
             defer { isSubmitting = false }
             do {
-                try await auth.confirmSmsLogin(phone: digits, code: code)
-                // In the profile tab this screen sits on top of the login form, which now turns into
-                // the profile: close it (in the login sheet the whole sheet closes anyway).
-                dismiss()
+                // Signed in: the `currentUser` change closes this screen. With two-step login on,
+                // the email code step opens first.
+                twoFactorChallenge = try await auth.confirmSmsLogin(phone: digits, code: code)
             } catch let error as APIError where error.code == "phone_not_found" {
                 changeNumber()
                 phoneError = error.message

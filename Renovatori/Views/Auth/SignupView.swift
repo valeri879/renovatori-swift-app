@@ -79,22 +79,22 @@ struct SignupView: View {
     /// Mirrors the backend's signup validation so most mistakes never reach the server.
     private func validate() -> [Field: String] {
         var errors: [Field: String] = [:]
-        if trimmed.firstName.isEmpty { errors[.firstName] = "სახელი აუცილებელია" }
-        if trimmed.lastName.isEmpty { errors[.lastName] = "გვარი აუცილებელია" }
+        if trimmed.firstName.isEmpty { errors[.firstName] = L("სახელი აუცილებელია") }
+        if trimmed.lastName.isEmpty { errors[.lastName] = L("გვარი აუცილებელია") }
         if phoneNumber.isEmpty {
-            errors[.phoneNumber] = "ტელეფონის ნომერი აუცილებელია"
+            errors[.phoneNumber] = L("ტელეფონის ნომერი აუცილებელია")
         } else if phoneNumber.count != 9 {
-            errors[.phoneNumber] = "ტელეფონის ნომერი უნდა შეიცავდეს 9 ციფრს"
+            errors[.phoneNumber] = L("ტელეფონის ნომერი უნდა შეიცავდეს 9 ციფრს")
         }
         if trimmed.email.isEmpty {
-            errors[.email] = "ელ-ფოსტა აუცილებელია"
+            errors[.email] = L("ელ-ფოსტა აუცილებელია")
         } else if !trimmed.email.contains("@") || !trimmed.email.contains(".") {
-            errors[.email] = "ელ-ფოსტის ფორმატი არასწორია"
+            errors[.email] = L("ელ-ფოსტის ფორმატი არასწორია")
         }
         if password.isEmpty {
-            errors[.password] = "პაროლი აუცილებელია"
+            errors[.password] = L("პაროლი აუცილებელია")
         } else if password.count < 8 {
-            errors[.password] = "პაროლი უნდა იყოს მინიმუმ 8 სიმბოლო"
+            errors[.password] = L("პაროლი უნდა იყოს მინიმუმ 8 სიმბოლო")
         }
         return errors
     }

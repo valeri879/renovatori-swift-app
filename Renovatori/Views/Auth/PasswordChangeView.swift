@@ -76,18 +76,18 @@ struct PasswordChangeView: View {
     /// Mirrors the backend's checks that can be done without the current password.
     private func validate() -> [Field: String] {
         var errors: [Field: String] = [:]
-        if currentPassword.isEmpty { errors[.currentPassword] = "მიმდინარე პაროლი აუცილებელია" }
+        if currentPassword.isEmpty { errors[.currentPassword] = L("მიმდინარე პაროლი აუცილებელია") }
         if newPassword.isEmpty {
-            errors[.newPassword] = "ახალი პაროლი აუცილებელია"
+            errors[.newPassword] = L("ახალი პაროლი აუცილებელია")
         } else if newPassword.count < 8 {
-            errors[.newPassword] = "ახალი პაროლი უნდა შედგებოდეს მინიმუმ 8 სიმბოლოსგან"
+            errors[.newPassword] = L("ახალი პაროლი უნდა შედგებოდეს მინიმუმ 8 სიმბოლოსგან")
         } else if newPassword == currentPassword {
-            errors[.newPassword] = "ახალი პაროლი არ უნდა ემთხვეოდეს ძველს"
+            errors[.newPassword] = L("ახალი პაროლი არ უნდა ემთხვეოდეს ძველს")
         }
         if confirmPassword.isEmpty {
             errors[.confirmPassword] = "გაიმეორეთ ახალი პაროლი"
         } else if confirmPassword != newPassword {
-            errors[.confirmPassword] = "ახალი პაროლები არ ემთხვევა"
+            errors[.confirmPassword] = L("ახალი პაროლები არ ემთხვევა")
         }
         return errors
     }
