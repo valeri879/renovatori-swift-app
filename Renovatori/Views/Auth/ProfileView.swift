@@ -58,6 +58,9 @@ struct ProfileView: View {
                 NavigationLink(value: AppRoute.myProjects) {
                     Label("ჩემი პროექტები", systemImage: "hammer")
                 }
+                NavigationLink(value: AppRoute.myAIDesigns) {
+                    Label("ჩემი AI პროექტები", systemImage: "wand.and.stars")
+                }
             }
 
             if user.isStaff {

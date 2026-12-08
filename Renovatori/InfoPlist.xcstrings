@@ -28,6 +28,28 @@
           }
         }
       }
+    },
+    "NSPhotoLibraryAddUsageDescription": {
+      "localizations": {
+        "ka": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI-ით შექმნილი დიზაინის ფოტოებში შესანახად."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To save AI-generated designs to your photos."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Чтобы сохранять созданные AI дизайны в Фото."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

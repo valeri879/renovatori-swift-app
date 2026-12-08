@@ -248,7 +248,7 @@ extension HomeView {
             return tab == .calculator
         }
         switch top {
-        case .expenses, .expenseDetail, .calculator: return true
+        case .expenses, .expenseDetail, .calculator, .aiDesign: return true
         default: return false
         }
     }
@@ -342,6 +342,10 @@ extension HomeView {
             ExpensesListView()
         case .expenseDetail(let id):
             ExpenseDetailView(id: id)
+        case .aiDesign:
+            AIDesignView()
+        case .myAIDesigns:
+            MyAIDesignsView()
         }
     }
 }
@@ -359,6 +363,8 @@ private struct MainPageView: View {
                 VStack(spacing: 16) {
                     ContactBar()
                     CoverView { open(.prices) }
+                    AIDesignBanner { open(.aiDesign) }
+                        .padding(.horizontal)
                 }
                 ServicesSection()
                 ProjectsSection()
@@ -396,6 +402,47 @@ private struct MainPageView: View {
                 )
             }
         }
+    }
+}
+
+/// The main page's card for the AI design: the website's "after" example with a short pitch.
+private struct AIDesignBanner: View {
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            ZStack(alignment: .bottomLeading) {
+                RemoteImage(url: APIConfig.imageURL("/pages/generate-design-page/assets/hero-after.webp"))
+                    .frame(height: 190)
+                // The photo is light, so the text area gets a strong dark fade to stay readable.
+                LinearGradient(
+                    stops: [
+                        .init(color: .black.opacity(0.1), location: 0),
+                        .init(color: .black.opacity(0.55), location: 0.4),
+                        .init(color: .black.opacity(0.85), location: 1),
+                    ],
+                    startPoint: .top,
+                    endPoint: .bottom
+                )
+                VStack(alignment: .leading, spacing: 6) {
+                    Text("AI ბინის დიზაინი")
+                        .font(.title2.bold())
+                    Text("ატვირთეთ ოთახის ფოტო ან ბინის გეგმა და ნახეთ, როგორი იქნება რემონტის შემდეგ.")
+                        .font(.subheadline)
+                        .lineLimit(2)
+                    Label("სცადეთ AI დიზაინი", systemImage: "wand.and.stars")
+                        .font(.subheadline.bold())
+                        .padding(.top, 2)
+                }
+                .foregroundStyle(.white)
+                .padding()
+            }
+            .clipShape(RoundedRectangle(cornerRadius: 16))
+            .contentShape(RoundedRectangle(cornerRadius: 16))
+        }
+        .buttonStyle(.plain)
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isButton)
     }
 }
 
@@ -448,6 +495,11 @@ private struct MainMenu: View {
                     open(.myProjects)
                 } label: {
                     Label("ჩემი პროექტები", systemImage: "hammer")
+                }
+                Button {
+                    open(.myAIDesigns)
+                } label: {
+                    Label("ჩემი AI პროექტები", systemImage: "wand.and.stars")
                 }
             } else {
                 Button(action: signIn) {

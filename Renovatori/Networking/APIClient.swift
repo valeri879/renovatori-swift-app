@@ -18,6 +18,9 @@ struct Endpoint {
     /// Sent instead of `body` for file uploads (`multipart/form-data`).
     var form: MultipartForm?
     var requiresAuth = false
+    /// Sends the token when the user is signed in, and nothing otherwise (screens that also work for guests,
+    /// like the AI design config). A rejected token is still refreshed once, as for `requiresAuth`.
+    var sendsTokenIfSignedIn = false
 }
 
 /// A `multipart/form-data` body: text fields plus files.
@@ -84,10 +87,30 @@ actor APIClient {
         try await sendEnvelope(endpoint)
     }
 
+    /// Performs `endpoint` and returns the raw body of a 2xx response (an image, for example). Other
+    /// statuses throw the same `APIError` as `send`, with the same 401 → refresh → retry handling.
+    func sendData(_ endpoint: Endpoint) async throws -> Data {
+        try await authorized(endpoint) { accessToken in
+            try await self.performData(endpoint, accessToken: accessToken)
+        }
+    }
+
     /// Performs `endpoint` and decodes the whole success envelope as `Envelope`.
     private func sendEnvelope<Envelope: Decodable>(_ endpoint: Endpoint) async throws -> Envelope {
-        guard endpoint.requiresAuth else {
-            return try await perform(endpoint, accessToken: nil)
+        try await authorized(endpoint) { accessToken in
+            try await self.perform(endpoint, accessToken: accessToken)
+        }
+    }
+
+    /// Runs `request` with the access token the endpoint needs; when the server rejects the token (401),
+    /// refreshes it once and runs `request` again.
+    private func authorized<Result>(
+        _ endpoint: Endpoint,
+        _ request: (_ accessToken: String?) async throws -> Result
+    ) async throws -> Result {
+        let wantsToken = endpoint.requiresAuth || (endpoint.sendsTokenIfSignedIn && tokenStore.accessToken != nil)
+        guard wantsToken else {
+            return try await request(nil)
         }
 
         guard let accessToken = tokenStore.accessToken else {
@@ -95,10 +118,10 @@ actor APIClient {
         }
 
         do {
-            return try await perform(endpoint, accessToken: accessToken)
+            return try await request(accessToken)
         } catch let error as APIError where error.status == 401 {
             let freshToken = try await validAccessToken(replacing: accessToken)
-            return try await perform(endpoint, accessToken: freshToken)
+            return try await request(freshToken)
         }
     }
 
@@ -152,6 +175,16 @@ actor APIClient {
 
     /// Sends the request and decodes the full success envelope (`{ data, ... }`) as `Envelope`.
     private func perform<Envelope: Decodable>(_ endpoint: Endpoint, accessToken: String?) async throws -> Envelope {
+        let data = try await performData(endpoint, accessToken: accessToken)
+        do {
+            return try JSONDecoder.api.decode(Envelope.self, from: data)
+        } catch {
+            throw APIError.decoding
+        }
+    }
+
+    /// Sends the request and returns the body of a 2xx response; other statuses throw the error envelope.
+    private func performData(_ endpoint: Endpoint, accessToken: String?) async throws -> Data {
         var url = APIConfig.baseURL.appending(path: endpoint.path)
         if !endpoint.query.isEmpty {
             url.append(queryItems: endpoint.query)
@@ -188,11 +221,6 @@ actor APIClient {
             }
             throw APIError(status: status, code: "http_\(status)", message: L("სერვერის შეცდომა (\(status))."))
         }
-
-        do {
-            return try JSONDecoder.api.decode(Envelope.self, from: data)
-        } catch {
-            throw APIError.decoding
-        }
+        return data
     }
 }

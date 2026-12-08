@@ -50,11 +50,15 @@ enum AppRoute: Hashable {
     case expenses
     /// Admin: one expense project. Staff only.
     case expenseDetail(String)
+    /// "AI ბინის დიზაინი" (`/generate-design`). Open to guests: they see the demo and a sign-in button.
+    case aiDesign
+    /// "ჩემი AI პროექტები" (`/profile/my-ai-projects`).
+    case myAIDesigns
 
     /// Screens that need a signed-in account; they are closed when the session ends.
     var requiresAccount: Bool {
         switch self {
-        case .profile, .emailVerification, .passwordChange, .twoFactorSettings, .myProjects, .expenses, .expenseDetail: true
+        case .profile, .emailVerification, .passwordChange, .twoFactorSettings, .myProjects, .myAIDesigns, .expenses, .expenseDetail: true
         default: false
         }
     }
@@ -85,6 +89,8 @@ enum AppRoute: Hashable {
         case ("contact", 1): self = .contact
         case ("remote-renovation", 1): self = .remoteRenovation
         case ("call-request", 1): self = .callRequest
+        case ("generate-design", 1): self = .aiDesign
+        case ("profile", 2) where parts[1] == "my-ai-projects": self = .myAIDesigns
         default: return nil
         }
     }
@@ -130,6 +136,7 @@ enum MainPageData {
         NavItem(title: "ფასები", path: "/prices", symbol: "tag", route: .prices),
         NavItem(title: "ბლოგი", path: "/blog-list", symbol: "newspaper", route: .blog),
         NavItem(title: "პროექტები", path: "/projects", symbol: "hammer", route: .projects),
+        NavItem(title: "AI დიზაინი", path: "/generate-design", symbol: "wand.and.stars", route: .aiDesign),
         NavItem(title: "რემონტი საზღვარგარეთიდან", path: "/remote-renovation", symbol: "globe", route: .remoteRenovation),
         NavItem(title: "ხშირად დასმული კითხვები", path: "/faq", symbol: "questionmark.circle", route: .faq),
         NavItem(title: "კონტაქტი", path: "/contact", symbol: "phone", route: .contact),

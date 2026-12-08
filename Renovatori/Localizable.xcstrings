@@ -22,6 +22,9 @@
     "%@ - %@": {
       "shouldTranslate": false
     },
+    "%@ · %@": {
+      "shouldTranslate": false
+    },
     "%@ · %lld%%": {
       "shouldTranslate": false
     },
@@ -37,6 +40,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ м²"
+          }
+        }
+      }
+    },
+    "%@ მ² × %@ ₾/მ²": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ m² × %@ ₾/m²"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ м² × %@ ₾/м²"
           }
         }
       }
@@ -59,6 +78,22 @@
     },
     "%@ – %@": {
       "shouldTranslate": false
+    },
+    "%@ ₾-დან": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "From %@ ₾"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "От %@ ₾"
+          }
+        }
+      }
     },
     "%@%%": {
       "shouldTranslate": false
@@ -139,6 +174,22 @@
         }
       }
     },
+    "**რჩევა:** გადაიღეთ დღის შუქზე, პირდაპირ და ისე, რომ ოთახის რაც შეიძლება დიდი ნაწილი ჩანდეს.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**Tip:** shoot in daylight, straight on, so that as much of the room as possible is visible."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**Совет:** снимайте при дневном свете, прямо, чтобы была видна как можно большая часть комнаты."
+          }
+        }
+      }
+    },
     "-": {
       "shouldTranslate": false
     },
@@ -160,6 +211,25 @@
           }
         }
       }
+    },
+    "15 მბ-მდე": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Up to 15 MB"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "До 15 МБ"
+          }
+        }
+      }
+    },
+    "22": {
+      "shouldTranslate": false
     },
     "5XXXXXXXX": {
       "shouldTranslate": false
@@ -196,6 +266,166 @@
         }
       }
     },
+    "AI ბინის დიზაინი": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI flat design"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI-дизайн квартиры"
+          }
+        }
+      }
+    },
+    "AI გენერაცია ამჟამად მიუწვდომელია. შეგიძლიათ მზა მაგალითების ნახვა.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI generation is unavailable at the moment. You can view ready-made examples."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI-генерация сейчас недоступна. Можно посмотреть готовые примеры."
+          }
+        }
+      }
+    },
+    "AI გენერაცია თქვენს ანგარიშზე შეზღუდულია.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI generation is restricted on your account."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI-генерация для вашего аккаунта ограничена."
+          }
+        }
+      }
+    },
+    "AI დიზაინი": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI Design"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ИИ-дизайн"
+          }
+        }
+      }
+    },
+    "AI დიზაინი მზადაა.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The AI design is ready."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI-дизайн готов."
+          }
+        }
+      }
+    },
+    "AI დიზაინის გენერაცია": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Generate AI design"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Создать AI-дизайн"
+          }
+        }
+      }
+    },
+    "AI დიზაინის შესაქმნელად დაადასტურეთ ელ-ფოსტა.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confirm your email to create an AI design."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Подтвердите email, чтобы создать AI-дизайн."
+          }
+        }
+      }
+    },
+    "AI დიზაინის შესაქმნელად დაადასტურეთ ტელეფონის ნომერი.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confirm your phone number to create an AI design."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Подтвердите номер телефона, чтобы создать AI-дизайн."
+          }
+        }
+      }
+    },
+    "AI დიზაინის შექმნა": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Create an AI design"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Создать AI-дизайн"
+          }
+        }
+      }
+    },
+    "AI-ით შექმნილი დიზაინი": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Design created with AI"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Дизайн, созданный AI"
+          }
+        }
+      }
+    },
     "FAQ ინფორმაცია ცარიელია.": {
       "localizations": {
         "en": {
@@ -228,6 +458,38 @@
         }
       }
     },
+    "Files აპიდან": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "From the Files app"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Из приложения «Файлы»"
+          }
+        }
+      }
+    },
+    "JPG ფაილის ტიპი": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "JPG file type"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Тип файла JPG"
+          }
+        }
+      }
+    },
     "MDF-ის კარი": {
       "localizations": {
         "en": {
@@ -244,6 +506,86 @@
         }
       }
     },
+    "OpenAI-ს ეგზავნება აღწერა და მონიშნული არე ან ოთახის მთლიანი ფოტო.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenAI receives the description and the marked area or the whole room photo."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "В OpenAI отправляются описание и выделенная область или всё фото комнаты."
+          }
+        }
+      }
+    },
+    "PDF ან JPG ფაილი": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PDF or JPG file"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Файл PDF или JPG"
+          }
+        }
+      }
+    },
+    "PDF ან JPG/JPEG, 15 მბ-მდე. ფოტო JPEG-ად გაიგზავნება.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PDF or JPG/JPEG, up to 15 MB. Photos are sent as JPEG."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PDF или JPG/JPEG, до 15 МБ. Фото отправляется в формате JPEG."
+          }
+        }
+      }
+    },
+    "PDF ან JPG; PDF-ში აირჩიეთ სასურველი გვერდი.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PDF or JPG; for a PDF, choose the page."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PDF или JPG; в PDF выберите нужную страницу."
+          }
+        }
+      }
+    },
+    "PDF-ის გვერდი: %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PDF page: %lld"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Страница PDF: %lld"
+          }
+        }
+      }
+    },
     "PDF/Excel- ფორმატში; სამუშაოების ეტაპობრივი გეგმა.": {
       "localizations": {
         "en": {
@@ -256,6 +598,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "В формате PDF/Excel, с поэтапным планом работ."
+          }
+        }
+      }
+    },
+    "Renovatori AI დიზაინი": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Renovatori AI design"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI-дизайн Renovatori"
           }
         }
       }
@@ -500,6 +858,22 @@
         }
       }
     },
+    "ავტომატურად გამოიყენება მთლიანი გეგმა. ლეგენდის მოსაჭრელად მონიშნეთ სასურველი არე.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The whole plan is used by default. To cut off the legend, mark the area you need."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "По умолчанию используется весь план. Чтобы обрезать легенду, выделите нужную область."
+          }
+        }
+      }
+    },
     "აირჩიე ხარჯის ტიპი": {
       "localizations": {
         "en": {
@@ -548,6 +922,54 @@
         }
       }
     },
+    "აირჩიეთ ოთახი და სტილი და ნახეთ დიზაინის მზა მაგალითი.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose a room and a style and see a ready-made design example."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выберите комнату и стиль и посмотрите готовый пример дизайна."
+          }
+        }
+      }
+    },
+    "აირჩიეთ სტილი": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose a style"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выберите стиль"
+          }
+        }
+      }
+    },
+    "აირჩიეთ „ბინის გეგმა“": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose “Floor plan”"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выберите «План квартиры»"
+          }
+        }
+      }
+    },
     "აირჩიეთ „კი“, თუ საჭიროა იატაკის მოხვეწის (ტიაშკის) შესრულება.": {
       "localizations": {
         "en": {
@@ -560,6 +982,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Выберите «Да», если нужна стяжка пола."
+          }
+        }
+      }
+    },
+    "აირჩიეთ „ოთახის ფოტო“": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose “Room photo”"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выберите «Фото комнаты»"
           }
         }
       }
@@ -836,6 +1274,38 @@
         }
       }
     },
+    "არე მონიშნულია. ახალი არისთვის ხელახლა გადაატარეთ თითი.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The area is marked. Drag again for a new area."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Область выделена. Для новой области проведите пальцем ещё раз."
+          }
+        }
+      }
+    },
+    "არე — თუ საჭიროა": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Area — if needed"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Область — если нужно"
+          }
+        }
+      }
+    },
     "არსებული მდგომარეობა (მწვანე, თეთრი, შავი კარკასი)": {
       "localizations": {
         "en": {
@@ -852,6 +1322,102 @@
         }
       }
     },
+    "არჩეულია მთლიანი გამოსახულება. სურვილის შემთხვევაში მონიშნეთ სასურველი არე — გადაატარეთ თითი ან შეეხეთ ორ მოპირდაპირე კუთხეს.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The whole image is selected. If you like, mark an area — drag your finger or tap two opposite corners."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выбрано всё изображение. При желании выделите область — проведите пальцем или коснитесь двух противоположных углов."
+          }
+        }
+      }
+    },
+    "ატვირთეთ გეგმა": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Upload a plan"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Загрузите план"
+          }
+        }
+      }
+    },
+    "ატვირთეთ ერთი PDF ან JPG ფაილი, 15 მბ-მდე.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Upload one PDF or JPG file of up to 15 MB."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Загрузите один файл PDF или JPG размером до 15 МБ."
+          }
+        }
+      }
+    },
+    "ატვირთეთ ოთახის ფოტო ან ბინის გეგმა და ნახეთ, როგორი იქნება რემონტის შემდეგ.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Upload a room photo or a floor plan and see how it could look after the renovation."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Загрузите фото комнаты или план квартиры и посмотрите, какой она станет после ремонта."
+          }
+        }
+      }
+    },
+    "ატვირთეთ ოთახის ფოტო ან ბინის გეგმა — ფოტოდან მიიღებთ ოთახის დიზაინს, გეგმიდან მთლიანი ბინის დიზაინს.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Upload a room photo or a floor plan — a photo gives you a design of the room, a plan a design of the whole flat."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Загрузите фото комнаты или план квартиры — из фото вы получите дизайн комнаты, из плана — дизайн всей квартиры."
+          }
+        }
+      }
+    },
+    "ატვირთეთ ფოტო": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Upload a photo"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Загрузите фото"
+          }
+        }
+      }
+    },
     "ატვირთვა არ არის სავალდებულო.": {
       "localizations": {
         "en": {
@@ -864,6 +1430,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Загрузка необязательна."
+          }
+        }
+      }
+    },
+    "ატვირთული გეგმა ან ფოტო. მონიშვნის არე.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uploaded plan or photo. Selection area."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Загруженный план или фото. Область выделения."
+          }
+        }
+      }
+    },
+    "აქ გამოჩნდება შენ მიერ გენერირებული დიზაინები.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your generated designs will appear here."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Здесь появятся созданные вами дизайны."
           }
         }
       }
@@ -944,6 +1542,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Описание не должно превышать 1000 символов"
+          }
+        }
+      }
+    },
+    "ახალი დიზაინი": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New design"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Новый дизайн"
           }
         }
       }
@@ -1140,6 +1754,22 @@
         }
       }
     },
+    "ახლა მონიშნეთ არის მოპირდაპირე კუთხე.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Now mark the opposite corner of the area."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Теперь отметьте противоположный угол области."
+          }
+        }
+      }
+    },
     "ახლა სამუშაო საათებია — შეგიძლიათ პირდაპირ დაგვირეკოთ:": {
       "localizations": {
         "en": {
@@ -1152,6 +1782,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Сейчас рабочее время — можете позвонить нам напрямую:"
+          }
+        }
+      }
+    },
+    "ბინის გეგმა": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Floor plan"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "План квартиры"
+          }
+        }
+      }
+    },
+    "ბინის გეგმაა არჩეული. დაგენერირდება მთლიანი ბინა.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A floor plan is selected. The whole flat will be generated."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выбран план квартиры. Будет создана вся квартира."
           }
         }
       }
@@ -1284,6 +1946,22 @@
         }
       }
     },
+    "ბოლო გენერაციის ნახვა": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "View the latest generation"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Посмотреть последнюю генерацию"
+          }
+        }
+      }
+    },
     "ბოლო ნაბიჯი: ჩაწერე თქვენი აქტიური ტელეფონის ნომერი +995 ფორმატის გარეშე, მაგალითად 579123123. ფასის დადგენის შემდეგ საჭიროების შემთხვევაში დაგიკავშირდებით.": {
       "localizations": {
         "en": {
@@ -1296,6 +1974,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Последний шаг: введите номер телефона без +995, например 579123123. После расчёта цены при необходимости мы с вами свяжемся."
+          }
+        }
+      }
+    },
+    "გავუგზავნოთ ფოტო OpenAI-ს?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send the photo to OpenAI?"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отправить фото в OpenAI?"
           }
         }
       }
@@ -1344,6 +2038,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Повторите пароль"
+          }
+        }
+      }
+    },
+    "გალერეიდან": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "From your gallery"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Из галереи"
           }
         }
       }
@@ -1556,6 +2266,86 @@
         }
       }
     },
+    "გენერაცია": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Generate"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Генерация"
+          }
+        }
+      }
+    },
+    "გენერაცია ვერ დასრულდა. გადაამოწმეთ მოგვიანებით.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The generation did not finish. Check again later."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Генерация не завершилась. Проверьте позже."
+          }
+        }
+      }
+    },
+    "გენერაცია ჯერ არ დასრულებულა. შედეგი მოგვიანებით „ბოლო გენერაციის ნახვით“ გახსენით.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The generation has not finished yet. Open the result later with “View the latest generation”."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Генерация ещё не завершилась. Откройте результат позже через «Посмотреть последнюю генерацию»."
+          }
+        }
+      }
+    },
+    "გენერაციას შეიძლება რამდენიმე წუთი დასჭირდეს — შეგიძლიათ დახუროთ აპი და მოგვიანებით დაბრუნდეთ.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A generation can take a few minutes — you can close the app and come back later."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Генерация может занять несколько минут — можно закрыть приложение и вернуться позже."
+          }
+        }
+      }
+    },
+    "გენერაციას შეიძლება რამდენიმე წუთი დასჭირდეს. შეგიძლიათ დახუროთ აპი — შედეგი შემდეგ ჯერზე გამოჩნდება.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A generation can take a few minutes. You can close the app — the result will appear next time."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Генерация может занять несколько минут. Можно закрыть приложение — результат появится в следующий раз."
+          }
+        }
+      }
+    },
     "გვარი": {
       "localizations": {
         "en": {
@@ -1584,6 +2374,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Введите фамилию"
+          }
+        }
+      }
+    },
+    "გვერდის გახსნა": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open page"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Открыть страницу"
           }
         }
       }
@@ -1696,6 +2502,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Выйти из аккаунта?"
+          }
+        }
+      }
+    },
+    "დააჭირეთ „AI დიზაინის გენერაციას“ — მიიღებთ ამავე ოთახის ახალ დიზაინს.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap “Generate AI design” — you get a new design of the same room."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нажмите «Создать AI-дизайн» — вы получите новый дизайн этой же комнаты."
+          }
+        }
+      }
+    },
+    "დააჭირეთ „AI დიზაინის გენერაციას“ — მიიღებთ მთლიან ბინას ზემოდან.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap “Generate AI design” — you get the whole flat from above."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нажмите «Создать AI-дизайн» — вы получите всю квартиру сверху."
           }
         }
       }
@@ -1988,6 +2826,22 @@
         }
       }
     },
+    "დარჩენილია %lld გენერაცია %lld-დან. ლიმიტი ივსება პირველი გენერაციიდან 24 საათში.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld of %lld generations left. The limit refills 24 hours after the first generation."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Осталось %lld генераций из %lld. Лимит восстанавливается через 24 часа после первой генерации."
+          }
+        }
+      }
+    },
     "დასადასტურებლად შეიყვანეთ მიმდინარე პაროლი.": {
       "localizations": {
         "en": {
@@ -2164,6 +3018,22 @@
         }
       }
     },
+    "დეტალური კალკულატორი": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Detailed calculator"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Подробный калькулятор"
+          }
+        }
+      }
+    },
     "დეტალური ჩაშლა მიუწვდომელია.": {
       "localizations": {
         "en": {
@@ -2212,6 +3082,134 @@
         }
       }
     },
+    "დიზაინი შეიქმნება მხოლოდ თქვენი პრომპტით.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The design will be created from your prompt only."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Дизайн будет создан только по вашему промпту."
+          }
+        }
+      }
+    },
+    "დიზაინის გენერაცია": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Generating the design"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Генерация дизайна"
+          }
+        }
+      }
+    },
+    "დიზაინის დემო": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Design demo"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Демо дизайна"
+          }
+        }
+      }
+    },
+    "დიზაინის დემოს გაშვება": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Run the design demo"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Запустить демо дизайна"
+          }
+        }
+      }
+    },
+    "დიზაინის მაგალითი ვერ ჩაიტვირთა. სცადეთ ხელახლა.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The design example could not be loaded. Please try again."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удалось загрузить пример дизайна. Попробуйте ещё раз."
+          }
+        }
+      }
+    },
+    "დიზაინის მზა მაგალითი": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ready-made design example"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Готовый пример дизайна"
+          }
+        }
+      }
+    },
+    "დიზაინის პარამეტრები": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Design settings"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Параметры дизайна"
+          }
+        }
+      }
+    },
+    "დიზაინის შესაქმნელად ჩვენი სერვერი OpenAI-ს (აშშ) გაუგზავნის მონიშნულ არეს ან ოთახის ფოტოს და თქვენს აღწერას. მეტი ინფორმაცია კონფიდენციალურობის პოლიტიკაშია.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To create the design, our server sends the marked area or the room photo and your description to OpenAI (USA). More details are in the privacy policy."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Чтобы создать дизайн, наш сервер отправит в OpenAI (США) выделенную область или фото комнаты и ваше описание. Подробнее — в политике конфиденциальности."
+          }
+        }
+      }
+    },
     "დრაფტი": {
       "localizations": {
         "en": {
@@ -2240,6 +3238,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Итого за день:"
+          }
+        }
+      }
+    },
+    "დღიური ლიმიტი ამოიწურა.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your daily limit is used up."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Дневной лимит исчерпан."
+          }
+        }
+      }
+    },
+    "დღიური ლიმიტი ამოიწურა. ლიმიტი შეივსება %@-ზე.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your daily limit is used up. It refills on %@."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Дневной лимит исчерпан. Лимит восстановится %@."
           }
         }
       }
@@ -2560,6 +3590,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Готовим бюджет, этапы и сроки, чтобы вы приняли взвешенное решение."
+          }
+        }
+      }
+    },
+    "ველში „JPG ფაილის ტიპი“.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In the “JPG file type” field."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "В поле «Тип файла JPG»."
           }
         }
       }
@@ -3108,6 +4154,22 @@
         }
       }
     },
+    "თქვენი გეგმიდან შექმნილი მთლიანი ბინის დიზაინი.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A design of the whole flat created from your plan."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Дизайн всей квартиры, созданный по вашему плану."
+          }
+        }
+      }
+    },
     "თქვენი მოთხოვნების და პრიორიტეტების გამოკვლევა.": {
       "localizations": {
         "en": {
@@ -3380,6 +4442,38 @@
         }
       }
     },
+    "იტვირთება PDF-ის გვერდი %lld…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loading PDF page %lld…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Загружается страница PDF %lld…"
+          }
+        }
+      }
+    },
+    "იტვირთება გამოსახულება…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loading the image…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Загружается изображение…"
+          }
+        }
+      }
+    },
     "კალკულატორი": {
       "localizations": {
         "en": {
@@ -3440,6 +4534,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "ОК"
+          }
+        }
+      }
+    },
+    "კარგი ფოტო: ოთახი პირდაპირ და მთლიანად": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A good photo: the room straight on and in full"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Хорошее фото: комната прямо и целиком"
           }
         }
       }
@@ -4036,6 +5146,22 @@
         }
       }
     },
+    "მაგ.: ღია ფერები, ხის იატაკი, მწვანე აქცენტები": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "E.g. light colours, wooden floor, green accents"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Напр.: светлые цвета, деревянный пол, зелёные акценты"
+          }
+        }
+      }
+    },
     "მაგ: 1": {
       "localizations": {
         "en": {
@@ -4324,6 +5450,22 @@
         }
       }
     },
+    "მზა დიზაინი": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finished design"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Готовый дизайн"
+          }
+        }
+      }
+    },
     "მზად ხართ რემონტის დასაწყებად?": {
       "localizations": {
         "en": {
@@ -4384,6 +5526,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Главная"
+          }
+        }
+      }
+    },
+    "მთლიანი გამოსახულება": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whole image"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Всё изображение"
+          }
+        }
+      }
+    },
+    "მთლიანი გამოსახულების გამოყენება": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use the whole image"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Использовать всё изображение"
           }
         }
       }
@@ -4544,6 +5718,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Скопировать адрес"
+          }
+        }
+      }
+    },
+    "მიუთითეთ 1–1 000 მ²": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter 1–1,000 m²"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Укажите 1–1 000 м²"
           }
         }
       }
@@ -4788,6 +5978,22 @@
         }
       }
     },
+    "მონიშვნის გასუფთავება": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear selection"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сбросить выделение"
+          }
+        }
+      }
+    },
     "მონიშნეთ ბინის მიმდინარე მდგომარეობა, რათა სწორად დაითვალოს სამუშაოების მოცულობა.": {
       "localizations": {
         "en": {
@@ -4832,6 +6038,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Отметьте, только если планируется монтаж подвесного унитаза."
+          }
+        }
+      }
+    },
+    "მონიშნული არე": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selected area"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выделенная область"
           }
         }
       }
@@ -4916,6 +6138,38 @@
         }
       }
     },
+    "მხოლოდ JPG-ისთვის, ველში „JPG ფაილის ტიპი“.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "JPG only, in the “JPG file type” field."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Только для JPG, в поле «Тип файла JPG»."
+          }
+        }
+      }
+    },
+    "მხოლოდ ჩემი პრომპტი": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "My prompt only"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Только мой промпт"
+          }
+        }
+      }
+    },
     "ნაბიჯი %lld %lld-დან": {
       "localizations": {
         "en": {
@@ -4976,6 +6230,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Удалить запись? Это действие необратимо."
+          }
+        }
+      }
+    },
+    "ნების დართვა": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allow"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Разрешить"
           }
         }
       }
@@ -5060,6 +6330,54 @@
         }
       }
     },
+    "ოთახი": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Room"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Комната"
+          }
+        }
+      }
+    },
+    "ოთახი და სტილი": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Room and style"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Комната и стиль"
+          }
+        }
+      }
+    },
+    "ოთახის არჩევა საჭირო არ არის.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No need to choose a room."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Комнату выбирать не нужно."
+          }
+        }
+      }
+    },
     "ოთახის დამატება": {
       "localizations": {
         "en": {
@@ -5072,6 +6390,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "Добавить комнату"
+          }
+        }
+      }
+    },
+    "ოთახის ფოტო": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Room photo"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Фото комнаты"
+          }
+        }
+      }
+    },
+    "ოთახის ფოტო გალერეიდან ან JPG ფაილი.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A room photo from your library or a JPG file."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Фото комнаты из галереи или файл JPG."
+          }
+        }
+      }
+    },
+    "ოთახის ფოტოა არჩეული.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A room photo is selected."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выбрано фото комнаты."
           }
         }
       }
@@ -5136,6 +6502,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Понедельник – пятница"
+          }
+        }
+      }
+    },
+    "პაკეტების შედარება": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compare packages"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сравнение пакетов"
+          }
+        }
+      }
+    },
+    "პარამეტრები": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Settings"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Параметры"
           }
         }
       }
@@ -6004,6 +7402,22 @@
         }
       }
     },
+    "რემონტის ბიუჯეტი": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Renovation budget"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Бюджет ремонта"
+          }
+        }
+      }
+    },
     "რემონტის კონსულტაცია": {
       "localizations": {
         "en": {
@@ -6016,6 +7430,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Консультация по ремонту"
+          }
+        }
+      }
+    },
+    "რემონტის პაკეტი": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Renovation package"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пакет ремонта"
           }
         }
       }
@@ -6084,6 +7514,22 @@
         }
       }
     },
+    "რენოვატორი ამუშავებს თქვენს დიზაინს…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Renovatori is working on your design…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Renovatori работает над вашим дизайном…"
+          }
+        }
+      }
+    },
     "რენოვატორი შეიქმნა ერთი მარტივი მიზეზით: რემონტი არ უნდა იყოს გაურკვეველი, დაუსრულებელი და სტრესული პროცესი. ჩვენ ვაერთიანებთ დაგეგმვას, ხარჯთაღრიცხვას, სამუშაოების კოორდინაციას და ხარისხის კონტროლს ერთ სისტემურ სერვისში.": {
       "localizations": {
         "en": {
@@ -6096,6 +7542,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Реноватори создан по одной простой причине: ремонт не должен быть неясным, бесконечным и стрессовым процессом. Мы объединяем планирование, смету, координацию работ и контроль качества в одну системную услугу."
+          }
+        }
+      }
+    },
+    "როგორ გამოვიყენოთ?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How to use it?"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Как пользоваться?"
           }
         }
       }
@@ -6148,6 +7610,22 @@
         }
       }
     },
+    "საბოლოო ღირებულება დამოკიდებულია ბინის მდგომარეობაზე, მასალებსა და სამუშაოების მოცულობაზე.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The final cost depends on the condition of the flat, the materials and the scope of work."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Итоговая стоимость зависит от состояния квартиры, материалов и объёма работ."
+          }
+        }
+      }
+    },
     "სად შეიძლება მოვიდეს კოდი": {
       "localizations": {
         "en": {
@@ -6176,6 +7654,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Обязательное поле"
+          }
+        }
+      }
+    },
+    "საკუთარი პრომპტი": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your own prompt"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Свой промпт"
           }
         }
       }
@@ -6260,6 +7754,22 @@
         }
       }
     },
+    "სანახავი ვერსია": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version to view"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Показать версию"
+          }
+        }
+      }
+    },
     "სანტექნიკი, ბოილერის სპეციალისტი, ჩასაშენებელი უნიტაზის სპეციალისტი": {
       "localizations": {
         "en": {
@@ -6272,6 +7782,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Сантехник, специалист по бойлерам и инсталляциям"
+          }
+        }
+      }
+    },
+    "საორიენტაციო საწყისი ღირებულება": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estimated starting cost"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ориентировочная начальная стоимость"
           }
         }
       }
@@ -6320,6 +7846,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Грузовой"
+          }
+        }
+      }
+    },
+    "საწყისი ვერსია": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Original"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Исходная версия"
           }
         }
       }
@@ -6596,6 +8138,22 @@
         }
       }
     },
+    "სტილი": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Style"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Стиль"
+          }
+        }
+      }
+    },
     "სულ ჩანაწერები: %lld": {
       "localizations": {
         "en": {
@@ -6692,6 +8250,38 @@
         }
       }
     },
+    "სურვილისამებრ დაწერეთ საკუთარი პრომპტიც — მასალები, ფერები, ავეჯი.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Optionally add your own prompt too — materials, colours, furniture."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "При желании добавьте свой промпт — материалы, цвета, мебель."
+          }
+        }
+      }
+    },
+    "სცადეთ AI დიზაინი": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try AI design"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Попробовать AI-дизайн"
+          }
+        }
+      }
+    },
     "სხვა არხის არჩევა": {
       "localizations": {
         "en": {
@@ -6704,6 +8294,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Выбрать другой способ"
+          }
+        }
+      }
+    },
+    "სხვა სტილით": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Another style"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Другой стиль"
           }
         }
       }
@@ -6900,6 +8506,86 @@
         }
       }
     },
+    "ფაილი": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "File"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Файл"
+          }
+        }
+      }
+    },
+    "ფაილი ვერ გაიხსნა.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The file could not be opened."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удалось открыть файл."
+          }
+        }
+      }
+    },
+    "ფაილი იტვირთება…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uploading the file…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Файл загружается…"
+          }
+        }
+      }
+    },
+    "ფაილის ატვირთვა": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uploading the file"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Загрузка файла"
+          }
+        }
+      }
+    },
+    "ფაილის ტიპი": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "File type"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Тип файла"
+          }
+        }
+      }
+    },
     "ფართობი (მ²)": {
       "localizations": {
         "en": {
@@ -6980,6 +8666,22 @@
         }
       }
     },
+    "ფასი ითვლება მითითებული ფართობისა და Renovatori-ის პაკეტის საწყისი ტარიფის მიხედვით.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The price is based on the area you enter and the starting rate of the Renovatori package."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Цена рассчитывается по указанной площади и начальному тарифу пакета Renovatori."
+          }
+        }
+      }
+    },
     "ფასის დადგენა": {
       "localizations": {
         "en": {
@@ -7040,6 +8742,86 @@
           "stringUnit": {
             "state": "translated",
             "value": "Фото %1$lld из %2$lld"
+          }
+        }
+      }
+    },
+    "ფოტო JPEG-ად გაიგზავნება.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photos are sent as JPEG."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Фото отправляется в формате JPEG."
+          }
+        }
+      }
+    },
+    "ფოტო ვერ გაიხსნა. სცადეთ სხვა ფოტო.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The photo could not be opened. Try another photo."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удалось открыть фото. Попробуйте другое."
+          }
+        }
+      }
+    },
+    "ფოტოებში შენახვა": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save to Photos"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сохранить в Фото"
+          }
+        }
+      }
+    },
+    "ფოტოებში შენახვა ვერ მოხერხდა. ნება დართეთ აპს პარამეტრებში ფოტოების დამატება.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not save to Photos. Allow the app to add photos in Settings."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удалось сохранить в Фото. Разрешите приложению добавлять фото в Настройках."
+          }
+        }
+      }
+    },
+    "ფოტოს არჩევა": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose a photo"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выбрать фото"
           }
         }
       }
@@ -7172,6 +8954,38 @@
         }
       }
     },
+    "ყველა შედეგი ინახება „ჩემ AI პროექტებში“.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All results are kept in “My AI projects”."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Все результаты сохраняются в «Моих AI-проектах»."
+          }
+        }
+      }
+    },
+    "ყოველი გენერაცია ხარჯავს ერთ გენერაციას თქვენი ლიმიტიდან; ჩავარდნილი გენერაცია ლიმიტს უბრუნდება.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Each generation uses one generation from your limit; a failed generation is returned to the limit."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Каждая генерация расходует одну генерацию из вашего лимита; неудачная генерация возвращается в лимит."
+          }
+        }
+      }
+    },
     "შავი კარკასი": {
       "localizations": {
         "en": {
@@ -7220,6 +9034,22 @@
         }
       }
     },
+    "შედეგის მომზადება": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preparing the result"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Подготовка результата"
+          }
+        }
+      }
+    },
     "შედეგის ნახვა": {
       "localizations": {
         "en": {
@@ -7232,6 +9062,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Показать результат"
+          }
+        }
+      }
+    },
+    "შედით ანგარიშზე, რომ შექმნათ AI დიზაინი თქვენი ფოტოდან ან გეგმიდან.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Log in to create an AI design from your photo or plan."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Войдите в аккаунт, чтобы создать AI-дизайн из своего фото или плана."
           }
         }
       }
@@ -7348,6 +9194,22 @@
         }
       }
     },
+    "შენახულია": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сохранено"
+          }
+        }
+      }
+    },
     "შენობა": {
       "localizations": {
         "en": {
@@ -7440,6 +9302,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Создано: %@"
+          }
+        }
+      }
+    },
+    "შეცვლა": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Изменить"
           }
         }
       }
@@ -7792,6 +9670,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Укажите количество котлов центрального отопления."
+          }
+        }
+      }
+    },
+    "ჩემი AI პროექტები": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "My AI projects"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Мои AI-проекты"
           }
         }
       }
@@ -8340,6 +10234,22 @@
         }
       }
     },
+    "ხელახლა ცდა": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try again"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Попробовать снова"
+          }
+        }
+      }
+    },
     "ხილულია მხოლოდ თქვენთვის": {
       "localizations": {
         "en": {
@@ -8484,6 +10394,22 @@
         }
       }
     },
+    "ჯერ არცერთი AI დიზაინი არ შეგიქმნიათ.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You have not created any AI designs yet."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вы ещё не создали ни одного AI-дизайна."
+          }
+        }
+      }
+    },
     "ჯერ დაადასტურეთ ელ-ფოსტა.": {
       "localizations": {
         "en": {
@@ -8516,6 +10442,9 @@
         }
       }
     },
+    "•": {
+      "shouldTranslate": false
+    },
     "ℹ️ პროექტის დეტალური ინფორმაცია": {
       "localizations": {
         "en": {
@@ -8528,6 +10457,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "ℹ️ Подробности проекта"
+          }
+        }
+      }
+    },
+    "ℹ️ როგორ გამოვიყენოთ?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ℹ️ How to use it?"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ℹ️ Как пользоваться?"
           }
         }
       }
@@ -8804,6 +10749,22 @@
         }
       }
     },
+    "📐 ბინის გეგმა": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "📐 Floor plan"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "📐 План квартиры"
+          }
+        }
+      }
+    },
     "📐 სარემონტო სივრცის აზომვა": {
       "localizations": {
         "en": {
@@ -8880,6 +10841,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "📱 Ваш номер телефона"
+          }
+        }
+      }
+    },
+    "📷 ოთახის ფოტო": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "📷 Room photo"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "📷 Фото комнаты"
           }
         }
       }
