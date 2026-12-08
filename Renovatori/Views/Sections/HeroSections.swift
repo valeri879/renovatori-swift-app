@@ -58,69 +58,158 @@ struct ContactBar: View {
     }
 }
 
-/// Cover photo with the headline and the two call-to-action buttons.
-struct CoverView: View {
-    /// Opens the prices screen.
-    let showPrices: () -> Void
+/// The top of the main page: a greeting, "what are you planning?" and four tiles that start the main
+/// things the app does (the price calculator, the AI design, the consultation and a call).
+struct QuickStartView: View {
+    let open: (AppRoute) -> Void
 
+    @EnvironmentObject private var auth: AuthViewModel
     @Environment(\.siteContacts) private var contacts
-    @Environment(\.appNavigation) private var navigation
+
+    private let columns = [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)]
 
     var body: some View {
-        // The photo sits in an overlay so its natural width can't widen the page.
-        Color.clear
-            .frame(height: 340)
-            .overlay {
-                Image(resource: "cover.jpg")
-                    .resizable()
-                    .scaledToFill()
-            }
-            .clipped()
-            // Darkens the photo from the bottom up, so the white slogan stays readable over light areas.
-            .overlay {
-                LinearGradient(
-                    stops: [
-                        .init(color: .black.opacity(0.85), location: 0),
-                        .init(color: .black.opacity(0.6), location: 0.45),
-                        .init(color: .black.opacity(0.15), location: 1),
-                    ],
-                    startPoint: .bottom,
-                    endPoint: .top
-                )
-            }
-            .overlay(alignment: .bottomLeading) {
-                VStack(alignment: .leading, spacing: 16) {
-                    Text("რემონტი, რომელიც იწყება გეგმიდან და სრულდება სრულყოფილებით.")
-                        .font(.title.bold())
-                        .foregroundStyle(.white)
-                        .shadow(color: .black.opacity(0.4), radius: 4, y: 1)
-
-                    HStack(spacing: 12) {
-                        Button(action: showPrices) {
-                            Label { Text("ფასები") } icon: { AssetIcon(name: "dollar-white", size: 16) }
-                        }
-                        .primaryButtonStyle()
-
-                        // Calls the main phone (the call request form outside working hours); without one
-                        // it opens the contact screen, like the web.
-                        if let phone = contacts.mainPhone {
-                            ContactButton(action: .call(phone)) { contactLabel }
-                                .secondaryButtonStyle()
-                                .tint(.white)
-                        } else {
-                            Button { navigation.open(.contact) } label: { contactLabel }
-                                .secondaryButtonStyle()
-                                .tint(.white)
-                        }
-                    }
-                    .controlSize(.large)
+        VStack(alignment: .leading, spacing: 16) {
+            HStack(alignment: .lastTextBaseline) {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(greeting)
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                    Text("რა რემონტს გეგმავთ?")
+                        .font(.title2.bold())
                 }
-                .padding()
-                .frame(maxWidth: .infinity, alignment: .leading)
+                Spacer(minLength: 8)
+                Button { open(.prices) } label: {
+                    Label("ფასები", systemImage: "chevron.right")
+                        .labelStyle(TrailingIconLabelStyle())
+                        .font(.subheadline.weight(.semibold))
+                }
             }
+
+            LazyVGrid(columns: columns, spacing: 12) {
+                QuickStartTile(
+                    title: "ფასის გამოთვლა",
+                    subtitle: Text("წინასწარი შეფასება"),
+                    systemImage: "plus.forwardslash.minus",
+                    tint: .blue
+                ) { open(.calculator) }
+
+                QuickStartTile(
+                    title: "AI დიზაინი",
+                    subtitle: Text("ოთახის ფოტოდან"),
+                    systemImage: "wand.and.stars",
+                    tint: .purple
+                ) { open(.aiDesign) }
+
+                QuickStartTile(
+                    title: "აზომვა და ხარჯთაღრიცხვა",
+                    subtitle: Text("სპეციალისტის ვიზიტი"),
+                    systemImage: "ruler",
+                    tint: .teal
+                ) { open(.consultation) }
+
+                callTile
+            }
+        }
+        .padding(.horizontal)
     }
 
-    private var contactLabel: some View {
-        Label { Text("კონტაქტი") } icon: { AssetIcon(name: "phone-black", size: 18) }
+    private var greeting: String {
+        if let name = auth.currentUser?.firstName, !name.isEmpty {
+            return L("გამარჯობა, \(name) 👋")
+        }
+        return L("გამარჯობა 👋")
+    }
+
+    /// Calls the main phone in working hours and opens the call request form otherwise (ContactButton
+    /// decides); the tile says which, and checks the time again every minute.
+    private var callTile: some View {
+        TimelineView(.everyMinute) { context in
+            let isOpen = contacts.isOpen(at: context.date)
+            let label = QuickStartTileLabel(
+                title: isOpen ? "დაგვირეკეთ" : "ზარის მოთხოვნა",
+                subtitle: isOpen
+                    ? Text(Image(systemName: "circle.fill")).font(.system(size: 7)).foregroundStyle(.green) + Text(verbatim: " ") + Text("ახლა ღიაა")
+                    : Text("ჩვენ დაგირეკავთ"),
+                systemImage: isOpen ? "phone.fill" : "phone.arrow.up.right",
+                tint: .orange
+            )
+            if let phone = contacts.mainPhone {
+                ContactButton(action: .call(phone)) { label }
+                    .buttonStyle(PressScaleButtonStyle())
+            } else {
+                Button { open(.callRequest) } label: { label }
+                    .buttonStyle(PressScaleButtonStyle())
+            }
+        }
+    }
+}
+
+/// One of the main page's start tiles: a tinted card with the icon at the top and the title below.
+private struct QuickStartTile: View {
+    let title: LocalizedStringKey
+    let subtitle: Text
+    let systemImage: String
+    let tint: Color
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            QuickStartTileLabel(title: title, subtitle: subtitle, systemImage: systemImage, tint: tint)
+        }
+        .buttonStyle(PressScaleButtonStyle())
+    }
+}
+
+private struct QuickStartTileLabel: View {
+    let title: LocalizedStringKey
+    let subtitle: Text
+    let systemImage: String
+    let tint: Color
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Image(systemName: systemImage)
+                .font(.title3.weight(.semibold))
+                .foregroundStyle(tint)
+                .frame(width: 40, height: 40)
+                .background(tint.opacity(0.15), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+
+            Spacer(minLength: 16)
+
+            Text(title)
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(.primary)
+                .lineLimit(2)
+                .multilineTextAlignment(.leading)
+                .fixedSize(horizontal: false, vertical: true)
+            subtitle
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .lineLimit(1)
+                .minimumScaleFactor(0.85)
+                .padding(.top, 2)
+        }
+        .padding(14)
+        .frame(maxWidth: .infinity, minHeight: 124, alignment: .topLeading)
+        .background(tint.opacity(0.08), in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+        .overlay(
+            RoundedRectangle(cornerRadius: 20, style: .continuous)
+                .strokeBorder(tint.opacity(0.18), lineWidth: 1)
+        )
+        .contentShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isButton)
+    }
+}
+
+/// Puts a label's icon after its title (for "ფასები ›").
+private struct TrailingIconLabelStyle: LabelStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        HStack(spacing: 4) {
+            configuration.title
+            configuration.icon
+                .imageScale(.small)
+        }
     }
 }

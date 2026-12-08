@@ -79,13 +79,11 @@ struct AccountDeletionView: View {
                 .disabled(isDeleting)
             }
         }
-        .confirmationDialog(
-            "ნამდვილად გსურთ ანგარიშის სამუდამოდ წაშლა? ამ მოქმედების გაუქმება შეუძლებელია.",
-            isPresented: $isConfirming,
-            titleVisibility: .visible
-        ) {
+        .alert("ნამდვილად გსურთ ანგარიშის სამუდამოდ წაშლა?", isPresented: $isConfirming) {
             Button("წაშლა", role: .destructive, action: delete)
             Button("გაუქმება", role: .cancel) {}
+        } message: {
+            Text("ამ მოქმედების გაუქმება შეუძლებელია.")
         }
     }
 

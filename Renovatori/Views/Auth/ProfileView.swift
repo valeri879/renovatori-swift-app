@@ -128,7 +128,7 @@ struct ProfileView: View {
         .refreshable {
             try? await auth.reloadUser()
         }
-        .confirmationDialog("გსურთ ანგარიშიდან გასვლა?", isPresented: $isConfirmingLogout, titleVisibility: .visible) {
+        .alert("გსურთ ანგარიშიდან გასვლა?", isPresented: $isConfirmingLogout) {
             Button("გასვლა", role: .destructive) {
                 isLoggingOut = true
                 Task {

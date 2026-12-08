@@ -2,10 +2,10 @@ import SwiftUI
 
 /// The app's tabs. Each keeps its own navigation stack.
 enum AppTab: Hashable, CaseIterable {
-    case home, calculator, consultation, profile
+    case home, calculator, aiDesign, profile
 }
 
-/// Root of the app: a tab bar with the main page, the calculator, the consultation and the profile.
+/// Root of the app: a tab bar with the main page, the calculator, the AI design and the profile.
 /// Every tab has its own stack; links, push notifications and the menu go through `open(_:)`, which
 /// switches to a tab for its own screen and otherwise pushes onto the current tab.
 struct HomeView: View {
@@ -38,11 +38,11 @@ struct HomeView: View {
             .tabItem { Label("კალკულატორი", systemImage: "plus.forwardslash.minus") }
             .tag(AppTab.calculator)
 
-            stack(.consultation) {
-                ConsultationView()
+            stack(.aiDesign) {
+                AIDesignView()
             }
-            .tabItem { Label("კონსულტაცია", systemImage: "bubble.left.and.bubble.right") }
-            .tag(AppTab.consultation)
+            .tabItem { Label("AI დიზაინი", systemImage: "wand.and.stars") }
+            .tag(AppTab.aiDesign)
 
             stack(.profile) {
                 if auth.currentUser != nil {
@@ -92,6 +92,16 @@ struct HomeView: View {
             push.pendingRoute = nil
         }
         // renovatori.ge links (Universal Links, Safari's "open in app" banner) open the same page here.
+        #if DEBUG
+        // For App Store screenshots: `-screenshotURL https://renovatori.ge/prices` opens that page on launch.
+        .task {
+            let arguments = ProcessInfo.processInfo.arguments
+            if let index = arguments.firstIndex(of: "-screenshotURL"), index + 1 < arguments.count,
+               let url = URL(string: arguments[index + 1]), let route = AppRoute(siteURL: url) {
+                show(route)
+            }
+        }
+        #endif
         .onOpenURL { url in
             if let route = AppRoute(siteURL: url) {
                 show(route)
@@ -245,7 +255,7 @@ extension HomeView {
     /// expenses, and on screens with their own buttons at the bottom it would cover.
     private func hidesQuickAction(on tab: AppTab) -> Bool {
         guard let top = paths[tab]?.last else {
-            return tab == .calculator
+            return tab == .calculator || tab == .aiDesign
         }
         switch top {
         case .expenses, .expenseDetail, .calculator, .aiDesign: return true
@@ -253,14 +263,14 @@ extension HomeView {
         }
     }
 
-    /// Opens a screen: the calculator, the consultation and the profile are tabs; everything else is
+    /// Opens a screen: the calculator, the AI design and the profile are tabs; everything else is
     /// pushed onto the current tab.
     private func open(_ route: AppRoute) {
         switch route {
         case .calculator:
             selectedTab = .calculator
-        case .consultation:
-            selectedTab = .consultation
+        case .aiDesign:
+            selectedTab = .aiDesign
         case .profile:
             selectedTab = .profile
         default:
@@ -271,7 +281,7 @@ extension HomeView {
     /// Shows a screen from outside the app (a link or a notification) on a fresh stack.
     private func show(_ route: AppRoute) {
         switch route {
-        case .calculator, .consultation, .profile:
+        case .calculator, .aiDesign, .profile:
             open(route)
         default:
             paths[.home] = [route]
@@ -362,7 +372,7 @@ private struct MainPageView: View {
             VStack(spacing: 32) {
                 VStack(spacing: 16) {
                     ContactBar()
-                    CoverView { open(.prices) }
+                    QuickStartView(open: open)
                     AIDesignBanner { open(.aiDesign) }
                         .padding(.horizontal)
                 }
@@ -448,7 +458,7 @@ private struct AIDesignBanner: View {
 
 /// The site's navbar links, collapsed into a toolbar menu.
 /// Items with a route open an in-app screen; the rest open renovatori.ge.
-/// The calculator and the consultation are tabs, so the menu leaves them out.
+/// The calculator and the AI design are tabs, so the menu leaves them out.
 private struct MainMenu: View {
     let isSignedIn: Bool
     /// Admins and moderators also get the admin section (like the web's admin menu).
@@ -457,7 +467,7 @@ private struct MainMenu: View {
     let signIn: () -> Void
 
     private var items: [NavItem] {
-        MainPageData.menu.filter { $0.route != .calculator && $0.route != .consultation }
+        MainPageData.menu.filter { $0.route != .calculator && $0.route != .aiDesign }
     }
 
     var body: some View {

@@ -40,8 +40,8 @@ struct ExpenseDetailView: View {
 
         var question: String {
             switch self {
-            case .expense: "ნამდვილად გსურთ ხარჯის ჩანაწერის წაშლა? ეს ოპერაცია შეუქცევადია."
-            case .payment: "ნამდვილად გსურთ ჩარიცხვის წაშლა? ეს ოპერაცია შეუქცევადია."
+            case .expense: L("ნამდვილად გსურთ ხარჯის ჩანაწერის წაშლა?")
+            case .payment: L("ნამდვილად გსურთ ჩარიცხვის წაშლა?")
             }
         }
     }
@@ -162,15 +162,17 @@ struct ExpenseDetailView: View {
         .sheet(item: $viewerImages) { item in
             ImageViewer(item: item)
         }
-        .confirmationDialog(
+        .alert(
             pendingDelete?.question ?? "",
             isPresented: Binding(get: { pendingDelete != nil }, set: { if !$0 { pendingDelete = nil } }),
-            titleVisibility: .visible,
             presenting: pendingDelete
         ) { row in
             Button("წაშლა", role: .destructive) {
                 Task { await delete(row, from: expense) }
             }
+            Button("გაუქმება", role: .cancel) {}
+        } message: { _ in
+            Text("ეს მოქმედება შეუქცევადია.")
         }
         .alert("წაშლა ვერ მოხერხდა", isPresented: Binding(get: { deleteError != nil }, set: { if !$0 { deleteError = nil } })) {
             Button("კარგი", role: .cancel) {}

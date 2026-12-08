@@ -138,15 +138,17 @@ struct ProjectDetailView: View {
                 }
             }
         }
-        .confirmationDialog(
-            "ნამდვილად გსურთ ამ ისტორიის ჩანაწერის წაშლა? ეს მოქმედება შეუქცევადია.",
+        .alert(
+            "ნამდვილად გსურთ ამ ისტორიის ჩანაწერის წაშლა?",
             isPresented: Binding(get: { pendingDelete != nil }, set: { if !$0 { pendingDelete = nil } }),
-            titleVisibility: .visible,
             presenting: pendingDelete
         ) { entry in
             Button("წაშლა", role: .destructive) {
                 Task { await delete(entry) }
             }
+            Button("გაუქმება", role: .cancel) {}
+        } message: { _ in
+            Text("ეს მოქმედება შეუქცევადია.")
         }
         .alert("მოქმედება ვერ შესრულდა", isPresented: Binding(get: { actionError != nil }, set: { if !$0 { actionError = nil } })) {
             Button("კარგი", role: .cancel) {}

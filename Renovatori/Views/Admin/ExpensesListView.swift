@@ -55,10 +55,9 @@ struct ExpensesListView: View {
                 }
                 hasAppeared = true
             }
-            .confirmationDialog(
-                "ნამდვილად გსურთ ჩანაწერის წაშლა? ეს მოქმედება შეუქცევადია.",
+            .alert(
+                "ნამდვილად გსურთ ჩანაწერის წაშლა?",
                 isPresented: Binding(get: { pendingDelete != nil }, set: { if !$0 { pendingDelete = nil } }),
-                titleVisibility: .visible,
                 presenting: pendingDelete
             ) { expense in
                 Button("წაშლა", role: .destructive) {
@@ -66,7 +65,7 @@ struct ExpensesListView: View {
                 }
                 Button("გაუქმება", role: .cancel) {}
             } message: { expense in
-                Text(expense.projectName)
+                Text(verbatim: expense.projectName.isEmpty ? "" : expense.projectName + "\n") + Text("ეს მოქმედება შეუქცევადია.")
             }
             .alert("წაშლა ვერ მოხერხდა", isPresented: Binding(get: { deleteError != nil }, set: { if !$0 { deleteError = nil } })) {
                 Button("კარგი", role: .cancel) {}

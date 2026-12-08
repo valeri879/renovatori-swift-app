@@ -874,6 +874,22 @@
         }
       }
     },
+    "აზომვა და ხარჯთაღრიცხვა": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Measuring and estimate"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Замер и смета"
+          }
+        }
+      }
+    },
     "აირჩიე ხარჯის ტიპი": {
       "localizations": {
         "en": {
@@ -1030,6 +1046,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Связанных с вами проектов пока нет."
+          }
+        }
+      }
+    },
+    "ამ მოქმედების გაუქმება შეუძლებელია.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This cannot be undone."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Это действие нельзя отменить."
           }
         }
       }
@@ -1786,6 +1818,22 @@
         }
       }
     },
+    "ახლა ღიაა": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open now"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сейчас открыто"
+          }
+        }
+      }
+    },
     "ბინის გეგმა": {
       "localizations": {
         "en": {
@@ -2054,6 +2102,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Из галереи"
+          }
+        }
+      }
+    },
+    "გამარჯობა 👋": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hi 👋"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Здравствуйте 👋"
+          }
+        }
+      }
+    },
+    "გამარჯობა, %@ 👋": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hi, %@ 👋"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Здравствуйте, %@ 👋"
           }
         }
       }
@@ -2614,6 +2694,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Свяжитесь с нами: %@"
+          }
+        }
+      }
+    },
+    "დაგვირეკეთ": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Call us"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Позвоните нам"
           }
         }
       }
@@ -3542,6 +3638,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Язык"
+          }
+        }
+      }
+    },
+    "ეს მოქმედება შეუქცევადია.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This cannot be undone."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Это действие необратимо."
           }
         }
       }
@@ -6186,50 +6298,82 @@
         }
       }
     },
-    "ნამდვილად გსურთ ამ ისტორიის ჩანაწერის წაშლა? ეს მოქმედება შეუქცევადია.": {
+    "ნამდვილად გსურთ ამ ისტორიის ჩანაწერის წაშლა?": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Delete this history entry? This cannot be undone."
+            "value": "Delete this history entry?"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Удалить эту запись истории? Это действие необратимо."
+            "value": "Удалить эту запись истории?"
           }
         }
       }
     },
-    "ნამდვილად გსურთ ანგარიშის სამუდამოდ წაშლა? ამ მოქმედების გაუქმება შეუძლებელია.": {
+    "ნამდვილად გსურთ ანგარიშის სამუდამოდ წაშლა?": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Do you really want to delete your account permanently? This cannot be undone."
+            "value": "Delete your account permanently?"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Вы действительно хотите навсегда удалить аккаунт? Это действие нельзя отменить."
+            "value": "Навсегда удалить аккаунт?"
           }
         }
       }
     },
-    "ნამდვილად გსურთ ჩანაწერის წაშლა? ეს მოქმედება შეუქცევადია.": {
+    "ნამდვილად გსურთ ჩანაწერის წაშლა?": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Delete this entry? This cannot be undone."
+            "value": "Delete this entry?"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Удалить запись? Это действие необратимо."
+            "value": "Удалить запись?"
+          }
+        }
+      }
+    },
+    "ნამდვილად გსურთ ჩარიცხვის წაშლა?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete this payment?"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Удалить поступление?"
+          }
+        }
+      }
+    },
+    "ნამდვილად გსურთ ხარჯის ჩანაწერის წაშლა?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete this expense entry?"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Удалить запись о расходе?"
           }
         }
       }
@@ -6438,6 +6582,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Выбрано фото комнаты."
+          }
+        }
+      }
+    },
+    "ოთახის ფოტოდან": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "From a room photo"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "По фото комнаты"
           }
         }
       }
@@ -7242,6 +7402,22 @@
         }
       }
     },
+    "რა რემონტს გეგმავთ?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What are you planning to renovate?"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Какой ремонт вы планируете?"
+          }
+        }
+      }
+    },
     "რატომ ღირს წინასწარი კონსულტაცია?": {
       "localizations": {
         "en": {
@@ -7366,22 +7542,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ремонт из-за границы"
-          }
-        }
-      }
-    },
-    "რემონტი, რომელიც იწყება გეგმიდან და სრულდება სრულყოფილებით.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Renovation that starts with a plan and ends with perfection."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ремонт, который начинается с плана и заканчивается совершенством."
           }
         }
       }
@@ -8090,6 +8250,22 @@
         }
       }
     },
+    "სპეციალისტის ვიზიტი": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A specialist visits"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Визит специалиста"
+          }
+        }
+      }
+    },
     "სტანდარტ პაკეტი": {
       "localizations": {
         "en": {
@@ -8678,6 +8854,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Цена рассчитывается по указанной площади и начальному тарифу пакета Renovatori."
+          }
+        }
+      }
+    },
+    "ფასის გამოთვლა": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Price calculator"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Расчёт стоимости"
           }
         }
       }
@@ -9738,6 +9930,22 @@
         }
       }
     },
+    "ჩვენ დაგირეკავთ": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "We'll call you"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Мы перезвоним"
+          }
+        }
+      }
+    },
     "ჩვენ მიერ შესრულებული პროექტები": {
       "localizations": {
         "en": {
@@ -9942,6 +10150,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Объём работ, материалы и стоимость каждого этапа известны заранее."
+          }
+        }
+      }
+    },
+    "წინასწარი შეფასება": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A first estimate"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Предварительная оценка"
           }
         }
       }
