@@ -227,7 +227,7 @@ private struct ExpenseRow: View {
             }
 
             LazyVGrid(columns: columns, alignment: .leading, spacing: 10) {
-                amount("ჯამური ღირებულება", expense.totalAmount.webMoney(), color: .primary)
+                amount("საბოლოო ღირებულება", expense.finalCost.webMoney(), color: .primary)
                 amount("ჯამური ხარჯი", expense.totalExpenses.webMoney(), color: .red)
                 amount("დარჩენილი თანხა", expense.remainingAmount.webMoney(), color: .green)
                 amount("მიმდინარე თანხა", expense.currentAmount.webMoney(fractionDigits: 2), color: expense.currentAmount >= 0 ? .green : .red)

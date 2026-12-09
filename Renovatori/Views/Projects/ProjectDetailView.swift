@@ -207,47 +207,164 @@ struct ProjectDetailView: View {
         }
     }
 
+    /// „პროექტის ფინანსები და პროგრესი" as on the web project page (`#project-finance-accordion`):
+    /// lari is the main (large) amount and dollars sit below it, smaller and lighter.
     private func financeCard(_ finance: ProjectDetailResponse.FinancialSummary, project: ProjectDetail) -> some View {
-        PrivateCard(title: L("პროექტის ფინანსები და პროგრესი")) {
-            VStack(alignment: .leading, spacing: 10) {
-                LabeledContent("ჯამური ღირებულება", value: finance.totalAmountDollar.webMoney(fractionDigits: 2, currency: "$"))
-                LabeledContent("ჩასარიცხი თანხა") {
-                    Text(finance.remainingAmountDollar.webMoney(fractionDigits: 2, currency: "$"))
-                        .foregroundStyle(.red)
+        let finalLari = finance.finalAmount ?? finance.totalAmount.map { $0 + (finance.totalAdditionalServices ?? 0) }
+        let finalDollar = finance.finalAmountDollar ?? finance.totalAmountDollar + (finance.totalAdditionalServicesDollar ?? 0)
+        let hasServices = !finance.services.isEmpty
+        let paidPercent = finance.paidPercent ?? (finalDollar > 0 ? min(100, Int((finance.totalPaidAmountDollar / finalDollar * 100).rounded())) : 0)
+
+        return PrivateCard(title: L("პროექტის ფინანსები და პროგრესი")) {
+            VStack(alignment: .leading, spacing: 18) {
+                // 1. Final cost, full width in the accent color.
+                VStack(alignment: .leading, spacing: 6) {
+                    Text(hasServices ? "საბოლოო ღირებულება" : "ჯამური ღირებულება")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(.secondary)
+                    FinanceAmount(lari: finalLari, dollar: finalDollar, color: .accentColor, size: .large)
+                    if hasServices {
+                        Divider()
+                            .padding(.vertical, 4)
+                        FinanceBreakdownRow(
+                            title: "საწყისი ღირებულება",
+                            value: Self.pair(finance.totalAmount, finance.totalAmountDollar)
+                        )
+                        FinanceBreakdownRow(
+                            title: "დამატებითი მომსახურება",
+                            value: Self.pair(finance.totalAdditionalServices, finance.totalAdditionalServicesDollar ?? 0, sign: "+")
+                        )
+                    }
+                }
+                .padding(14)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(Color.accentColor.opacity(0.1), in: RoundedRectangle(cornerRadius: 14))
+
+                // 2. Paid and still due, side by side.
+                HStack(alignment: .top, spacing: 10) {
+                    FinanceStatCard(title: "ჩარიცხულია", lari: finance.totalPaidAmount, dollar: finance.totalPaidAmountDollar, color: .green)
+                    FinanceStatCard(title: "ჩასარიცხი თანხა", lari: finance.remainingAmount, dollar: finance.remainingAmountDollar, color: .red)
                 }
 
-                Divider()
-                if finance.paidAmounts.isEmpty {
-                    Text("ინდივიდუალური ჩარიცხვები ჯერ არ არის დამატებული.")
-                        .foregroundStyle(.secondary)
-                } else {
-                    ForEach(finance.paidAmounts) { payment in
-                        LabeledContent(payment.paidAt?.siteFormatted ?? "-") {
-                            Text(payment.paidAmountDollar.webMoney(fractionDigits: 2, currency: "$"))
-                                .foregroundStyle(.green)
+                // 3. Payment progress against the final cost.
+                VStack(alignment: .leading, spacing: 6) {
+                    HStack(alignment: .firstTextBaseline) {
+                        Text(L("გადახდილია \(paidPercent)%"))
+                            .font(.subheadline.weight(.semibold))
+                        Spacer(minLength: 8)
+                        Text(finalLari.map { "\((finance.totalPaidAmount ?? 0).webMoney(fractionDigits: 2)) / \($0.webMoney(fractionDigits: 2))" }
+                             ?? "\(finance.totalPaidAmountDollar.webMoney(fractionDigits: 2, currency: "$")) / \(finalDollar.webMoney(fractionDigits: 2, currency: "$"))")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.7)
+                    }
+                    ProgressView(value: Double(paidPercent), total: 100)
+                        .tint(.green)
+                }
+
+                // 4. Additional services, oldest first, only when there are any.
+                if hasServices {
+                    VStack(alignment: .leading, spacing: 10) {
+                        FinanceListHeader(
+                            title: "დამატებითი მომსახურება",
+                            count: finance.services.count,
+                            lari: finance.totalAdditionalServices,
+                            dollar: finance.totalAdditionalServicesDollar ?? 0,
+                            sign: "+",
+                            color: .accentColor
+                        )
+                        ForEach(Array(finance.services.enumerated()), id: \.element.id) { index, service in
+                            if index > 0 { Divider() }
+                            HStack(alignment: .top, spacing: 12) {
+                                VStack(alignment: .leading, spacing: 3) {
+                                    Text(service.title)
+                                        .font(.subheadline.bold())
+                                    if !service.comment.isEmpty {
+                                        Text(service.comment)
+                                            .font(.footnote)
+                                            .foregroundStyle(.secondary)
+                                            .fixedSize(horizontal: false, vertical: true)
+                                    }
+                                    Text(service.serviceDate?.siteFormatted ?? "-")
+                                        .font(.caption)
+                                        .foregroundStyle(.secondary)
+                                }
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                FinanceAmount(lari: service.amount, dollar: service.amountDollar, sign: "+", color: .accentColor, alignment: .trailing)
+                            }
                         }
                     }
                 }
-                LabeledContent("ჯამში ჩარიცხული") {
-                    Text(finance.totalPaidAmountDollar.webMoney(fractionDigits: 2, currency: "$"))
-                        .bold()
-                        .foregroundStyle(.green)
+
+                // 5. Payments, oldest first.
+                VStack(alignment: .leading, spacing: 10) {
+                    FinanceListHeader(
+                        title: "ჩარიცხვები",
+                        count: finance.paidAmounts.count,
+                        lari: finance.totalPaidAmount,
+                        dollar: finance.totalPaidAmountDollar,
+                        color: .green
+                    )
+                    if finance.paidAmounts.isEmpty {
+                        Text("ინდივიდუალური ჩარიცხვები ჯერ არ არის დამატებული.")
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                    } else {
+                        ForEach(Array(finance.paidAmounts.enumerated()), id: \.element.id) { index, payment in
+                            if index > 0 { Divider() }
+                            HStack(alignment: .top) {
+                                Text(payment.paidAt?.siteFormatted ?? "-")
+                                    .font(.subheadline)
+                                    .foregroundStyle(.secondary)
+                                Spacer(minLength: 12)
+                                // A payment without dollars shows lari only (not "$0.00").
+                                FinanceAmount(
+                                    lari: payment.paidAmount,
+                                    dollar: payment.paidAmountDollar > 0 || payment.paidAmount == nil ? payment.paidAmountDollar : nil,
+                                    color: .green,
+                                    alignment: .trailing
+                                )
+                            }
+                        }
+                    }
                 }
 
-                Divider()
-                HStack {
-                    Text("\(project.startDate?.siteFormatted ?? "-") – \(project.endDate?.siteFormatted ?? "-")")
-                        .foregroundStyle(.secondary)
-                    Spacer()
-                    Text(finance.progress.label)
-                        .bold()
+                // 6. Project completion progress, dates under the bar.
+                VStack(alignment: .leading, spacing: 6) {
+                    HStack(alignment: .firstTextBaseline) {
+                        Text("პროექტის დასრულების პროგრესი")
+                            .font(.subheadline.weight(.semibold))
+                        Spacer(minLength: 8)
+                        Text(finance.progress.label)
+                            .font(.subheadline.bold())
+                    }
+                    ProgressView(value: Double(finance.progress.percent), total: 100)
+                        .tint(ExpenseDetailView.progressColor(finance.progress))
+                    ViewThatFits(in: .horizontal) {
+                        HStack {
+                            Text(L("პროექტის დაწყება: \(project.startDate?.siteFormatted ?? "-")"))
+                            Spacer(minLength: 8)
+                            Text(L("პროექტის დასრულება: \(project.endDate?.siteFormatted ?? "-")"))
+                        }
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(L("პროექტის დაწყება: \(project.startDate?.siteFormatted ?? "-")"))
+                            Text(L("პროექტის დასრულება: \(project.endDate?.siteFormatted ?? "-")"))
+                        }
+                    }
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
                 }
-                .font(.footnote)
-                ProgressView(value: Double(finance.progress.percent), total: 100)
-                    .tint(ExpenseDetailView.progressColor(finance.progress))
             }
-            .font(.subheadline)
         }
+    }
+
+    /// „₾ · $" on one line; dollars alone when an older backend sent no lari.
+    private static func pair(_ lari: Double?, _ dollar: Double, sign: String = "") -> String {
+        let dollars = sign + dollar.webMoney(fractionDigits: 2, currency: "$")
+        guard let lari else { return dollars }
+        return "\(sign)\(lari.webMoney(fractionDigits: 2)) · \(dollars)"
     }
 
     private func historySection(canManage: Bool) -> some View {
@@ -398,6 +515,107 @@ private struct PrivateCard<Content: View>: View {
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
+        }
+    }
+}
+
+/// A lari amount (large) with its dollar amount below (smaller, lighter). Without lari (older
+/// backends) the dollars take the main place. Amounts never wrap mid-number.
+private struct FinanceAmount: View {
+    enum Size {
+        case regular, large
+    }
+
+    let lari: Double?
+    let dollar: Double?
+    var sign = ""
+    let color: Color
+    var size: Size = .regular
+    var alignment: HorizontalAlignment = .leading
+
+    var body: some View {
+        VStack(alignment: alignment, spacing: 1) {
+            if let main = lari.map({ sign + $0.webMoney(fractionDigits: 2) }) ?? dollar.map({ sign + $0.webMoney(fractionDigits: 2, currency: "$") }) {
+                Text(main)
+                    .font(size == .large ? .title.bold() : .subheadline.bold())
+                    .foregroundStyle(color)
+            }
+            if lari != nil, let dollar {
+                Text(sign + dollar.webMoney(fractionDigits: 2, currency: "$"))
+                    .font(size == .large ? .subheadline : .caption)
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .lineLimit(1)
+        .minimumScaleFactor(0.6)
+    }
+}
+
+/// „ჩარიცხულია" / „ჩასარიცხი თანხა" card.
+private struct FinanceStatCard: View {
+    let title: LocalizedStringKey
+    let lari: Double?
+    let dollar: Double
+    let color: Color
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(title)
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(.secondary)
+                .lineLimit(2)
+            FinanceAmount(lari: lari, dollar: dollar, color: color)
+        }
+        .padding(12)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(color.opacity(0.1), in: RoundedRectangle(cornerRadius: 12))
+    }
+}
+
+/// „საწყისი ღირებულება — ₾ · $" line under the final cost; stacks when the screen is too narrow.
+private struct FinanceBreakdownRow: View {
+    let title: LocalizedStringKey
+    let value: String
+
+    var body: some View {
+        ViewThatFits(in: .horizontal) {
+            HStack(alignment: .firstTextBaseline) {
+                Text(title)
+                Spacer(minLength: 8)
+                Text(value)
+                    .fontWeight(.semibold)
+            }
+            VStack(alignment: .leading, spacing: 1) {
+                Text(title)
+                Text(value)
+                    .fontWeight(.semibold)
+            }
+        }
+        .font(.footnote)
+        .lineLimit(1)
+    }
+}
+
+/// List heading with a count badge and the total (₾, $ below).
+private struct FinanceListHeader: View {
+    let title: LocalizedStringKey
+    let count: Int
+    let lari: Double?
+    let dollar: Double
+    var sign = ""
+    let color: Color
+
+    var body: some View {
+        HStack(alignment: .top, spacing: 8) {
+            Text(title)
+                .font(.subheadline.bold())
+            Text("\(count)")
+                .font(.caption.bold())
+                .padding(.horizontal, 7)
+                .padding(.vertical, 2)
+                .background(Color(.tertiarySystemFill), in: Capsule())
+            Spacer(minLength: 8)
+            FinanceAmount(lari: lari, dollar: dollar, sign: sign, color: color, alignment: .trailing)
         }
     }
 }

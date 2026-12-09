@@ -2026,6 +2026,22 @@
         }
       }
     },
+    "გადახდილია %lld%%": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld%% paid"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Оплачено %lld%%"
+          }
+        }
+      }
+    },
     "გავუგზავნოთ ფოტო OpenAI-ს?": {
       "localizations": {
         "en": {
@@ -2810,6 +2826,54 @@
         }
       }
     },
+    "დამატებითი მომსახურება": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Additional services"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Дополнительные услуги"
+          }
+        }
+      }
+    },
+    "დამატებითი მომსახურება ჯერ არ დამატებულა.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No additional services yet."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Дополнительных услуг пока нет."
+          }
+        }
+      }
+    },
+    "დამატებითი მომსახურების დასამატებლად პროექტის სტატუსი უნდა იყოს „მიმდინარე“.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Additional services can be added only while the project is „In progress“."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Дополнительные услуги можно добавлять только в проект со статусом „В процессе“."
+          }
+        }
+      }
+    },
     "დამკვეთი": {
       "localizations": {
         "en": {
@@ -2950,6 +3014,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Для подтверждения введите текущий пароль."
+          }
+        }
+      }
+    },
+    "დასახელება": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Title"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Название"
           }
         }
       }
@@ -4042,6 +4122,22 @@
         }
       }
     },
+    "თანხა ($)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Amount ($)"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сумма ($)"
+          }
+        }
+      }
+    },
     "თანხა (₾)": {
       "localizations": {
         "en": {
@@ -4054,6 +4150,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Сумма (₾)"
+          }
+        }
+      }
+    },
+    "თანხა გამოაკლდება საბოლოო ღირებულებას.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The amount will be subtracted from the final cost."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сумма будет вычтена из итоговой стоимости."
           }
         }
       }
@@ -5002,6 +5114,22 @@
         }
       }
     },
+    "კომენტარს დამკვეთიც ხედავს.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The client sees the comment too."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Комментарий видит и заказчик."
+          }
+        }
+      }
+    },
     "კომუნიკაცია ჩვენთან მარტივია — უბრალოდ აირჩიეთ ქვემოთ ჩამოთვლილი საშუალებებიდან ერთი.": {
       "localizations": {
         "en": {
@@ -5222,6 +5350,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Котэ"
+          }
+        }
+      }
+    },
+    "კურსი (1 $ = ? ₾)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rate (1 $ = ? ₾)"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Курс (1 $ = ? ₾)"
+          }
+        }
+      }
+    },
+    "კურსი: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rate: %@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Курс: %@"
           }
         }
       }
@@ -5462,6 +5622,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "напр.: 9"
+          }
+        }
+      }
+    },
+    "მაგ: თაბაშირ-მუყაოს ჭერი": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "e.g. plasterboard ceiling"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "напр.: потолок из гипсокартона"
           }
         }
       }
@@ -6010,6 +6186,22 @@
         }
       }
     },
+    "მომსახურების რედაქტირება": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit service"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Редактирование услуги"
+          }
+        }
+      }
+    },
     "მომხმარებელი პროცესის მიღმა არ რჩება: გადაწყვეტილებები, ცვლილებები და პროგრესი შეთანხმებულად მიდის.": {
       "localizations": {
         "en": {
@@ -6326,6 +6518,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Навсегда удалить аккаунт?"
+          }
+        }
+      }
+    },
+    "ნამდვილად გსურთ დამატებითი მომსახურების წაშლა?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete this additional service?"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Удалить эту дополнительную услугу?"
           }
         }
       }
@@ -7098,6 +7306,22 @@
         }
       }
     },
+    "პროექტის დასრულება: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Project end: %@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Завершение проекта: %@"
+          }
+        }
+      }
+    },
     "პროექტის დასრულების თარიღი": {
       "localizations": {
         "en": {
@@ -7126,6 +7350,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Прогресс завершения проекта"
+          }
+        }
+      }
+    },
+    "პროექტის დაწყება: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Project start: %@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Начало проекта: %@"
           }
         }
       }
@@ -7498,6 +7738,22 @@
         }
       }
     },
+    "რედაქტირებისთვის ან წასაშლელად გადაწიეთ ჩანაწერი მარცხნივ.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Swipe a row left to edit or delete it."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Чтобы изменить или удалить запись, смахните её влево."
+          }
+        }
+      }
+    },
     "რედაქტირებისთვის ან წასაშლელად გამოიყენეთ ჩანაწერის ⋯ მენიუ.": {
       "localizations": {
         "en": {
@@ -7770,6 +8026,22 @@
         }
       }
     },
+    "საბოლოო ღირებულება": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Final cost"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Итоговая стоимость"
+          }
+        }
+      }
+    },
     "საბოლოო ღირებულება დამოკიდებულია ბინის მდგომარეობაზე, მასალებსა და სამუშაოების მოცულობაზე.": {
       "localizations": {
         "en": {
@@ -7782,6 +8054,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Итоговая стоимость зависит от состояния квартиры, материалов и объёма работ."
+          }
+        }
+      }
+    },
+    "საბოლოო ღირებულება მინუს ხარჯები": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Final cost minus expenses"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Итоговая стоимость минус расходы"
           }
         }
       }
@@ -7814,6 +8102,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Обязательное поле"
+          }
+        }
+      }
+    },
+    "საკმარისია ერთი თანხის შევსება — მეორე კურსით ავტომატურად დაითვლება.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filling one amount is enough — the other is calculated with the rate."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Достаточно указать одну сумму — вторая рассчитается по курсу."
           }
         }
       }
@@ -8022,6 +8326,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Исходная версия"
+          }
+        }
+      }
+    },
+    "საწყისი ღირებულება": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Initial cost"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Первоначальная стоимость"
           }
         }
       }
@@ -9610,6 +9930,22 @@
         }
       }
     },
+    "ჩარიცხვები": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Payments"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Платежи"
+          }
+        }
+      }
+    },
     "ჩარიცხვების ისტორია": {
       "localizations": {
         "en": {
@@ -9702,6 +10038,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Поступившая сумма (₾)"
+          }
+        }
+      }
+    },
+    "ჩარიცხულია": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paid"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Оплачено"
           }
         }
       }
@@ -10554,6 +10906,22 @@
         }
       }
     },
+    "ჯამური + დამატებითი მომსახურება": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Total + additional services"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Общая + дополнительные услуги"
+          }
+        }
+      }
+    },
     "ჯამური ღირებულება": {
       "localizations": {
         "en": {
@@ -11257,6 +11625,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "🧠 Советы профессионала"
+          }
+        }
+      }
+    },
+    "🧩 დამატებითი მომსახურება": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🧩 Additional services"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🧩 Дополнительные услуги"
           }
         }
       }

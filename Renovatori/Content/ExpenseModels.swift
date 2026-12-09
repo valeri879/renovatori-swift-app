@@ -14,9 +14,11 @@ struct ExpenseCard: Decodable, Identifiable, Hashable {
     let projectName: String
     let projectStatus: String
     let totalAmount: Double
+    /// Contract price plus additional services; older backends leave it out.
+    private let finalAmount: Double?
     let totalExpenses: Double
     let remainingAmount: Double
-    /// `totalAmount − remainingAmount − totalExpenses`, computed by the server.
+    /// `finalAmount − remainingAmount − totalExpenses`, computed by the server.
     let currentAmount: Double
     let startDate: Date?
     let endDate: Date?
@@ -24,6 +26,9 @@ struct ExpenseCard: Decodable, Identifiable, Hashable {
     let createdAt: Date?
 
     var status: ExpenseStatus { ExpenseStatus(rawValue: projectStatus) }
+
+    /// „საბოლოო ღირებულება": the contract price plus every additional service.
+    var finalCost: Double { finalAmount ?? totalAmount }
 }
 
 struct ExpenseStatusesResponse: Decodable {
@@ -85,6 +90,19 @@ struct ExpenseDetail: Decodable, Identifiable, Hashable {
         let paidAmount: Double
         let paidAmountDollar: Double
         let paidAt: Date?
+        let comment: String
+    }
+
+    /// A budget change agreed during the project (`additionalServices[]`), e.g. a plasterboard
+    /// ceiling instead of a loft one. Its amount is added to the final cost.
+    struct AdditionalService: Decodable, Hashable, Identifiable {
+        let id: String
+        let title: String
+        let amount: Double
+        let amountDollar: Double
+        /// Lari per one dollar used for the conversion.
+        let exchangeRate: Double?
+        let serviceDate: Date?
         let comment: String
     }
 
@@ -152,7 +170,24 @@ struct ExpenseDetail: Decodable, Identifiable, Hashable {
     let expenses: [Item]
     let permissions: Permissions
 
+    // Additional services; optional so an older backend still decodes.
+    private let additionalServices: [AdditionalService]?
+    private let totalAdditionalServices: Double?
+    private let totalAdditionalServicesDollar: Double?
+    private let finalAmount: Double?
+    private let finalAmountDollar: Double?
+    /// Rate of the most recently added service, to prefill the add form (like the web).
+    let lastExchangeRate: Double?
+
     var status: ExpenseStatus { ExpenseStatus(rawValue: projectStatus) }
+
+    /// Newest first, as sent by the server.
+    var services: [AdditionalService] { additionalServices ?? [] }
+    var servicesTotal: Double { totalAdditionalServices ?? 0 }
+    var servicesTotalDollar: Double { totalAdditionalServicesDollar ?? 0 }
+    /// „საბოლოო ღირებულება": `totalAmount` plus the additional services.
+    var finalCost: Double { finalAmount ?? totalAmount + servicesTotal }
+    var finalCostDollar: Double { finalAmountDollar ?? totalAmountDollar + servicesTotalDollar }
 }
 
 struct ExpenseDetailResponse: Decodable {
@@ -197,6 +232,20 @@ struct ExpenseProjectRequest: Encodable {
     let clientPhone: String
     let clientEmail: String
     let clientId: String
+    let sendTelegramNotification: Bool
+}
+
+/// Body of `POST /admin/expenses/:id/additional-services` and its `PUT`. One amount is enough: the
+/// server works out the other from `exchangeRate`, like the web form.
+struct AdditionalServiceRequest: Encodable {
+    let title: String
+    let amount: Double?
+    let amountDollar: Double?
+    /// Lari per one dollar.
+    let exchangeRate: Double
+    /// `YYYY-MM-DD`.
+    let serviceDate: String
+    let comment: String
     let sendTelegramNotification: Bool
 }
 

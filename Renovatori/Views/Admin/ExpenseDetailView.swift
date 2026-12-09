@@ -1,8 +1,8 @@
 import SwiftUI
 
 /// Admin expense project (`views/pages/expenses-detail-page`): finances, progress, spending by type,
-/// payments and expense rows. Admins can add expenses and payments while the project is „მიმდინარე",
-/// and edit or delete expense rows and payments in any status.
+/// additional services, payments and expense rows. Admins can add expenses, additional services and
+/// payments while the project is „მიმდინარე", and edit or delete them in any status.
 struct ExpenseDetailView: View {
     let id: String
 
@@ -11,15 +11,18 @@ struct ExpenseDetailView: View {
     }
 
     private enum Sheet: Identifiable {
-        case editProject, addExpense, addPayment
+        case editProject, addExpense, addPayment, addService
         case editExpense(ExpenseDetail.Item)
         case editPayment(ExpenseDetail.PaidAmount)
+        case editService(ExpenseDetail.AdditionalService)
 
         var id: String {
             switch self {
             case .editProject: "editProject"
             case .addExpense: "addExpense"
             case .addPayment: "addPayment"
+            case .addService: "addService"
+            case .editService(let service): "editService-\(service.id)"
             case .editExpense(let item): "editExpense-\(item.id)"
             case .editPayment(let payment): "editPayment-\(payment.id)"
             }
@@ -30,11 +33,13 @@ struct ExpenseDetailView: View {
     private enum PendingDelete {
         case expense(ExpenseDetail.Item)
         case payment(ExpenseDetail.PaidAmount)
+        case service(ExpenseDetail.AdditionalService)
 
         var id: String {
             switch self {
             case .expense(let item): item.id
             case .payment(let payment): payment.id
+            case .service(let service): service.id
             }
         }
 
@@ -42,6 +47,14 @@ struct ExpenseDetailView: View {
             switch self {
             case .expense: L("ნამდვილად გსურთ ხარჯის ჩანაწერის წაშლა?")
             case .payment: L("ნამდვილად გსურთ ჩარიცხვის წაშლა?")
+            case .service: L("ნამდვილად გსურთ დამატებითი მომსახურების წაშლა?")
+            }
+        }
+
+        var message: String {
+            switch self {
+            case .service: L("თანხა გამოაკლდება საბოლოო ღირებულებას.")
+            default: L("ეს მოქმედება შეუქცევადია.")
             }
         }
     }
@@ -104,6 +117,7 @@ struct ExpenseDetailView: View {
                     .listRowBackground(Color.clear)
                     .listRowSeparator(.hidden)
                 }
+                additionalServices(expense)
                 payments(expense)
                 expenseRows(expense)
                     .id(ScrollAnchor.expenses)
@@ -156,6 +170,14 @@ struct ExpenseDetailView: View {
                     PaidAmountFormView(expense: expense, payment: payment) { updated, emailSent in
                         apply(updated, notice: emailSent ? "ჩარიცხვა განახლდა. კლიენტს ელ-ფოსტა გაეგზავნა." : "ჩარიცხვა განახლდა.")
                     }
+                case .addService:
+                    AdditionalServiceFormView(expense: expense) { updated in
+                        apply(updated, notice: "დამატებითი მომსახურება დაემატა.")
+                    }
+                case .editService(let service):
+                    AdditionalServiceFormView(expense: expense, service: service) { updated in
+                        apply(updated, notice: "დამატებითი მომსახურება განახლდა.")
+                    }
                 }
             }
         }
@@ -171,8 +193,8 @@ struct ExpenseDetailView: View {
                 Task { await delete(row, from: expense) }
             }
             Button("გაუქმება", role: .cancel) {}
-        } message: { _ in
-            Text("ეს მოქმედება შეუქცევადია.")
+        } message: { row in
+            Text(row.message)
         }
         .alert("წაშლა ვერ მოხერხდა", isPresented: Binding(get: { deleteError != nil }, set: { if !$0 { deleteError = nil } })) {
             Button("კარგი", role: .cancel) {}
@@ -192,13 +214,21 @@ struct ExpenseDetailView: View {
     private func finances(_ expense: ExpenseDetail) -> some View {
         VStack(alignment: .leading, spacing: 10) {
             sectionTitle("💰 ფინანსები")
+            FinanceTile(
+                title: "საბოლოო ღირებულება",
+                caption: "ჯამური + დამატებითი მომსახურება",
+                value: expense.finalCost.webMoney(fractionDigits: 2),
+                secondary: expense.finalCostDollar.webMoney(fractionDigits: 2, currency: "$"),
+                color: .accentColor,
+                isProminent: true
+            )
             LazyVGrid(columns: [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)], spacing: 10) {
                 FinanceTile(title: "ჯამური ღირებულება", caption: "ლარში", value: expense.totalAmount.webMoney(fractionDigits: 2), color: .primary)
                 FinanceTile(title: "ჯამური ღირებულება ($)", caption: "დოლარში", value: expense.totalAmountDollar.webMoney(fractionDigits: 2, currency: "$"), color: .primary)
                 FinanceTile(title: "ჯამური ხარჯი", caption: "ყველა ხარჯის ჯამი", value: expense.totalExpenses.webMoney(fractionDigits: 2), color: .red)
                 FinanceTile(title: "მიმდინარე თანხა", caption: "ჩარიცხვები მინუს ხარჯები", value: expense.currentAmount.webMoney(fractionDigits: 2), color: expense.currentAmount >= 0 ? .green : .red)
                 FinanceTile(title: "დარჩენილი თანხა ($)", caption: "გადასახდელი დოლარში", value: expense.remainingAmountDollar.webMoney(fractionDigits: 2, currency: "$"), color: .red)
-                FinanceTile(title: "მთლიანი მოგება", caption: "ღირებულება მინუს ხარჯები", value: expense.totalProfit.webMoney(fractionDigits: 2), color: expense.totalProfit >= 0 ? .green : .red)
+                FinanceTile(title: "მთლიანი მოგება", caption: "საბოლოო ღირებულება მინუს ხარჯები", value: expense.totalProfit.webMoney(fractionDigits: 2), color: expense.totalProfit >= 0 ? .green : .red)
             }
         }
     }
@@ -309,6 +339,97 @@ struct ExpenseDetailView: View {
                     .foregroundStyle(.secondary)
             }
         }
+    }
+
+    /// „დამატებითი მომსახურება": budget changes agreed during the project (web `#additional-services`).
+    private func additionalServices(_ expense: ExpenseDetail) -> some View {
+        Section {
+            if expense.services.isEmpty {
+                emptyRow("დამატებითი მომსახურება ჯერ არ დამატებულა.")
+            } else {
+                ForEach(expense.services) { service in
+                    HStack(alignment: .top, spacing: 10) {
+                        VStack(alignment: .leading, spacing: 3) {
+                            Text(service.title)
+                                .font(.subheadline.bold())
+                            if !service.comment.isEmpty {
+                                Text(service.comment)
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                            }
+                            HStack(spacing: 8) {
+                                Text(service.serviceDate.map(Self.day) ?? "-")
+                                if let rate = service.exchangeRate {
+                                    Text("კურსი: \(rate.formatted(.number.precision(.fractionLength(0...4))))")
+                                }
+                            }
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                        }
+                        Spacer(minLength: 8)
+                        VStack(alignment: .trailing, spacing: 2) {
+                            Text("+\(service.amount.webMoney(fractionDigits: 2))")
+                                .font(.subheadline.bold())
+                                .foregroundStyle(.tint)
+                            Text("+\(service.amountDollar.webMoney(fractionDigits: 2, currency: "$"))")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
+                        .lineLimit(1)
+                        .fixedSize()
+                        if deletingID == service.id {
+                            ProgressView()
+                                .controlSize(.small)
+                        }
+                    }
+                    .padding(.vertical, 4)
+                    .rowActions(
+                        enabled: expense.permissions.canManage,
+                        edit: { sheet = .editService(service) },
+                        delete: { pendingDelete = .service(service) }
+                    )
+                }
+            }
+        } header: {
+            VStack(alignment: .leading, spacing: 8) {
+                HStack(alignment: .firstTextBaseline) {
+                    sectionTitle("🧩 დამატებითი მომსახურება")
+                    Spacer()
+                    VStack(alignment: .trailing, spacing: 0) {
+                        Text("+\(expense.servicesTotal.webMoney(fractionDigits: 2))")
+                            .font(.subheadline.bold())
+                            .foregroundStyle(.tint)
+                        Text("+\(expense.servicesTotalDollar.webMoney(fractionDigits: 2, currency: "$"))")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                    .lineLimit(1)
+                    .fixedSize()
+                }
+                if expense.permissions.canManage {
+                    Button {
+                        sheet = .addService
+                    } label: {
+                        Label("დამატება", systemImage: "plus.circle")
+                            .font(.subheadline)
+                    }
+                    .buttonStyle(.borderless)
+                    .disabled(!expense.permissions.canAddEntries)
+                }
+            }
+            .listSectionHeader()
+        } footer: {
+            if expense.permissions.canManage && !expense.permissions.canAddEntries {
+                Text("დამატებითი მომსახურების დასამატებლად პროექტის სტატუსი უნდა იყოს „მიმდინარე“.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            } else if expense.permissions.canManage && !expense.services.isEmpty {
+                Text("რედაქტირებისთვის ან წასაშლელად გადაწიეთ ჩანაწერი მარცხნივ.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .listRowBackground(Color(.secondarySystemBackground))
     }
 
     private func payments(_ expense: ExpenseDetail) -> some View {
@@ -505,6 +626,7 @@ struct ExpenseDetailView: View {
         let (path, notice) = switch row {
         case .expense(let item): ("admin/expenses/\(expense.id)/expenses/\(item.id)", "ხარჯის ჩანაწერი წაიშალა.")
         case .payment(let payment): ("admin/expenses/\(expense.id)/paid-amounts/\(payment.id)", "ჩარიცხვა წაიშალა.")
+        case .service(let service): ("admin/expenses/\(expense.id)/additional-services/\(service.id)", "დამატებითი მომსახურება წაიშალა.")
         }
         deletingID = row.id
         defer { deletingID = nil }
@@ -567,25 +689,34 @@ struct ExpenseStatusBadge: View {
     }
 }
 
-/// One of the six money tiles at the top of the detail screen.
+/// One of the money tiles at the top of the detail screen; the prominent one spans the full width.
 private struct FinanceTile: View {
-    let title: String
-    let caption: String
+    let title: LocalizedStringKey
+    let caption: LocalizedStringKey
     let value: String
+    var secondary: String?
     let color: Color
+    var isProminent = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
             Text(title)
-                .font(.caption.bold())
+                .font(isProminent ? .subheadline.bold() : .caption.bold())
             Text(caption)
                 .font(.caption2)
                 .foregroundStyle(.secondary)
             Text(value)
-                .font(.subheadline.bold())
+                .font(isProminent ? .title2.bold() : .subheadline.bold())
                 .foregroundStyle(color)
                 .lineLimit(1)
                 .minimumScaleFactor(0.7)
+            if let secondary {
+                Text(secondary)
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
+            }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(10)

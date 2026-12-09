@@ -67,19 +67,46 @@ struct ProjectDetailResponse: Decodable {
         let phoneNumber: String
     }
 
-    /// The expense project linked to this public project and client, in dollars (as on the web).
+    /// The expense project linked to this public project and client. Lari is the main currency and
+    /// dollars come second, as on the web; the lari fields are optional because older backends sent
+    /// dollars only (the screen then shows dollars alone).
     struct FinancialSummary: Decodable, Hashable {
         struct Payment: Decodable, Hashable, Identifiable {
             let id: String
+            let paidAmount: Double?
             let paidAmountDollar: Double
             let paidAt: Date?
         }
 
+        /// A budget change agreed during the project, with the reason the client was given.
+        struct Service: Decodable, Hashable, Identifiable {
+            let id: String
+            let title: String
+            let amount: Double?
+            let amountDollar: Double
+            let serviceDate: Date?
+            let comment: String
+        }
+
+        let totalAmount: Double?
         let totalAmountDollar: Double
+        let totalAdditionalServices: Double?
+        let totalAdditionalServicesDollar: Double?
+        let finalAmount: Double?
+        let finalAmountDollar: Double?
+        let remainingAmount: Double?
         let remainingAmountDollar: Double
+        let totalPaidAmount: Double?
         let totalPaidAmountDollar: Double
+        /// Paid share of the final lari cost, 0–100.
+        let paidPercent: Int?
+        /// Oldest first.
+        let additionalServices: [Service]?
+        /// Oldest first.
         let paidAmounts: [Payment]
         let progress: ExpenseCard.Progress
+
+        var services: [Service] { additionalServices ?? [] }
     }
 
     let project: ProjectDetail

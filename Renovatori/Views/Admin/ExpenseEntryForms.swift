@@ -380,6 +380,207 @@ struct PaidAmountFormView: View {
     }
 }
 
+/// "დამატებითი მომსახურების დამატება / რედაქტირება" (`views/pages/expenses-add-additional-service-page`,
+/// `expenses-edit-additional-service-page`) → `POST /admin/expenses/:id/additional-services` or
+/// `PUT /admin/expenses/:id/additional-services/:serviceId`. One amount is enough: the other one is
+/// converted live with the rate, like the web's `exchange-rate-converter.js`.
+struct AdditionalServiceFormView: View {
+    private enum Field: String {
+        case title, exchangeRate, amount, amountDollar, serviceDate, comment
+    }
+
+    /// The amount the other one is calculated from.
+    private enum Source {
+        case lari, dollar
+    }
+
+    let expense: ExpenseDetail
+    /// The service being edited; nil adds a new one.
+    let service: ExpenseDetail.AdditionalService?
+    let onSaved: (ExpenseDetail) -> Void
+
+    @Environment(\.dismiss) private var dismiss
+
+    @State private var title: String
+    @State private var exchangeRate: String
+    @State private var amount: String
+    @State private var amountDollar: String
+    @State private var serviceDate: Date
+    @State private var comment: String
+    @State private var sendTelegram = false
+    @State private var source: Source
+
+    @State private var fieldErrors: [Field: String] = [:]
+    @State private var errorMessage: String?
+    @State private var isSubmitting = false
+
+    init(expense: ExpenseDetail, service: ExpenseDetail.AdditionalService? = nil, onSaved: @escaping (ExpenseDetail) -> Void) {
+        self.expense = expense
+        self.service = service
+        self.onSaved = onSaved
+        _title = State(initialValue: service?.title ?? "")
+        // A new service starts from the last rate used on this project, like the web form.
+        let rate = service?.exchangeRate ?? expense.lastExchangeRate
+        _exchangeRate = State(initialValue: rate.map(PaidAmountFormView.inputText) ?? "")
+        _amount = State(initialValue: service.map { PaidAmountFormView.inputText($0.amount) } ?? "")
+        _amountDollar = State(initialValue: service.map { PaidAmountFormView.inputText($0.amountDollar) } ?? "")
+        _serviceDate = State(initialValue: service?.serviceDate ?? Date())
+        _comment = State(initialValue: service?.comment ?? "")
+        // Lari is the source unless only dollars are filled, as on the web (saved rows have both).
+        _source = State(initialValue: .lari)
+    }
+
+    var body: some View {
+        Form {
+            ExpenseContextSection(expense: expense)
+
+            Section {
+                FormFieldRow(title: "დასახელება", error: fieldErrors[.title]) {
+                    TextField("მაგ: თაბაშირ-მუყაოს ჭერი", text: $title)
+                }
+                FormFieldRow(title: "კურსი (1 $ = ? ₾)", error: fieldErrors[.exchangeRate]) {
+                    TextField("2.70", text: Binding(get: { exchangeRate }, set: { exchangeRate = $0; convert() }))
+                        .keyboardType(.decimalPad)
+                }
+                FormFieldRow(title: "თანხა (₾)", error: fieldErrors[.amount]) {
+                    TextField("0.00", text: Binding(get: { amount }, set: { amount = $0; source = .lari; convert() }))
+                        .keyboardType(.decimalPad)
+                }
+                FormFieldRow(title: "თანხა ($)", error: fieldErrors[.amountDollar]) {
+                    TextField("0.00", text: Binding(get: { amountDollar }, set: { amountDollar = $0; source = .dollar; convert() }))
+                        .keyboardType(.decimalPad)
+                }
+                FormFieldRow(title: "თარიღი", error: fieldErrors[.serviceDate]) {
+                    DatePicker("თარიღი", selection: $serviceDate, displayedComponents: .date)
+                        .labelsHidden()
+                }
+                FormFieldRow(title: "კომენტარი", isRequired: false, error: fieldErrors[.comment]) {
+                    TextField("კომენტარი", text: $comment, axis: .vertical)
+                        .lineLimit(2...6)
+                }
+            } footer: {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("საკმარისია ერთი თანხის შევსება — მეორე კურსით ავტომატურად დაითვლება.")
+                    Text("კომენტარს დამკვეთიც ხედავს.")
+                }
+            }
+
+            Section {
+                Toggle("Telegram-ზე შეტყობინების გაგზავნა", isOn: $sendTelegram)
+            } footer: {
+                if let errorMessage {
+                    FormErrorBanner(message: errorMessage)
+                        .padding(.top, 4)
+                }
+            }
+
+            Section {
+                SubmitButton(title: service == nil ? "დამატება" : "შენახვა", isLoading: isSubmitting, action: submit)
+            }
+        }
+        .navigationTitle(service == nil ? "დამატებითი მომსახურება" : "მომსახურების რედაქტირება")
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .cancellationAction) {
+                Button("გაუქმება") { dismiss() }
+                    .disabled(isSubmitting)
+            }
+        }
+        .interactiveDismissDisabled(isSubmitting)
+    }
+
+    /// Fills the other amount from the last edited one: $ = ₾ ÷ rate, ₾ = $ × rate (2 decimals).
+    /// A cleared source clears the calculated amount too; without a valid rate nothing changes.
+    private func convert() {
+        let value = Double.parseMoney(source == .lari ? amount : amountDollar)
+        let converted: String
+        if let value {
+            guard let rate = Double.parseMoney(exchangeRate), rate > 0 else { return }
+            let result = source == .lari ? value / rate : value * rate
+            converted = PaidAmountFormView.inputText((result * 100).rounded() / 100)
+        } else {
+            converted = ""
+        }
+        if source == .lari {
+            amountDollar = converted
+        } else {
+            amount = converted
+        }
+    }
+
+    private func submit() {
+        errorMessage = nil
+        fieldErrors = [:]
+
+        let trimmedTitle = title.trimmingCharacters(in: .whitespacesAndNewlines)
+        let trimmedComment = comment.trimmingCharacters(in: .whitespacesAndNewlines)
+        let lari = Double.parseMoney(amount)
+        let dollars = Double.parseMoney(amountDollar)
+        let rate = Double.parseMoney(exchangeRate)
+        let lariTyped = !amount.trimmingCharacters(in: .whitespaces).isEmpty
+        let dollarsTyped = !amountDollar.trimmingCharacters(in: .whitespaces).isEmpty
+
+        if trimmedTitle.isEmpty {
+            fieldErrors[.title] = "მომსახურების დასახელება სავალდებულოა."
+        } else if trimmedTitle.count > 255 {
+            fieldErrors[.title] = "დასახელება არ უნდა აღემატებოდეს 255 სიმბოლოს."
+        }
+        if rate == nil || rate! <= 0 {
+            fieldErrors[.exchangeRate] = "მიუთითეთ კურსი — დადებითი რიცხვი (მაგ: 2.70)."
+        }
+        if !lariTyped && !dollarsTyped {
+            fieldErrors[.amount] = "შეავსეთ თანხა ლარში ან დოლარში (ერთი მაინც)."
+            fieldErrors[.amountDollar] = "შეავსეთ თანხა ლარში ან დოლარში (ერთი მაინც)."
+        }
+        if lariTyped && (lari == nil || lari! < 0) {
+            fieldErrors[.amount] = "ჩაწერეთ 0 ან დადებითი რიცხვი (მაგ: 1250 ან 1250,50)."
+        }
+        if dollarsTyped && (dollars == nil || dollars! < 0) {
+            fieldErrors[.amountDollar] = "ჩაწერეთ 0 ან დადებითი რიცხვი (მაგ: 1250 ან 1250,50)."
+        }
+        if trimmedComment.count > 2000 {
+            fieldErrors[.comment] = "კომენტარი არ უნდა აღემატებოდეს 2000 სიმბოლოს."
+        }
+        guard fieldErrors.isEmpty, let rate else { return }
+
+        let request = AdditionalServiceRequest(
+            title: trimmedTitle,
+            amount: lari,
+            amountDollar: dollars,
+            exchangeRate: rate,
+            serviceDate: DateFormatter.apiDay.string(from: serviceDate),
+            comment: trimmedComment,
+            sendTelegramNotification: sendTelegram
+        )
+
+        isSubmitting = true
+        Task {
+            defer { isSubmitting = false }
+            do {
+                let response: ExpenseDetailResponse = try await APIClient.shared.send(Endpoint(
+                    method: service == nil ? .post : .put,
+                    path: service.map { "admin/expenses/\(expense.id)/additional-services/\($0.id)" } ?? "admin/expenses/\(expense.id)/additional-services",
+                    body: request,
+                    requiresAuth: true
+                ))
+                onSaved(response.expense)
+                dismiss()
+            } catch let error as APIError {
+                for (key, message) in error.details ?? [:] {
+                    if let field = Field(rawValue: key) {
+                        fieldErrors[field] = message
+                    }
+                }
+                if fieldErrors.isEmpty {
+                    errorMessage = error.message
+                }
+            } catch {
+                errorMessage = APIError.network.message
+            }
+        }
+    }
+}
+
 /// The project the entry is added to or edited (the web's `expenseContextCard` mixin).
 struct ExpenseContextSection: View {
     let expense: ExpenseDetail
@@ -394,7 +595,7 @@ struct ExpenseContextSection: View {
                     ExpenseStatusBadge(status: expense.status)
                 }
                 HStack {
-                    Text("ღირებულება: \(expense.totalAmount.webMoney())")
+                    Text("ღირებულება: \(expense.finalCost.webMoney())")
                     Spacer()
                     Text("ხარჯი: \(expense.totalExpenses.webMoney())")
                         .foregroundStyle(.red)
