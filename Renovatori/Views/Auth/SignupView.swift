@@ -18,6 +18,8 @@ struct SignupView: View {
     @State private var fieldErrors: [Field: String] = [:]
     @State private var errorMessage: String?
     @State private var isSubmitting = false
+    /// A social sign-in found an existing account with two-step login on: its second step opens.
+    @State private var twoFactorChallenge: TwoFactorChallenge?
 
     var body: some View {
         Form {
@@ -63,9 +65,15 @@ struct SignupView: View {
             Section {
                 SubmitButton(title: "რეგისტრაცია", isLoading: isSubmitting, action: submit)
             }
+
+            // An account made with Apple, Google or Facebook needs no password; the phone is confirmed after.
+            SocialSignInSection(onTwoFactor: { twoFactorChallenge = $0 }, onSignedIn: { dismiss() })
         }
         .navigationTitle("რეგისტრაცია")
         .navigationBarTitleDisplayMode(.inline)
+        .navigationDestination(item: $twoFactorChallenge) { challenge in
+            TwoFactorLoginView(challenge: challenge)
+        }
     }
 
     private var trimmed: (firstName: String, lastName: String, email: String) {

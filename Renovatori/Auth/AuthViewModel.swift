@@ -112,6 +112,48 @@ final class AuthViewModel: ObservableObject {
         return finishFirstStep(step)
     }
 
+    // MARK: Sign in with Apple, Google and Facebook
+
+    /// Signs in with Google in the browser sheet. Returns the second step when the account has
+    /// two-step login on, nil when signed in. Throws `SocialSignInError.cancelled` when closed.
+    func signInWithGoogle() async throws -> TwoFactorChallenge? {
+        let idToken = try await GoogleSignIn.idToken()
+        let step: LoginStep = try await client.send(Endpoint(
+            method: .post,
+            path: "auth/social/google",
+            body: GoogleSignInRequest(idToken: idToken, device: UIDevice.current.name)
+        ))
+        return finishFirstStep(step)
+    }
+
+    /// Signs in with the identity token from the Sign in with Apple button.
+    func signInWithApple(identityToken: String, nonce: String, authorizationCode: String?, firstName: String?, lastName: String?) async throws -> TwoFactorChallenge? {
+        let step: LoginStep = try await client.send(Endpoint(
+            method: .post,
+            path: "auth/social/apple",
+            body: AppleSignInRequest(
+                identityToken: identityToken,
+                nonce: nonce,
+                device: UIDevice.current.name,
+                authorizationCode: authorizationCode,
+                firstName: firstName,
+                lastName: lastName
+            )
+        ))
+        return finishFirstStep(step)
+    }
+
+    /// Signs in with Facebook through the website's Facebook login in the browser sheet.
+    func signInWithFacebook() async throws -> TwoFactorChallenge? {
+        let result = try await FacebookSignIn.authorize()
+        let step: LoginStep = try await client.send(Endpoint(
+            method: .post,
+            path: "auth/social/exchange",
+            body: SocialCodeExchangeRequest(code: result.code, verifier: result.verifier, device: UIDevice.current.name)
+        ))
+        return finishFirstStep(step)
+    }
+
     /// Starts the session, or hands back the second step.
     private func finishFirstStep(_ step: LoginStep) -> TwoFactorChallenge? {
         switch step {

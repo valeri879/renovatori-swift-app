@@ -458,6 +458,22 @@
         }
       }
     },
+    "Facebook-ით გაგრძელება": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continue with Facebook"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Продолжить с Facebook"
+          }
+        }
+      }
+    },
     "Files აპიდან": {
       "localizations": {
         "en": {
@@ -470,6 +486,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Из приложения «Файлы»"
+          }
+        }
+      }
+    },
+    "Google-ით გაგრძელება": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continue with Google"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Продолжить с Google"
           }
         }
       }
@@ -1126,6 +1158,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Решите пример"
+          }
+        }
+      }
+    },
+    "ან": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "or"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "или"
           }
         }
       }
@@ -3718,6 +3766,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Язык"
+          }
+        }
+      }
+    },
+    "ეს ელ-ფოსტა სხვა ანგარიშზეა მიბმული. შედით ელ-ფოსტით და პაროლით.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This email is linked to another account. Log in with your email and password."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Этот email привязан к другому аккаунту. Войдите с email и паролем."
           }
         }
       }
@@ -9766,6 +9830,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Войти с %@"
+          }
+        }
+      }
+    },
+    "შესვლა ვერ მოხერხდა. სცადეთ თავიდან.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign-in failed. Please try again."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удалось войти. Попробуйте снова."
           }
         }
       }

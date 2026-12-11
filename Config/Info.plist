@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Google Sign-In: iOS OAuth client (Google Cloud project "Renovatori"). Public values, not secrets. -->
+	<key>GIDClientID</key>
+	<string>191960517007-j8lc7jv1ul5gibp0pib8atmihfd0ioai.apps.googleusercontent.com</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>google-sign-in</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>com.googleusercontent.apps.191960517007-j8lc7jv1ul5gibp0pib8atmihfd0ioai</string>
+			</array>
+		</dict>
+	</array>
+</dict>
+</plist>

@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Email + password sign-in, with links to SMS login and registration.
+/// Email + password sign-in, Apple / Google / Facebook sign-in, and links to SMS login and registration.
 struct LoginView: View {
     @EnvironmentObject private var auth: AuthViewModel
 
@@ -49,6 +49,10 @@ struct LoginView: View {
 
             Section {
                 SubmitButton(title: "შესვლა", isLoading: isSubmitting, action: submit)
+            }
+
+            SocialSignInSection { challenge in
+                twoFactorChallenge = challenge
             }
 
             Section {

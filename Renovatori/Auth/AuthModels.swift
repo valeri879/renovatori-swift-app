@@ -69,6 +69,28 @@ struct LoginRequest: Encodable {
     var supportsTwoFactor = true
 }
 
+/// Google ID token from the app's OAuth sign-in (`/auth/social/google`).
+struct GoogleSignInRequest: Encodable {
+    let idToken, device: String
+    var supportsTwoFactor = true
+}
+
+/// Sign in with Apple identity token, the raw nonce hashed into it, the one-time authorization code
+/// (the server keeps Apple's refresh token from it to revoke the link when the account is deleted),
+/// and the name Apple shares only on the first sign-in (`/auth/social/apple`).
+struct AppleSignInRequest: Encodable {
+    let identityToken, nonce, device: String
+    let authorizationCode, firstName, lastName: String?
+    var supportsTwoFactor = true
+}
+
+/// The one-time code the website's Facebook login handed back, with this attempt's PKCE verifier
+/// (`/auth/social/exchange`).
+struct SocialCodeExchangeRequest: Encodable {
+    let code, verifier, device: String
+    var supportsTwoFactor = true
+}
+
 struct SignupRequest: Encodable {
     let firstName, lastName, phoneNumber, email, password, device: String
 }
