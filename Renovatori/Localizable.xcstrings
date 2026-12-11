@@ -1914,6 +1914,22 @@
         }
       }
     },
+    "ბინის გეგმიდან — მთლიანი ბინა ზემოდან": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "From a floor plan — the whole flat from above"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Из плана квартиры — вся квартира сверху"
+          }
+        }
+      }
+    },
     "ბინის ფართობი": {
       "localizations": {
         "en": {
@@ -2070,6 +2086,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Последний шаг: введите номер телефона без +995, например 579123123. После расчёта цены при необходимости мы с вами свяжемся."
+          }
+        }
+      }
+    },
+    "გადაათრიეთ და შეადარეთ": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drag to compare"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Потяните, чтобы сравнить"
           }
         }
       }
@@ -5754,6 +5786,38 @@
         }
       }
     },
+    "მანამდე": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Before"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "До"
+          }
+        }
+      }
+    },
+    "მანამდე %lld%%": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Before %lld%%"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "До %lld%%"
+          }
+        }
+      }
+    },
     "მდგომარეობა და ოთახები": {
       "localizations": {
         "en": {
@@ -6778,6 +6842,22 @@
         }
       }
     },
+    "ოთახი რემონტამდე და AI დიზაინით": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The room before renovation and with an AI design"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Комната до ремонта и с AI-дизайном"
+          }
+        }
+      }
+    },
     "ოთახის არჩევა საჭირო არ არის.": {
       "localizations": {
         "en": {
@@ -6870,6 +6950,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "По фото комнаты"
+          }
+        }
+      }
+    },
+    "ოთახის ფოტოდან — ამავე ოთახის ახალი დიზაინი": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "From a room photo — a new design of the same room"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Из фото комнаты — новый дизайн этой же комнаты"
           }
         }
       }
@@ -8059,6 +8155,22 @@
       }
     },
     "როგორ მუშაობს სერვისი?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How does it work?"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Как это работает?"
+          }
+        }
+      }
+    },
+    "როგორ მუშაობს?": {
       "localizations": {
         "en": {
           "stringUnit": {
@@ -9338,6 +9450,22 @@
         }
       }
     },
+    "ფოტო ან გეგმა": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photo or plan"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Фото или план"
+          }
+        }
+      }
+    },
     "ფოტო ვერ გაიხსნა. სცადეთ სხვა ფოტო.": {
       "localizations": {
         "en": {
@@ -9526,6 +9654,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Все проекты"
+          }
+        }
+      }
+    },
+    "ყველა შედეგი ინახება „ჩემ AI პროექტებში“": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every result is saved in “My AI projects”"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Все результаты сохраняются в «Моих AI-проектах»"
           }
         }
       }
@@ -9722,6 +9866,22 @@
         }
       }
     },
+    "შემდეგ": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "After"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "После"
+          }
+        }
+      }
+    },
     "შემდეგ ჯერზე ანგარიში პაროლის გარეშე გაიხსნება. ამის შეცვლა პროფილში შეგიძლიათ.": {
       "localizations": {
         "en": {
@@ -9878,6 +10038,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Сеансы входа на всех устройствах, включая это приложение"
+          }
+        }
+      }
+    },
+    "შექმენით თქვენი ოთახის დიზაინი": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Design your own room"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Создайте дизайн своей комнаты"
           }
         }
       }
@@ -10902,6 +11078,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Попробовать снова"
+          }
+        }
+      }
+    },
+    "ხელოვნური ინტელექტი": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Artificial intelligence"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Искусственный интеллект"
           }
         }
       }

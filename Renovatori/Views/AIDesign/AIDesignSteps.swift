@@ -116,6 +116,51 @@ struct AIDesignSectionHeader: View {
     }
 }
 
+/// The AI design screen's indigo → purple → pink accent (the progress backdrop, the sign-in card, chips).
+enum AIDesignTheme {
+    static let colors: [Color] = [.indigo, .purple, .pink]
+
+    static var gradient: LinearGradient {
+        LinearGradient(colors: colors, startPoint: .topLeading, endPoint: .bottomTrailing)
+    }
+}
+
+/// A capsule choice (a room, a style) that fills with the AI gradient when selected.
+struct AIDesignChip: View {
+    let title: String
+    var systemImage: String?
+    let isSelected: Bool
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            HStack(spacing: 6) {
+                if let systemImage {
+                    Image(systemName: systemImage)
+                        .font(.footnote.weight(.semibold))
+                }
+                Text(title)
+                    .font(.subheadline.weight(.semibold))
+                    .lineLimit(1)
+            }
+            .padding(.horizontal, 14)
+            .padding(.vertical, 9)
+            .foregroundStyle(isSelected ? Color.white : Color.primary)
+            .background {
+                if isSelected {
+                    Capsule().fill(AIDesignTheme.gradient)
+                } else {
+                    Capsule().fill(Color(.tertiarySystemFill))
+                }
+            }
+            .contentShape(Capsule())
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
+        .animation(.snappy, value: isSelected)
+    }
+}
+
 extension View {
     /// The rounded grey card every block of the AI design screen sits on.
     func aiDesignCard() -> some View {
